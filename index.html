@@ -1,1276 +1,2331 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>用電大戶表後儲能簡報與問卷</title>
-  <style>
-    :root {
-      --ink: #14242a;
-      --muted: #5d6b70;
-      --paper: #f7f4ed;
-      --panel: #fffdf8;
-      --navy: #17283d;
-      --teal: #178879;
-      --green: #65a66e;
-      --amber: #d99a42;
-      --coral: #c7614d;
-      --blue: #3c6d98;
-      --line: #ded5c4;
-      --soft: #eee7d9;
-      --shadow: 0 18px 44px rgba(20, 36, 42, .14);
-      --radius: 8px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        linear-gradient(rgba(247, 244, 237, .92), rgba(247, 244, 237, .92)),
-        repeating-linear-gradient(0deg, transparent 0 31px, rgba(23, 40, 61, .08) 32px),
-        repeating-linear-gradient(90deg, transparent 0 31px, rgba(23, 40, 61, .08) 32px);
-      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
-      letter-spacing: 0;
-      line-height: 1.55;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 12px 28px;
-      background: rgba(255, 253, 248, .92);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(16px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 200px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background:
-        linear-gradient(135deg, var(--navy) 0 48%, var(--teal) 48% 72%, var(--amber) 72%);
-      box-shadow: inset 0 0 0 2px rgba(255,255,255,.45);
-    }
-
-    .part-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .part-nav a,
-    .home-card a,
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 38px;
-      padding: 8px 13px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: #fffdf8;
-      color: var(--navy);
-      font-size: 14px;
-      font-weight: 700;
-      box-shadow: 0 7px 18px rgba(20, 36, 42, .06);
-    }
-
-    .button.primary {
-      border-color: transparent;
-      background: var(--teal);
-      color: white;
-    }
-
-    .hero {
-      position: relative;
-      min-height: calc(100vh - 64px);
-      display: grid;
-      align-items: end;
-      overflow: hidden;
-      color: white;
-      background: #101d29;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(10, 20, 31, .9), rgba(10, 20, 31, .64) 42%, rgba(10, 20, 31, .18)),
-        url("assets/bess-hero-small.jpg") center / cover no-repeat;
-      transform: scale(1.01);
-    }
-
-    .hero-content {
-      position: relative;
-      width: min(1180px, calc(100vw - 48px));
-      margin: 0 auto;
-      padding: 64px 0 42px;
-    }
-
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--amber);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    h1, h2, h3, p {
-      margin-top: 0;
-    }
-
-    h1 {
-      width: min(760px, 100%);
-      margin-bottom: 20px;
-      font-size: clamp(40px, 6vw, 76px);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-
-    .hero-lead {
-      width: min(760px, 100%);
-      margin-bottom: 30px;
-      font-size: clamp(18px, 2vw, 25px);
-      color: rgba(255,255,255,.9);
-    }
-
-    .method-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      width: min(960px, 100%);
-      margin-bottom: 22px;
-    }
-
-    .method-strip div {
-      min-height: 92px;
-      padding: 15px;
-      border: 1px solid rgba(255,255,255,.24);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.1);
-      backdrop-filter: blur(10px);
-    }
-
-    .method-strip strong {
-      display: block;
-      margin-bottom: 5px;
-      color: #fff;
-      font-size: 16px;
-    }
-
-    .method-strip span {
-      color: rgba(255,255,255,.76);
-      font-size: 13px;
-    }
-
-    .home-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      width: min(1180px, calc(100vw - 48px));
-      margin: -34px auto 56px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .home-card,
-    .panel,
-    .form-panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 253, 248, .96);
-      box-shadow: var(--shadow);
-    }
-
-    .home-card {
-      padding: 20px;
-    }
-
-    .home-card .num {
-      display: inline-grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      margin-bottom: 18px;
-      border-radius: 7px;
-      background: var(--navy);
-      color: white;
-      font-weight: 900;
-    }
-
-    .home-card h2 {
-      margin-bottom: 8px;
-      color: var(--navy);
-      font-size: 22px;
-      line-height: 1.25;
-    }
-
-    .home-card p {
-      min-height: 74px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .section {
-      width: min(1180px, calc(100vw - 48px));
-      margin: 0 auto 70px;
-      scroll-margin-top: 86px;
-    }
-
-    .section-title {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 20px;
-      align-items: end;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 2px solid var(--navy);
-    }
-
-    .section-title h2 {
-      margin: 0;
-      color: var(--navy);
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.15;
-    }
-
-    .section-title p {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .part-switch {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: end;
-    }
-
-    .slide-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .slide-grid.single {
-      grid-template-columns: 1fr;
-    }
-
-    .panel {
-      min-height: 360px;
-      padding: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .panel::after {
-      content: "";
-      position: absolute;
-      right: -70px;
-      bottom: -70px;
-      width: 170px;
-      height: 170px;
-      border: 1px solid rgba(23, 40, 61, .12);
-      border-radius: 50%;
-    }
-
-    .panel h3 {
-      position: relative;
-      margin-bottom: 13px;
-      color: var(--navy);
-      font-size: 26px;
-      line-height: 1.25;
-      z-index: 1;
-    }
-
-    .panel .lead {
-      position: relative;
-      margin-bottom: 20px;
-      color: var(--muted);
-      font-size: 17px;
-      z-index: 1;
-    }
-
-    .callout {
-      position: relative;
-      margin: 16px 0;
-      padding: 18px;
-      border-left: 5px solid var(--teal);
-      background: #eef7f4;
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.4;
-      z-index: 1;
-    }
-
-    .list {
-      position: relative;
-      display: grid;
-      gap: 10px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      z-index: 1;
-    }
-
-    .list li {
-      padding-left: 20px;
-      position: relative;
-      color: var(--ink);
-    }
-
-    .list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: .72em;
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      background: var(--teal);
-      transform: rotate(45deg);
-    }
-
-    .data-table {
-      position: relative;
-      width: 100%;
-      border-collapse: collapse;
-      overflow: hidden;
-      border-radius: 7px;
-      z-index: 1;
-    }
-
-    .data-table th,
-    .data-table td {
-      padding: 12px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-      vertical-align: top;
-      font-size: 15px;
-    }
-
-    .data-table th {
-      background: var(--navy);
-      color: white;
-      font-weight: 800;
-    }
-
-    .data-table tr:nth-child(even) td {
-      background: #faf7ef;
-    }
-
-    .diagram {
-      position: relative;
-      min-height: 230px;
-      margin-top: 16px;
-      padding: 18px;
-      border: 1px dashed rgba(23, 40, 61, .25);
-      border-radius: var(--radius);
-      background:
-        linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72)),
-        repeating-linear-gradient(0deg, transparent 0 23px, rgba(23, 40, 61, .06) 24px),
-        repeating-linear-gradient(90deg, transparent 0 23px, rgba(23, 40, 61, .06) 24px);
-      z-index: 1;
-    }
-
-    .law-flow {
-      display: grid;
-      grid-template-columns: 1fr 54px 1fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-
-    .law-card {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: white;
-    }
-
-    .law-card strong {
-      display: block;
-      margin-bottom: 10px;
-      color: var(--navy);
-      font-size: 19px;
-    }
-
-    .operator {
-      display: grid;
-      place-items: center;
-      border-radius: 7px;
-      background: var(--coral);
-      color: white;
-      font-size: 28px;
-      font-weight: 900;
-    }
-
-    .stack-diagram {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr .8fr;
-      gap: 12px;
-      align-items: end;
-    }
-
-    .battery {
-      height: 160px;
-      display: grid;
-      grid-template-rows: repeat(5, 1fr);
-      gap: 6px;
-      padding: 12px;
-      border: 3px solid var(--navy);
-      border-radius: 8px;
-      background: white;
-    }
-
-    .battery span {
-      border-radius: 4px;
-      background: linear-gradient(90deg, var(--teal), var(--green));
-    }
-
-    .meter {
-      min-height: 150px;
-      padding: 16px;
-      border-radius: 8px;
-      background: var(--navy);
-      color: white;
-    }
-
-    .meter-line {
-      height: 12px;
-      margin: 16px 0;
-      border-radius: 20px;
-      background: linear-gradient(90deg, var(--green) 0 55%, var(--amber) 55% 74%, var(--coral) 74%);
-    }
-
-    .chart-bars {
-      display: grid;
-      gap: 11px;
-      margin-top: 15px;
-    }
-
-    .bar {
-      display: grid;
-      grid-template-columns: 120px 1fr auto;
-      gap: 10px;
-      align-items: center;
-      font-size: 14px;
-    }
-
-    .bar span:nth-child(2) {
-      height: 16px;
-      border-radius: 20px;
-      background: linear-gradient(90deg, var(--blue), var(--teal));
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 34px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: #edf3f1;
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .form-wrap {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .form-panel {
-      padding: 22px;
-    }
-
-    .form-sidebar {
-      position: sticky;
-      top: 86px;
-    }
-
-    .form-sidebar h3 {
-      margin-bottom: 10px;
-      color: var(--navy);
-    }
-
-    .form-progress {
-      display: grid;
-      gap: 9px;
-      margin-top: 18px;
-    }
-
-    .form-progress a {
-      padding: 9px 10px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: white;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .form-section {
-      scroll-margin-top: 92px;
-      padding-bottom: 24px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .form-section:last-child {
-      border-bottom: 0;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .form-section h3 {
-      margin-bottom: 5px;
-      color: var(--navy);
-      font-size: 24px;
-    }
-
-    .hint {
-      margin-bottom: 18px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .field {
-      margin: 18px 0;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: #fff;
-    }
-
-    .field legend,
-    .field > label:first-child {
-      display: block;
-      margin-bottom: 11px;
-      color: var(--navy);
-      font-weight: 900;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="date"],
-    textarea,
-    select {
-      width: 100%;
-      min-height: 42px;
-      padding: 9px 11px;
-      border: 1px solid #cfc5b5;
-      border-radius: 6px;
-      background: #fffdf8;
-      color: var(--ink);
-      font: inherit;
-    }
-
-    textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px 14px;
-    }
-
-    .choice-grid label,
-    .inline-choice {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      min-height: 32px;
-      color: var(--ink);
-    }
-
-    .mini-diagram {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0 4px;
-    }
-
-    .mini-diagram div {
-      min-height: 72px;
-      display: grid;
-      place-items: center;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: #faf7ef;
-      color: var(--navy);
-      text-align: center;
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    .submit-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .status {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    footer {
-      padding: 28px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      text-align: center;
-      background: #fffdf8;
-      font-size: 14px;
-    }
-
-    @media (max-width: 900px) {
-      .topbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .part-nav {
-        justify-content: flex-start;
-      }
-
-      .method-strip,
-      .home-grid,
-      .slide-grid,
-      .form-wrap,
-      .law-flow,
-      .stack-diagram {
-        grid-template-columns: 1fr;
-      }
-
-      .home-grid {
-        margin-top: 18px;
-      }
-
-      .section-title {
-        grid-template-columns: 1fr;
-      }
-
-      .part-switch {
-        justify-content: flex-start;
-      }
-
-      .form-sidebar {
-        position: static;
-      }
-
-      .choice-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .operator {
-        min-height: 48px;
-      }
-    }
-
-    @media print {
-      .topbar, .home-grid, .form-sidebar, .submit-row { display: none; }
-      .hero, .section, .panel, .form-panel {
-        box-shadow: none;
-      }
-      .section {
-        break-before: page;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用電大戶合規 × 表後儲能效益｜進金生能源服務</title>
+<meta name="description" content="進金生能源服務為企業決策者整理用電大戶義務、表後儲能效益、ATMOCE 工商儲能與匿名案例，並提供線上需求問卷。">
+<style>
+:root{
+  --paper:#f7f9fb; --ink:#15202b; --muted:#5f6b76; --line:#d9e1e8;
+  --green:#1f68ae; --teal:#18aabd; --coral:#d85643; --amber:#d9a321;
+  --green-soft:#e7f0f9; --coral-soft:#faece8; --amber-soft:#fbf4df; --teal-soft:#e5f5f7;
+  --card:#ffffff; --grey-bar:#b9c4ce; --brand-blue:#1f68ae; --brand-cyan:#18aabd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:50; height:52px;
+  display:flex; align-items:center; gap:8px; padding:0 20px;
+  background:rgba(255,255,255,.96); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.82rem;color:var(--muted);margin-right:10px;white-space:nowrap;text-decoration:none}
+.topbar .brand img{width:118px;height:31px;object-fit:contain;background:#fff}
+.topbar .brand b{color:var(--ink)}
+.topnav{display:flex; gap:4px; flex:1; min-width:0; overflow-x:auto}
+.topnav a{
+  text-decoration:none; color:var(--muted); font-size:.85rem; font-weight:500;
+  padding:6px 12px; border-radius:5px; white-space:nowrap; border:1px solid transparent;
+}
+.topnav a:hover{color:var(--teal); background:var(--teal-soft)}
+.topnav a.active{color:#fff; background:var(--green); font-weight:700}
+.topbar .meta{font-size:.75rem; color:var(--muted); white-space:nowrap}
+@media(max-width:720px){.topbar .meta{display:none}}
+
+/* ---------- views / slides ---------- */
+.view{display:none}
+.view.active{display:block}
+.slide{
+  display:none; min-height:100vh; padding:84px 56px 96px;
+  max-width:1280px; margin:0 auto; flex-direction:column;
+}
+.slide.active{display:flex}
+.slide-header{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:22px}
+.eyebrow{font-size:.8rem; font-weight:700; letter-spacing:.14em; color:var(--teal); text-transform:uppercase; margin-bottom:8px}
+.slide-header h1,.slide-header h2{font-size:clamp(1.5rem,3.4vw,2.35rem); line-height:1.28; font-weight:800; max-width:22em}
+.slide-header .sub{margin-top:10px; color:var(--muted); font-size:.98rem; max-width:46em}
+.flags{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.flag{font-size:.75rem; font-weight:700; padding:5px 10px; border-radius:5px; white-space:nowrap}
+.flag.green{background:var(--green-soft); color:var(--green)}
+.flag.amber{background:var(--amber-soft); color:#b07708}
+.flag.coral{background:var(--coral-soft); color:var(--coral)}
+.flag.teal{background:var(--teal-soft); color:var(--teal)}
+.slide-body{flex:1; display:flex; flex-direction:column; gap:18px}
+.slide-foot{display:flex; justify-content:space-between; gap:16px; margin-top:26px; padding-top:14px; border-top:1px solid var(--line); font-size:.75rem; color:var(--muted)}
+.slide-foot .pageno{white-space:nowrap; font-weight:600}
+
+/* ---------- layout grids ---------- */
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:stretch}
+.three-col{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.split-40{display:grid; grid-template-columns:40% 1fr; gap:24px; align-items:center}
+@media(max-width:980px){
+  .slide{padding:76px 20px 110px}
+  .two-col,.three-col,.split-40{grid-template-columns:1fr}
+}
+
+/* ---------- components ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:6px; padding:20px 22px}
+.metric{border-radius:6px; padding:18px 20px; border:1px solid var(--line)}
+.metric .k{font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; line-height:1.1}
+.metric .t{font-size:.85rem; color:var(--muted); margin-top:6px}
+.metric.green{background:var(--green-soft); border-color:#bfd2e6}
+.metric.green .k{color:var(--green)}
+.metric.amber{background:var(--amber-soft); border-color:#ecdca6}
+.metric.amber .k{color:#b07708}
+.metric.coral{background:var(--coral-soft); border-color:#efc8bf}
+.metric.coral .k{color:var(--coral)}
+.big-callout{
+  background:var(--brand-blue); color:#fff;
+  border-radius:6px; padding:26px 30px;
+}
+.big-callout .label{font-size:.8rem; letter-spacing:.12em; opacity:.85; font-weight:700; margin-bottom:8px}
+.big-callout .answer{font-size:clamp(1.25rem,2.6vw,1.8rem); font-weight:800; line-height:1.4}
+.big-callout .more{margin-top:10px; font-size:.92rem; opacity:.92}
+.list{list-style:none; display:flex; flex-direction:column; gap:10px}
+.list li{position:relative; padding-left:22px; font-size:.95rem}
+.list li::before{content:""; position:absolute; left:0; top:.5em; width:9px; height:9px; border-radius:50%; background:var(--teal)}
+.table-wrap{background:#fff; border:1px solid var(--line); border-radius:6px; overflow:auto}
+table{width:100%; border-collapse:collapse; font-size:.9rem; min-width:520px}
+th{background:#f1f5f3; text-align:left; font-weight:700; padding:11px 14px; border-bottom:1px solid var(--line); white-space:nowrap}
+td{padding:10px 14px; border-bottom:1px solid #eaf0ed; vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+.hl-row{background:var(--coral-soft)}
+.chip{display:inline-block; font-size:.74rem; font-weight:700; padding:2px 8px; border-radius:4px}
+.chip.green{background:var(--green-soft); color:var(--green)}
+.chip.amber{background:var(--amber-soft); color:#b07708}
+.chip.coral{background:var(--coral-soft); color:var(--coral)}
+.chip.teal{background:var(--teal-soft); color:var(--teal)}
+.timeline{display:flex; flex-direction:column; gap:14px}
+.step{display:flex; gap:14px; align-items:flex-start}
+.step .n{flex:0 0 34px; height:34px; border-radius:50%; background:var(--teal); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center}
+.step .tx b{display:block; margin-bottom:2px}
+.step .tx{font-size:.94rem}
+.formula{background:var(--green-soft); border-left:4px solid var(--green); border-radius:0 6px 6px 0; padding:14px 18px; font-size:.98rem; font-weight:600}
+.note-src{font-size:.78rem; color:var(--muted)}
+svg text{font-family:inherit}
+.fig{background:#fff; border:1px solid var(--line); border-radius:6px; padding:16px}
+.fig .cap{font-size:.8rem; color:var(--muted); margin-top:8px; text-align:center}
+.source-link{color:var(--brand-blue);font-weight:700;text-decoration:none}
+.source-link:hover{text-decoration:underline}
+.photo-figure{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff;min-height:240px}
+.photo-figure img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+.photo-figure.contain img{object-fit:contain;padding:18px;background:#fff}
+.split-40>.photo-figure{height:460px;min-height:0}
+.split-40>.photo-figure img{height:100%;min-height:0}
+.photo-figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(21,32,43,.84);color:#fff;font-size:.76rem}
+
+/* ---------- home ---------- */
+.home{max-width:1280px; margin:0 auto; padding:74px 56px 60px; min-height:100vh; display:flex; flex-direction:column}
+@media(max-width:980px){.home{padding:80px 20px 50px}}
+.home-hero{min-height:56vh;margin:0 calc(50% - 50vw);padding:clamp(58px,8vw,92px) max(56px,calc((100vw - 1168px)/2));display:flex;flex-direction:column;justify-content:flex-end;background-color:rgba(18,61,102,.82);background-image:url('assets/acmepoint/solar-02.jpg');background-blend-mode:multiply;background-size:cover;background-position:center 48%;color:#fff}
+.home-hero .eyebrow{color:#8fe5ef}
+.home h1{font-size:clamp(1.9rem,4.2vw,3.2rem); font-weight:900; line-height:1.22; max-width:18em; margin-top:8px}
+.home .lede{color:rgba(255,255,255,.9); margin-top:14px; max-width:52em; font-size:1rem}
+.part-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; margin-top:34px}
+.part-card{
+  display:block; text-decoration:none; color:var(--ink);
+  background:#fff; border:1px solid var(--line); border-radius:6px; padding:26px;
+  transition:transform .15s ease, box-shadow .15s ease; position:relative; overflow:hidden;
+}
+.part-card:hover{transform:translateY(-4px); box-shadow:0 12px 32px rgba(16,37,44,.12)}
+.part-card .pc-eyebrow{font-size:.78rem; font-weight:800; letter-spacing:.14em; color:var(--teal)}
+.part-card h2{font-size:1.35rem; font-weight:800; margin:10px 0 6px; line-height:1.35}
+.part-card p{color:var(--muted); font-size:.92rem}
+.part-card .pc-flags{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap}
+.part-card .pc-go{margin-top:18px; font-weight:800; color:var(--green); font-size:.9rem}
+.part-card .pc-icon{position:absolute; right:18px; top:18px; opacity:.9}
+.toc{margin-top:26px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px}
+.toc .card h3{font-size:.85rem; letter-spacing:.1em; color:var(--muted); margin-bottom:10px}
+.toc a{display:flex; gap:10px; padding:7px 8px; border-radius:8px; text-decoration:none; color:var(--ink); font-size:.9rem}
+.toc a:hover{background:var(--teal-soft)}
+.toc a .no{color:var(--teal); font-weight:800; flex:0 0 1.6em; font-variant-numeric:tabular-nums}
+.home-foot{padding-top:30px; font-size:.76rem; color:var(--muted); border-top:1px solid var(--line); margin-top:40px}
+
+/* ---------- part 3 questionnaire ---------- */
+.formpage{max-width:860px; margin:0 auto; padding:84px 20px 150px}
+.form-hero{background:var(--brand-blue); color:#fff; border-radius:6px; padding:28px 30px; margin-bottom:18px}
+.form-hero h1{font-size:clamp(1.35rem,3vw,1.9rem); font-weight:900; line-height:1.35}
+.form-hero p{margin-top:10px; font-size:.92rem; opacity:.92}
+.form-hero .req-hint{margin-top:12px; font-size:.8rem; color:#ffd98a; font-weight:700}
+.fsec{margin:28px 0 14px; padding:14px 18px; background:var(--teal-soft); border-left:5px solid var(--teal); border-radius:0 12px 12px 0}
+.fsec h2{font-size:1.05rem; color:var(--teal)}
+.fsec p{font-size:.82rem; color:var(--muted); margin-top:4px}
+.q{background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 20px; margin-bottom:14px}
+.q:focus-within{border-color:var(--green); box-shadow:0 0 0 3px rgba(15,143,112,.12)}
+.q.error{border-color:var(--coral); box-shadow:0 0 0 3px rgba(226,95,72,.18)}
+.q-title{font-weight:700; font-size:.98rem}
+.q-title .req{color:var(--coral)}
+.q-note{font-size:.8rem; color:var(--muted); margin-top:4px}
+.q .opts{margin-top:12px; display:flex; flex-direction:column; gap:4px}
+.opt{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:5px; cursor:pointer; font-size:.93rem; flex-wrap:wrap}
+.opt:hover{background:var(--paper)}
+.opt input[type=radio],.opt input[type=checkbox]{width:18px; height:18px; accent-color:var(--green); flex:0 0 18px; cursor:pointer}
+.tin{border:none; border-bottom:2px solid var(--line); background:transparent; padding:6px 4px; font:inherit; font-size:.93rem; color:var(--ink); outline:none; min-width:0}
+.tin:focus{border-bottom-color:var(--green)}
+.tin.wide{width:100%}
+.tin.inline{width:150px}
+textarea.tin{border:1px solid var(--line); border-radius:10px; width:100%; min-height:84px; padding:10px; resize:vertical}
+textarea.tin:focus{border-color:var(--green)}
+select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; width:100%; max-width:420px; background:#fff; cursor:pointer}
+.inrow{display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; align-items:baseline}
+.inrow .lab{font-size:.85rem; color:var(--muted); white-space:nowrap}
+.q .fig{margin-top:12px}
+.formbar{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(255,255,255,.97); border-top:1px solid var(--line); padding:12px 20px; display:none; align-items:center; gap:12px; justify-content:space-between; backdrop-filter:blur(6px); flex-wrap:wrap}
+#view-appendix.active .formbar{display:flex}
+#view-appendix.active.done .formbar{display:none}
+.formbar .fcount{font-size:.85rem; color:var(--muted)}
+.formbar .fbtns{display:flex; gap:10px; flex-wrap:wrap}
+.btn{border:none; border-radius:5px; padding:11px 22px; font:inherit; font-weight:800; cursor:pointer; font-size:.92rem}
+.btn.primary{background:var(--green); color:#fff}
+.btn.primary:hover{background:#0c7a60}
+.btn.primary:disabled{background:var(--grey-bar); cursor:wait}
+.btn.ghost{background:#fff; border:1px solid var(--line); color:var(--ink)}
+.btn.ghost:hover{border-color:var(--green); color:var(--green)}
+.form-done{display:none; text-align:center; padding:70px 20px}
+#view-appendix.done .form-done{display:block}
+#view-appendix.done #essFormArea{display:none}
+.form-done .big{font-size:3.2rem}
+.form-done h2{margin:14px 0 8px}
+.form-done p{color:var(--muted); font-size:.95rem}
+.form-done .fbtns{margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+.fallback{display:none; background:var(--amber-soft); border:1px solid #f0dcae; border-radius:14px; padding:18px 20px; margin-top:16px}
+.fallback.show{display:block}
+.fallback b{color:#b07708}
+.fallback .fbtns{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap}
+
+/* ---------- bottom controls ---------- */
+.deckbar{position:fixed; left:0; right:0; bottom:0; z-index:50; pointer-events:none}
+.progress{height:5px; background:#e4eae7}
+.progress .fill{height:100%; width:0%; background:var(--brand-cyan); transition:width .25s ease}
+.ctrl{position:absolute; right:16px; bottom:16px; display:flex; align-items:center; gap:8px; pointer-events:auto}
+.ctrl .counter{font-size:.8rem; color:var(--muted); background:rgba(255,255,255,.9); border:1px solid var(--line); padding:5px 12px; border-radius:18px; font-variant-numeric:tabular-nums}
+.ctrl button{
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:#fff;
+  font-size:1.15rem; color:var(--ink); cursor:pointer; box-shadow:0 3px 10px rgba(16,37,44,.1);
+}
+.ctrl button:hover{background:var(--green); color:#fff; border-color:var(--green)}
+.hint{position:absolute; left:16px; bottom:20px; font-size:.72rem; color:var(--muted); pointer-events:none}
+@media(max-width:720px){.hint{display:none}}
+@media(max-width:720px){
+  .topbar{padding:0 10px}.topbar .brand span{display:none}.topbar .brand img{width:92px;height:28px}
+  .home{padding-left:16px;padding-right:16px}.home-hero{padding:54px 20px 40px;min-height:58vh}
+  .part-cards{grid-template-columns:1fr}.slide-header{padding-right:0}.flags{justify-content:flex-start}
+  .split-40>.photo-figure{height:360px}
+}
+@media(min-width:981px) and (max-height:900px){
+  .slide{padding:66px 48px 58px}
+  .slide-header{margin-bottom:14px}
+  .slide-header h1,.slide-header h2{font-size:2rem}
+  .slide-header .sub{font-size:.9rem;margin-top:6px}
+  .slide-body{gap:12px}
+  .card{padding:15px 17px}
+  .metric{padding:14px 16px}
+  .big-callout{padding:18px 22px}
+  .fig{padding:10px}
+  th,td{padding:7px 11px}
+  .slide-foot{margin-top:12px;padding-top:8px}
+  #p3-3 .slide-header{margin-bottom:8px}
+  #p3-3 .slide-body{gap:8px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  .topbar,.deckbar{display:none}
+  .view,.slide{display:block !important}
+  .slide{min-height:auto; page-break-after:always; padding:24px}
+  .home{page-break-after:always; min-height:auto}
+}
+</style>
 </head>
 <body>
-  <nav class="topbar" aria-label="主要導覽">
-    <a class="brand" href="#home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>BTM ESS 簡報工具包</span>
-    </a>
-    <div class="part-nav">
-      <a href="#home">首頁</a>
-      <a href="#part1">Part 1 法規</a>
-      <a href="#part2">Part 2 效益</a>
-      <a href="#part3">Part 3 問卷</a>
-    </div>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <a class="brand" href="#home" aria-label="回到進金生能源服務簡報首頁"><img src="assets/acmepoint/logo.jpg" alt="ACMEPOINT Energy Services"><span><b>用電大戶 × 表後儲能</b></span></a>
+  <nav class="topnav">
+    <a href="#home" data-nav="home">首頁</a>
+    <a href="#p1-1" data-nav="p1">Part 1｜法規義務</a>
+    <a href="#p2-1" data-nav="p2">Part 2｜儲能效益</a>
+    <a href="#p3-1" data-nav="p3">Part 3｜ATMOCE 產品</a>
+    <a href="#p4-1" data-nav="p4">Part 4｜匿名案例</a>
+    <a href="#appendix" data-nav="appendix">附錄｜用戶問卷</a>
   </nav>
+  <div class="meta">企業決策版 · 更新至 2026.08</div>
+</div>
 
-  <header id="home" class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">GAP-driven customer presentation</p>
-      <h1>用電大戶表後儲能：法規風險、效益模型與初步問卷</h1>
-      <p class="hero-lead">給業主與業務使用的 HTML 簡報。先讓客戶看懂「為什麼現在要評估」，再收集足夠資料啟動場地與財務初評。</p>
-      <div class="method-strip" aria-label="簡報方法論">
-        <div><strong>Goal</strong><span>促成下一步現勘、資料收集與初步試算。</span></div>
-        <div><strong>Audience</strong><span>用電大戶、廠務、財務、業務與顧問。</span></div>
-        <div><strong>Purpose</strong><span>用結論、比較與圖解，避免資料搬運。</span></div>
-        <div><strong>Director</strong><span>策略、內容、視覺與版型保持一致。</span></div>
-      </div>
-      <a class="button primary" href="#part1">開始簡報</a>
+<!-- ================= HOME ================= -->
+<div class="view" id="view-home">
+  <div class="home">
+    <div class="home-hero">
+      <div class="eyebrow">ACMEPOINT ENERGY SERVICES · 決策簡報</div>
+      <h1>用電大戶合規與表後儲能投資決策</h1>
+      <p class="lede">法規壓力已經存在，儲能則讓合規資產同時降低契約容量、控制超約並創造時間電價效益。從義務、收益、產品到匿名案例，最後以用電資料啟動正式試算。</p>
     </div>
-  </header>
 
-  <section class="home-grid" aria-label="首頁快速入口">
-    <article class="home-card">
-      <span class="num">1</span>
-      <h2>現行義務與修法動向</h2>
-      <p>把「四選一」與「發電及儲能」的差異講清楚，讓客戶理解法規方向與超前部署必要性。</p>
-      <a href="#part1">進入 Part 1</a>
-    </article>
-    <article class="home-card">
-      <span class="num">2</span>
-      <h2>表後儲能應用效益</h2>
-      <p>從最確定的降容防超約開始，再疊加套利、需量反應、電力交易與韌性收益。</p>
-      <a href="#part2">進入 Part 2</a>
-    </article>
-    <article class="home-card">
-      <span class="num">3</span>
-      <h2>ESS 初步配置問卷</h2>
-      <p>以 Google 表單風格呈現，讓業主用選擇題快速提交規模、場地、氣候與技術需求。</p>
-      <a href="#part3">進入 Part 3</a>
-    </article>
+    <div class="part-cards">
+      <a class="part-card" href="#p1-1">
+        <svg class="pc-icon" width="52" height="52" viewBox="0 0 52 52"><rect x="10" y="6" width="32" height="40" rx="4" fill="var(--teal-soft)"/><rect x="16" y="14" width="20" height="3" rx="1.5" fill="var(--teal)"/><rect x="16" y="22" width="20" height="3" rx="1.5" fill="var(--grey-bar)"/><rect x="16" y="30" width="14" height="3" rx="1.5" fill="var(--grey-bar)"/><circle cx="38" cy="38" r="9" fill="var(--amber)"/><path d="M34 38l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="pc-eyebrow">PART 1 · 法規說明</div>
+        <h2>用電大戶法規：<br>現行義務 vs. 修法動向</h2>
+        <p>契約容量 5,000kW 以上：現在的「四選一」義務，草案可能變成「發電＋儲能」都要建。</p>
+        <div class="pc-flags"><span class="flag green">現行有效</span><span class="flag amber">修法審議中</span></div>
+        <div class="pc-go">進入 Part 1（6 頁）→</div>
+      </a>
+      <a class="part-card" href="#p2-1">
+        <svg class="pc-icon" width="52" height="52" viewBox="0 0 52 52"><rect x="8" y="30" width="36" height="14" rx="3" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/><rect x="45" y="34" width="4" height="6" rx="1" fill="var(--green)"/><rect x="12" y="33" width="8" height="8" rx="1.5" fill="var(--green)"/><rect x="22" y="33" width="8" height="8" rx="1.5" fill="var(--green)"/><path d="M30 6L20 22h7l-4 14 12-18h-7l5-12z" fill="var(--amber)"/></svg>
+        <div class="pc-eyebrow">PART 2 · 效益與商模</div>
+        <h2>表後儲能：<br>應用效益與商業模式</h2>
+        <p>先賺最確定的錢（降容＋防超約），再依契約容量逐層疊加套利、交易與義務回饋。</p>
+        <div class="pc-flags"><span class="flag green">現行電價表</span><span class="flag amber">須依電號重算</span></div>
+        <div class="pc-go">進入 Part 2（11 頁）→</div>
+      </a>
+      <a class="part-card" href="#p3-1">
+        <svg class="pc-icon" width="52" height="52" viewBox="0 0 52 52"><rect x="14" y="36" width="24" height="9" rx="2.5" fill="var(--ink)"/><rect x="14" y="25" width="24" height="9" rx="2.5" fill="var(--green)"/><rect x="14" y="14" width="24" height="9" rx="2.5" fill="var(--green)"/><rect x="14" y="3" width="24" height="9" rx="2.5" fill="none" stroke="var(--coral)" stroke-width="2" stroke-dasharray="4 3"/><path d="M42 7h6M45 4v6" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="pc-eyebrow">PART 3 · 產品介紹</div>
+        <h2>ATMOCE BattBank<br>可堆疊工商儲能</h2>
+        <p>以 MS-16K-U 公開規格為基準：16.08kWh／8kVA 一階精配、低壓架構與模組化部署。</p>
+        <div class="pc-flags"><span class="flag coral">產品重點</span><span class="flag amber">規格以官方為準</span></div>
+        <div class="pc-go">進入 Part 3（8 頁）→</div>
+      </a>
+      <a class="part-card" href="#p4-1">
+        <svg class="pc-icon" width="52" height="52" viewBox="0 0 52 52"><line x1="8" y1="44" x2="46" y2="44" stroke="var(--grey-bar)" stroke-width="2"/><rect x="11" y="26" width="8" height="18" rx="2" fill="var(--grey-bar)"/><rect x="23" y="18" width="8" height="26" rx="2" fill="var(--green)"/><rect x="35" y="8" width="8" height="36" rx="2" fill="var(--green)"/><path d="M12 20 L26 12 L40 4" stroke="var(--coral)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M40 4l-6 1 4 5z" fill="var(--coral)"/></svg>
+        <div class="pc-eyebrow">PART 4 · 匿名評估案例</div>
+        <h2>某上市公司試算：<br>降約 300kW、年毛效益近百萬</h2>
+        <p>契約 1,500→1,200 kW，以 2 個滿配 stack 守約並疊加套利；結果仍須用完整 AMI 回放驗證。</p>
+        <div class="pc-flags"><span class="flag teal">業主匿名</span><span class="flag coral">初步試算 · 未含成本</span></div>
+        <div class="pc-go">進入 Part 4（7 頁）→</div>
+      </a>
+      <a class="part-card" href="#appendix">
+        <svg class="pc-icon" width="52" height="52" viewBox="0 0 52 52"><rect x="9" y="5" width="34" height="42" rx="5" fill="var(--green-soft)"/><rect x="15" y="13" width="5" height="5" rx="2.5" fill="var(--green)"/><rect x="24" y="14" width="14" height="3" rx="1.5" fill="var(--grey-bar)"/><rect x="15" y="23" width="5" height="5" rx="2.5" fill="var(--green)"/><rect x="24" y="24" width="14" height="3" rx="1.5" fill="var(--grey-bar)"/><rect x="15" y="33" width="5" height="5" rx="2.5" fill="#fff" stroke="var(--grey-bar)"/><rect x="24" y="34" width="14" height="3" rx="1.5" fill="var(--grey-bar)"/><circle cx="40" cy="40" r="10" fill="var(--coral)"/><path d="M35 40l4 4 6-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="pc-eyebrow">附錄 · 線上填寫</div>
+        <h2>儲能導入需求問卷<br>（業主用戶版）</h2>
+        <p>四節、以選擇題為主，附圖說輔助作答；台灣場域版。填完點「完成填寫」即寄出，顧問據此試算降容與 ATMOCE 配置。</p>
+        <div class="pc-flags"><span class="flag teal">線上表單 · 約 5 分鐘</span></div>
+        <div class="pc-go">開始填寫 →</div>
+      </a>
+    </div>
+
+    <div class="toc">
+      <div class="card">
+        <h3>PART 1 目錄</h3>
+        <a href="#p1-1"><span class="no">1</span>一句話結論：從「四選一」到「沒得選」</a>
+        <a href="#p1-2"><span class="no">2</span>現行義務：四條路任選，多數人避開儲能</a>
+        <a href="#p1-3"><span class="no">3</span>修法草案：「或」變「及」，替代路線消失</a>
+        <a href="#p1-4"><span class="no">4</span>一張表看懂：彈性履行 vs 強制建置</a>
+        <a href="#p1-5"><span class="no">5</span>三種情境，三種優先順序</a>
+        <a href="#p1-6"><span class="no">6</span>建議下一步</a>
+      </div>
+      <div class="card">
+        <h3>PART 2 目錄</h3>
+        <a href="#p2-1"><span class="no">1</span>一句話結論：價值來自多重效益疊加</a>
+        <a href="#p2-2"><span class="no">2</span>先賺最確定的錢：降容防超約排第一</a>
+        <a href="#p2-3"><span class="no">3</span>機制拆解：一次尖峰＝整月受罰</a>
+        <a href="#p2-4"><span class="no">4</span>降容 1,000kW，一年省逾兩百萬</a>
+        <a href="#p2-5"><span class="no">5</span>時間電價套利：批次生產價差最大</a>
+        <a href="#p2-6"><span class="no">6</span>需量反應：配合調度換電費扣減</a>
+        <a href="#p2-7"><span class="no">7</span>電力交易平台：聚合是必經之路</a>
+        <a href="#p2-8"><span class="no">8</span>用電大戶義務：儲能履行還能賺扣減</a>
+        <a href="#p2-9"><span class="no">9</span>附加效益：韌性與新收入</a>
+        <a href="#p2-10"><span class="no">10</span>我適合哪一層？</a>
+        <a href="#p2-11"><span class="no">11</span>下一步行動清單</a>
+      </div>
+      <div class="card">
+        <h3>PART 3 目錄</h3>
+        <a href="#p3-1"><span class="no">1</span>全球首款 AC 可堆疊工商儲能</a>
+        <a href="#p3-2"><span class="no">2</span>&lt;60V 本質安全＋三層防護</a>
+        <a href="#p3-3"><span class="no">3</span>賣點一：8kVA 一階，一顆一顆賣</a>
+        <a href="#p3-4"><span class="no">4</span>賣點一：缺多少補多少，零浪費</a>
+        <a href="#p3-5"><span class="no">5</span>賣點二：降低光電降載與棄電</a>
+        <a href="#p3-6"><span class="no">6</span>賣點三：三相三線原生支援</a>
+        <a href="#p3-7"><span class="no">7</span>賣點三：先評估低壓側配置</a>
+        <a href="#p3-8"><span class="no">8</span>總結與行動呼籲</a>
+      </div>
+      <div class="card">
+        <h3>PART 4 目錄</h3>
+        <a href="#p4-1"><span class="no">1</span>案例：契約 1,500 → 1,200 kW</a>
+        <a href="#p4-2"><span class="no">2</span>負載判讀：風險是短時突發尖峰</a>
+        <a href="#p4-3"><span class="no">3</span>容量反推：2 個滿配 stack 是基準</a>
+        <a href="#p4-4"><span class="no">4</span>EMS：15 分鐘滾動預測、事件放電</a>
+        <a href="#p4-5"><span class="no">5</span>收益結構：確定收益＋套利疊加</a>
+        <a href="#p4-6"><span class="no">6</span>決策口徑與導入前審查清單</a>
+        <a href="#p4-7"><span class="no">7</span>導入時程（6~10 週）</a>
+      </div>
+      <div class="card">
+        <h3>附錄 · 問卷章節（業主用戶版）</h3>
+        <a href="#appendix"><span class="no">1</span>基本資料與用電契約（容量、商模）</a>
+        <a href="#appendix"><span class="no">2</span>場址環境（台灣場域版）</a>
+        <a href="#appendix"><span class="no">3</span>現地電力與 ATMOCE 適配</a>
+        <a href="#appendix"><span class="no">4</span>特殊需求與補充</a>
+      </div>
+    </div>
+
+    <div class="home-foot">
+      ① 現行用電大戶義務已生效；《能源管理法》行政院版草案仍在立法院審查，門檻、期限與容量尚待後續法規決定。
+      ② 電價採台電 2025-10-01 起實施之現行表；實際效益仍須以業主電號、價別與 15 分鐘 AMI 資料重算。
+    </div>
+  </div>
+</div>
+
+<!-- ================= PART 1 ================= -->
+<div class="view" id="view-p1">
+
+  <!-- P1-1 -->
+  <section class="slide" id="p1-1">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 1 · 用電大戶法規 · 01</div>
+        <h1>現在必須做一件事，未來很可能要做兩件事</h1>
+        <div class="sub">契約容量 5,000kW 以上的用電大戶，目前已有法定綠能義務；立法院審議中的草案，可能讓義務從「彈性履行」變「強制建置」。</div>
+      </div>
+      <div class="flags"><span class="flag green">現行有效</span><span class="flag amber">修法審議中</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="big-callout">
+        <div class="label">一句話結論</div>
+        <div class="answer">現行義務是可擇一或混合履行；行政院版草案若通過，達門檻用戶還可能新增「自用發電設備及儲能設備」義務。</div>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 900 240" width="100%" role="img" aria-label="現行四選一與草案強制建置的對比圖">
+          <rect x="20" y="20" width="380" height="200" rx="14" fill="var(--green-soft)"/>
+          <text x="210" y="52" text-anchor="middle" font-size="17" font-weight="800" fill="var(--green)">現行《再生能源發展條例》</text>
+          <g font-size="13" fill="var(--ink)" text-anchor="middle">
+            <rect x="45" y="72" width="150" height="38" rx="8" fill="#fff" stroke="var(--line)"/><text x="120" y="96">① 自建再生能源</text>
+            <rect x="225" y="72" width="150" height="38" rx="8" fill="#fff" stroke="var(--line)"/><text x="300" y="96">② 設置儲能</text>
+            <rect x="45" y="150" width="150" height="38" rx="8" fill="#fff" stroke="var(--line)"/><text x="120" y="174">③ 購買綠電憑證</text>
+            <rect x="225" y="150" width="150" height="38" rx="8" fill="#fff" stroke="var(--line)"/><text x="300" y="174">④ 繳納代金</text>
+          </g>
+          <circle cx="210" cy="130" r="21" fill="var(--green)"/>
+          <text x="210" y="137" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">或</text>
+          <path d="M415 120h55" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 5"/>
+          <path d="M470 120l-12-8v16z" fill="var(--muted)"/>
+          <text x="442" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">草案若通過</text>
+          <rect x="490" y="20" width="390" height="200" rx="14" fill="var(--coral-soft)"/>
+          <text x="685" y="52" text-anchor="middle" font-size="17" font-weight="800" fill="var(--coral)">《能源管理法》修正草案</text>
+          <g font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">
+            <rect x="515" y="95" width="150" height="60" rx="8" fill="#fff" stroke="var(--coral)" stroke-width="2"/><text x="590" y="130">自用發電設備</text>
+            <rect x="705" y="95" width="150" height="60" rx="8" fill="#fff" stroke="var(--coral)" stroke-width="2"/><text x="780" y="130">儲能設備</text>
+          </g>
+          <circle cx="685" cy="125" r="21" fill="var(--coral)"/>
+          <text x="685" y="132" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">及</text>
+          <text x="685" y="196" text-anchor="middle" font-size="13" fill="var(--coral)" font-weight="700">兩者都要建置，草案未見替代路線</text>
+        </svg>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>依據：<a class="source-link" href="https://law.moea.gov.tw/LawContent.aspx?id=GL001116&media=print" target="_blank" rel="noopener">現行管理辦法</a>｜<a class="source-link" href="https://ppg.ly.gov.tw/ppg/bills/201110215640000/details" target="_blank" rel="noopener">行政院版修法進度</a></span><span class="pageno">1 / 6</span></footer>
   </section>
 
-  <main>
-    <section id="part1" class="section">
-      <div class="section-title">
-        <div>
-          <p class="eyebrow">Part 1</p>
-          <h2>用電大戶法規說明</h2>
-          <p>一句話先行：現在依法必須做一件事，未來很可能要做兩件事。</p>
-        </div>
-        <div class="part-switch">
-          <a class="button" href="#part2">到 Part 2</a>
-          <a class="button" href="#part3">到問卷</a>
-        </div>
+  <!-- P1-2 -->
+  <section class="slide" id="p1-2">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 1 · 現行制度 · 02</div>
+        <h2>現行義務可擇一，也可混合履行</h2>
+        <div class="sub">門檻為與台電簽訂之契約容量 5,000kW 以上；企業可依場地、成本與採購策略配置履行組合。</div>
       </div>
-
-      <div class="slide-grid">
-        <article class="panel">
-          <h3>一頁說清現況</h3>
-          <p class="lead">契約容量 5,000kW 以上的用電大戶，目前已有再生能源義務，建議與儲能規劃一起檢視。</p>
-          <div class="callout">現行制度的關鍵字是「或」：自建再生能源、設置儲能、購買綠電憑證、繳代金，四選一或混合履行。</div>
-          <table class="data-table">
-            <tr><th>項目</th><th>內容</th></tr>
-            <tr><td>適用對象</td><td>與台電簽訂契約容量達 5,000kW 以上</td></tr>
-            <tr><td>義務量</td><td>前一年平均契約容量的 10%</td></tr>
-            <tr><td>緩衝期</td><td>5 年，早完成有義務量減免，最高 40%</td></tr>
+      <div class="flags"><span class="flag green">現行有效</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="three-col">
+        <div class="metric green"><div class="k">5,000<span style="font-size:.55em"> kW</span></div><div class="t">適用門檻：與台電簽訂之契約容量</div></div>
+        <div class="metric green"><div class="k">10%</div><div class="t">義務量：前一年平均契約容量的一成</div></div>
+        <div class="metric amber"><div class="k">5 年<span style="font-size:.55em">｜減免至多40%</span></div><div class="t">緩衝期：早完成享義務量減免</div></div>
+      </div>
+      <div class="two-col">
+        <div class="table-wrap">
+          <table style="min-width:0">
+            <tr><th>履行方式（擇一或混合）</th><th>決策特性</th></tr>
+            <tr><td>① 自行設置再生能源設備</td><td><span class="chip green">自有資產</span></td></tr>
+            <tr><td>② 購買再生能源電力及憑證</td><td><span class="chip green">採購彈性</span></td></tr>
+            <tr><td>③ 設置儲能設備</td><td><span class="chip teal">可兼顧用電管理</span></td></tr>
+            <tr><td>④ 繳納代金</td><td><span class="chip amber">替代履行</span></td></tr>
           </table>
-        </article>
-
-        <article class="panel">
-          <h3>修法動向的差異</h3>
-          <p class="lead">能源管理法修正草案仍在審議，尚未三讀；但方向是讓特定容量用戶同時設置自用發電與儲能。</p>
-          <div class="diagram law-flow" aria-label="現行與草案比較圖">
-            <div class="law-card">
-              <strong>現行：或</strong>
-              <ul class="list">
-                <li>發電、儲能、憑證、代金可擇一</li>
-                <li>企業可依成本與場地彈性選擇</li>
-                <li>偏向義務履行工具箱</li>
-              </ul>
-            </div>
-            <div class="operator">VS</div>
-            <div class="law-card">
-              <strong>草案：及</strong>
-              <ul class="list">
-                <li>自用發電設備及儲能設備</li>
-                <li>草案未見憑證或代金替代路線</li>
-                <li>偏向強制建置能力</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <article class="panel">
-          <h3>差異表：法規決策版</h3>
-          <table class="data-table">
-            <tr><th>比較項目</th><th>現行制度</th><th>修法草案</th></tr>
-            <tr><td>法律狀態</td><td>現行有效</td><td>審議中，尚未生效</td></tr>
-            <tr><td>履行邏輯</td><td>四選一，彈性</td><td>發電與儲能同時具備</td></tr>
-            <tr><td>替代路線</td><td>可用憑證或代金</td><td>草案未見替代路線</td></tr>
-            <tr><td>罰則方向</td><td>未達義務量繳代金</td><td>限期改善，15-75 萬罰鍰，得按次處罰</td></tr>
-          </table>
-        </article>
-
-        <article class="panel">
-          <h3>業主該怎麼判斷</h3>
-          <ul class="list">
-            <li>若目前靠購買憑證或繳代金履行，草案通過後可能成為優先規劃對象。</li>
-            <li>若已有自建發電但尚未設儲能，應先確認場地、併網與消防安規條件。</li>
-            <li>若已具備發電與儲能，需追蹤未來子法的容量門檻、期限與認定標準。</li>
+        </div>
+        <div class="card">
+          <b>公開統計顯示什麼？</b>
+          <ul class="list" style="margin-top:12px">
+            <li>經濟部 2025 年資料：購電及憑證約 495MW、自建再生能源約 196.3MW。</li>
+            <li>儲能履行量約 5.2MW，現階段占比相對低。</li>
+            <li>決策不應只看義務量；應把降容、防超約與時間電價效益一併試算。</li>
           </ul>
-          <div class="diagram">
-            <div class="pill-row">
-              <span class="pill">確認義務量</span>
-              <span class="pill">盤點履行方式</span>
-              <span class="pill">評估場地</span>
-              <span class="pill">試算容量</span>
-              <span class="pill">追蹤修法</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="part2" class="section">
-      <div class="section-title">
-        <div>
-          <p class="eyebrow">Part 2</p>
-          <h2>表後儲能應用效益</h2>
-          <p>先鎖定最確定的固定成本節省，再疊加條件式收益與韌性價值。</p>
-        </div>
-        <div class="part-switch">
-          <a class="button" href="#part1">到 Part 1</a>
-          <a class="button" href="#part3">到問卷</a>
         </div>
       </div>
+    </div>
+    <footer class="slide-foot"><span><a class="source-link" href="https://www.moea.gov.tw/MNS/Populace/news/News.aspx?kind=1&menu_id=40&news_id=118271" target="_blank" rel="noopener">經濟部用電大戶履行情形</a>｜現行管理辦法</span><span class="pageno">2 / 6</span></footer>
+  </section>
 
-      <div class="slide-grid">
-        <article class="panel">
-          <h3>三層應用架構</h3>
-          <p class="lead">越底層越穩、無門檻；越上層收益越高，但需要資格或市場條件。</p>
-          <table class="data-table">
-            <tr><th>層級</th><th>應用</th><th>門檻</th></tr>
-            <tr><td>基本應用</td><td>契約容量優化、時間電價套利、需量反應負載管理</td><td>無</td></tr>
-            <tr><td>條件式應用</td><td>電力交易平台、用電大戶再生能源義務</td><td>1MW / 5,000kW</td></tr>
-            <tr><td>附加效益</td><td>微電網、備援電力、備用供電容量</td><td>選擇性</td></tr>
-          </table>
-        </article>
+  <!-- P1-3 -->
+  <section class="slide" id="p1-3">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 1 · 修法動向 · 03</div>
+        <h2>草案把「或」改成「及」——替代路線消失</h2>
+        <div class="sub">《能源管理法》部分條文修正草案（行政院提案第 11021564 號，2026-05-14 送立法院；截至 2026-08-05 仍在經濟委員會審查，尚未三讀）。</div>
+      </div>
+      <div class="flags"><span class="flag amber">修法審議中</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="big-callout" style="background:#b74333">
+        <div class="label">草案新增條文核心邏輯</div>
+        <div class="answer">「契約容量達一定容量者，應於一定期限內設置一定裝置容量以上之<u>自用發電設備及儲能設備</u>。」</div>
+        <div class="more">草案條文本身未列購買憑證或繳代金替代路線；但適用門檻、期限、容量與設備方式仍待主管機關另定。</div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <b>新增稽查機制</b>
+          <p style="margin-top:8px;font-size:.94rem">主管機關可派員或<b>委託專業機構</b>對用戶實施稽查，用戶不得規避、妨礙或拒絕。</p>
+        </div>
+        <div class="card" style="border-color:#f2c4b8">
+          <b style="color:var(--coral)">罰則明確化</b>
+          <p style="margin-top:8px;font-size:.94rem">未依規定設置、經限期改善仍未完成：<b>罰鍰 15 萬～75 萬元，並得按次處罰</b>。</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width:0">
+          <tr><th>草案狀態</th><th>企業現在可做</th><th>仍待法規確認</th></tr>
+          <tr><td>經濟委員會審查中</td><td>盤點場地、負載與既有設備</td><td>門檻、期限、容量與設備方式</td></tr>
+        </table>
+      </div>
+    </div>
+    <footer class="slide-foot"><span><a class="source-link" href="https://ppg.ly.gov.tw/ppg/download/agenda1/02/pdf/11/05/11/LCEWA01_110511_00173.pdf" target="_blank" rel="noopener">行政院版草案原文</a>｜草案可能修正或不通過，僅供情境規劃</span><span class="pageno">3 / 6</span></footer>
+  </section>
 
-        <article class="panel">
-          <h3>先賺最確定的錢</h3>
-          <p class="lead">契約容量優化與防超約，攻擊的是每月固定成本，也是客戶最容易感受到的痛點。</p>
-          <div class="diagram stack-diagram">
-            <div class="meter">
-              <strong>台電需量</strong>
-              <div class="meter-line"></div>
-              <span>一次 15 分鐘尖峰，決定整月計費基礎。</span>
-            </div>
-            <div class="battery" aria-label="儲能櫃圖示">
-              <span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <div class="meter">
-              <strong>削峰放電</strong>
-              <div class="meter-line"></div>
-              <span>把市電需量壓回契約容量內。</span>
-            </div>
+  <!-- P1-4 -->
+  <section class="slide" id="p1-4">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 1 · 差異總覽 · 04</div>
+        <h2>一張表看懂：彈性履行 vs. 強制建置</h2>
+      </div>
+      <div class="flags"><span class="flag green">現行有效</span><span class="flag amber">修法審議中</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:22%">比較項目</th><th>現行《再生能源發展條例》§12</th><th>《能源管理法》修法草案</th></tr>
+          <tr><td><b>法律狀態</b></td><td><span class="chip green">現行有效</span></td><td><span class="chip amber">截至 2026-08-05 審議中</span></td></tr>
+          <tr><td><b>履行邏輯</b></td><td>四選一（彈性）</td><td><b style="color:var(--coral)">發電＋儲能同時具備（強制）</b></td></tr>
+          <tr><td><b>憑證／代金替代</b></td><td>可以</td><td>草案未見替代路線</td></tr>
+          <tr><td><b>稽查機制</b></td><td>既有查核</td><td>新增可委託第三方稽查</td></tr>
+          <tr><td><b>罰則</b></td><td>未達義務量繳代金</td><td>限期改善＋罰鍰 15–75 萬、按次處罰</td></tr>
+        </table>
+      </div>
+      <div class="formula">判讀重點：現行義務必須先完成；草案則作為新增資本支出的風險情境。<b>現在先保留場地、併接與預算彈性</b>，不等於假設草案必然通過。</div>
+    </div>
+    <footer class="slide-foot"><span>資料整理自經濟部現行法規與行政院版草案；門檻與容量尚未定案</span><span class="pageno">4 / 6</span></footer>
+  </section>
+
+  <!-- P1-5 -->
+  <section class="slide" id="p1-5">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 1 · 對您的意義 · 05</div>
+        <h2>三種情境，三種優先順序——您是哪一種？</h2>
+      </div>
+      <div class="flags"><span class="flag amber">依草案方向推演</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="three-col">
+        <div class="card" style="border-top:5px solid var(--coral)">
+          <span class="chip coral">優先規劃對象</span>
+          <h3 style="margin:10px 0 8px;font-size:1.08rem">目前用「憑證／代金」履行</h3>
+          <p style="font-size:.92rem;color:var(--muted)">草案若通過，這條路將走不通。建議<b style="color:var(--ink)">提早評估自建發電＋儲能</b>的場地與預算。</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--amber)">
+          <span class="chip amber">需求將提前浮現</span>
+          <h3 style="margin:10px 0 8px;font-size:1.08rem">已自建發電、尚未設儲能</h3>
+          <p style="font-size:.92rem;color:var(--muted)">草案方向與現況有落差，<b style="color:var(--ink)">儲能建置需求會提前</b>，宜先卡位評估。</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--green)">
+          <span class="chip green">相對從容</span>
+          <h3 style="margin:10px 0 8px;font-size:1.08rem">發電與儲能兩者皆備</h3>
+          <p style="font-size:.92rem;color:var(--muted)">留意子法公告的<b style="color:var(--ink)">容量門檻與期限</b>，確認既有設備符合未來認定標準。</p>
+        </div>
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 900 140" width="100%" role="img" aria-label="三種情境的急迫度排序">
+          <text x="20" y="30" font-size="13" fill="var(--muted)">急迫度</text>
+          <rect x="20" y="44" width="600" height="26" rx="13" fill="var(--coral)"/>
+          <text x="34" y="62" font-size="13" fill="#fff" font-weight="700">憑證／代金族：立即啟動評估</text>
+          <rect x="20" y="78" width="420" height="26" rx="13" fill="var(--amber)"/>
+          <text x="34" y="96" font-size="13" fill="#fff" font-weight="700">有發電無儲能：一年內規劃</text>
+          <rect x="20" y="112" width="260" height="18" rx="9" fill="var(--grey-bar)"/>
+          <text x="292" y="126" font-size="12" fill="var(--muted)">兩者皆備：持續追蹤子法</text>
+        </svg>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>實際義務內容以最終公布之法規及子法為準</span><span class="pageno">5 / 6</span></footer>
+  </section>
+
+  <!-- P1-6 -->
+  <section class="slide" id="p1-6">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 1 · 行動建議 · 06</div>
+        <h2>下一步：確認現況、追蹤草案、提前規劃</h2>
+      </div>
+      <div class="flags"><span class="flag green">可立即執行</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="table-wrap">
+        <table style="min-width:0">
+          <tr><th>階段</th><th>必要輸入</th><th>決策輸出</th></tr>
+          <tr><td><b>1｜義務體檢</b></td><td>契約容量、履行方式、義務量</td><td>現行合規缺口</td></tr>
+          <tr><td><b>2｜政策追蹤</b></td><td>草案進度、主管機關子法</td><td>門檻與時程情境</td></tr>
+          <tr><td><b>3｜提前規劃</b></td><td>場地、單線圖、帳單與 AMI</td><td>容量與財務初算</td></tr>
+        </table>
+      </div>
+      <div class="big-callout">
+        <div class="label">銜接 PART 2</div>
+        <div class="answer">合規只是底線——選對做法，儲能同時是「會賺錢的資產」。</div>
+        <div class="more">下一部分：表後儲能如何先止血、再逐層疊加收益。<a href="#p2-1" style="color:#ffd98a;font-weight:800"> 前往 Part 2 →</a></div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>本頁建議不構成法律意見；義務認定以主管機關公告為準</span><span class="pageno">6 / 6</span></footer>
+  </section>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="view" id="view-p2">
+
+  <!-- P2-1 -->
+  <section class="slide" id="p2-1">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 表後儲能效益 · 01</div>
+        <h1>儲能的價值不是單一功能，而是多重效益疊加</h1>
+        <div class="sub">三層應用架構：越底層越穩、無門檻；越上層收益越高、但有資格門檻。基本應用與條件式收益可同時進行。</div>
+      </div>
+      <div class="flags"><span class="flag green">決策原則</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-40">
+        <div class="fig">
+          <svg viewBox="0 0 420 300" width="100%" role="img" aria-label="三層應用金字塔">
+            <polygon points="150,20 270,20 310,110 110,110" fill="var(--coral-soft)" stroke="var(--coral)" stroke-width="2"/>
+            <text x="210" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="var(--coral)">附加效益</text>
+            <text x="210" y="80" text-anchor="middle" font-size="11" fill="var(--muted)">微電網備援 · 淨尖峰能力</text>
+            <polygon points="110,120 310,120 350,200 70,200" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+            <text x="210" y="152" text-anchor="middle" font-size="14" font-weight="800" fill="#b07708">條件式應用</text>
+            <text x="210" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">交易平台 ≥1MW · 大戶義務 ≥5,000kW</text>
+            <polygon points="70,210 350,210 390,290 30,290" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2.5"/>
+            <text x="210" y="244" text-anchor="middle" font-size="15" font-weight="800" fill="var(--green)">基本應用（無門檻，人人可做）</text>
+            <text x="210" y="266" text-anchor="middle" font-size="11" fill="var(--muted)">契約容量優化 · 時間電價套利 · 需量反應</text>
+          </svg>
+          <div class="cap">↑ 收益越高、門檻越高｜↓ 越穩、立即產生現金流</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="big-callout">
+            <div class="label">策略建議</div>
+            <div class="answer">先鎖定基本應用回收成本，再逐層疊加上層收益。</div>
           </div>
-        </article>
+          <div class="table-wrap">
+            <table style="min-width:0">
+              <tr><th>層級</th><th>效益</th><th>門檻</th></tr>
+              <tr><td><b style="color:var(--green)">基本應用</b></td><td>節費／節電</td><td>無</td></tr>
+              <tr><td><b style="color:#b07708">條件式應用</b></td><td>收益／節費</td><td>≥1MW／≥5,000kW</td></tr>
+              <tr><td><b style="color:var(--coral)">附加效益</b></td><td>韌性／收益</td><td>選擇性</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>來源：台電《表後儲能系統之應用效益與發展趨勢》、永餘智能《如何透過儲能提升收益與契約優化》</span><span class="pageno">1 / 11</span></footer>
+  </section>
 
-        <article class="panel">
-          <h3>降容與防超約</h3>
-          <ul class="list">
-            <li>需量以每 15 分鐘為計費單位，當月最高值決定計費基礎。</li>
-            <li>超出契約容量 10% 以內罰 2 倍，超過 10% 罰 3 倍基本電費。</li>
-            <li>儲能在尖峰 15 分鐘放電補缺口，可帶來結構性節費與罰款風險止血。</li>
+  <!-- P2-2 -->
+  <section class="slide" id="p2-2">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 基本應用邏輯 · 02</div>
+        <h2>先賺「最確定」的錢：契約容量優化排第一</h2>
+        <div class="sub">三項基本應用不是平行選項，而是依「效益確定性」排序。</div>
+      </div>
+      <div class="flags"><span class="flag green">無資格門檻</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 214" width="100%" role="img" aria-label="三項基本應用的效益確定性排序">
+          <g font-size="14">
+            <text x="20" y="40" font-weight="800" fill="var(--ink)">第一｜契約容量優化／防超約</text>
+            <rect x="20" y="50" width="700" height="26" rx="13" fill="var(--coral)"/>
+            <text x="732" y="68" font-size="13" fill="var(--coral)" font-weight="800">確定性最高</text>
+            <text x="34" y="68" font-size="12.5" fill="#fff" font-weight="700">固定成本永久下降 · 每月穩定入帳 · 可入帳 (bankable)</text>
+            <text x="20" y="116" font-weight="700" fill="var(--muted)">第二｜時間電價套利</text>
+            <rect x="20" y="126" width="440" height="22" rx="11" fill="var(--grey-bar)"/>
+            <text x="474" y="142" font-size="12" fill="var(--muted)">中：看尖離峰價差與充放循環</text>
+            <text x="20" y="184" font-weight="700" fill="var(--muted)">第三｜需量反應負載管理</text>
+            <rect x="20" y="194" width="360" height="22" rx="11" fill="var(--grey-bar)"/>
+            <text x="394" y="210" font-size="12" fill="var(--muted)">中：看台電調度次數</text>
+          </g>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <b>為什麼降容防超約排第一？</b>
+          <ul class="list" style="margin-top:10px">
+            <li>攻擊的是<b>基本電費</b>——不論當月用多少都要繳的固定成本。</li>
+            <li>打中客戶「已經在流血」的痛點：超約罰單每月看得到。</li>
+            <li>不需併入交易平台、不必達 1MW，<b>今天就能做</b>。</li>
           </ul>
-          <div class="chart-bars" aria-label="調降契約容量年節省圖">
-            <div class="bar"><span>特高壓</span><span style="width: 96%"></span><b>NT$ 2,210,700/年</b></div>
-            <div class="bar"><span>高壓</span><span style="width: 100%"></span><b>NT$ 2,286,300/年</b></div>
-          </div>
-        </article>
+        </div>
+        <div class="big-callout" style="background:var(--teal)">
+          <div class="label">對業主的第一句話</div>
+          <div class="answer">不是「你可以參與電力交易賺錢」，而是「你每個月被罰的超約費，我可以直接幫你止血」。</div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>基本應用＝無資格門檻、立即現金流，用來回收投資、降低專案風險</span><span class="pageno">2 / 11</span></footer>
+  </section>
 
-        <article class="panel">
-          <h3>套利、需量反應與交易平台</h3>
-          <p class="lead">基本應用可作為投資回收底盤；當規模或聚合條件足夠，再加入市場收益。</p>
-          <div class="pill-row">
-            <span class="pill">時間電價套利</span>
-            <span class="pill">需量反應</span>
-            <span class="pill">sReg</span>
-            <span class="pill">即時備轉</span>
-            <span class="pill">補充備轉</span>
-            <span class="pill">VPP 聚合</span>
-          </div>
-          <div class="callout">單一中小工廠若難以達 1MW，聚合是進入電力交易平台的必要路徑。</div>
-        </article>
+  <!-- P2-3 -->
+  <section class="slide" id="p2-3">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 機制拆解 · 03</div>
+        <h2>一次尖峰＝整月受罰：15 分鐘決定你的帳單</h2>
+        <div class="sub">台電基本電費按「契約容量」計費；當月最高的一筆 15 分鐘需量，決定整月計費基礎。</div>
+      </div>
+      <div class="flags"><span class="flag coral">超約罰 2～3 倍</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 300" width="100%" role="img" aria-label="需量曲線與儲能削峰示意圖">
+          <line x1="50" y1="20" x2="50" y2="260" stroke="var(--line)" stroke-width="2"/>
+          <line x1="50" y1="260" x2="870" y2="260" stroke="var(--line)" stroke-width="2"/>
+          <text x="20" y="30" font-size="12" fill="var(--muted)">kW</text>
+          <text x="850" y="282" font-size="12" fill="var(--muted)">時間</text>
+          <rect x="50" y="20" width="820" height="90" fill="var(--coral-soft)" opacity=".45"/>
+          <text x="66" y="44" font-size="12.5" fill="var(--coral)" font-weight="700">超約區：超出 10% 以內罰 2 倍、超過 10% 罰 3 倍基本電費</text>
+          <line x1="50" y1="110" x2="870" y2="110" stroke="var(--ink)" stroke-width="2" stroke-dasharray="8 6"/>
+          <text x="862" y="100" font-size="13" font-weight="800" fill="var(--ink)" text-anchor="end">契約容量</text>
+          <polyline points="50,225 120,205 190,215 260,185 330,160 385,130 430,60 475,130 540,175 610,160 680,200 750,190 820,215 870,220"
+            fill="none" stroke="var(--grey-bar)" stroke-width="4" stroke-linejoin="round"/>
+          <polyline points="385,130 430,60 475,130" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linejoin="round"/>
+          <polyline points="385,130 415,112 445,112 475,130" fill="none" stroke="var(--green)" stroke-width="4" stroke-dasharray="7 5" stroke-linejoin="round"/>
+          <path d="M430 66 L430 100" stroke="var(--green)" stroke-width="3"/>
+          <path d="M430 106l-7-11h14z" fill="var(--green)"/>
+          <text x="446" y="88" font-size="13" font-weight="800" fill="var(--green)">儲能放電補缺口</text>
+          <path d="M385 272 h90" stroke="var(--coral)" stroke-width="3"/>
+          <text x="430" y="292" text-anchor="middle" font-size="12.5" fill="var(--coral)" font-weight="800">關鍵 15 分鐘</text>
+        </svg>
+        <div class="cap">一個瞬間高峰會讓整月按高需量計費——儲能在關鍵 15 分鐘放電，把市電需量壓回契約容量以內</div>
+      </div>
+      <div class="two-col">
+        <div class="metric green"><div class="k">效益 ①</div><div class="t"><b>平時削峰 → 調降經常契約容量</b> → 每月基本電費永久下降（結構性節費）</div></div>
+        <div class="metric coral"><div class="k">效益 ②</div><div class="t"><b>突發尖峰時削峰</b> → 避免 2 倍／3 倍超約罰款（風險止血）</div></div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>需量以每 15 分鐘為一個計費單位；罰則依台電營業規章</span><span class="pageno">3 / 11</span></footer>
+  </section>
 
-        <article class="panel">
-          <h3>用電大戶義務與儲能</h3>
-          <table class="data-table">
-            <tr><th>項目</th><th>規則</th></tr>
-            <tr><td>義務裝置容量</td><td>前一年度平均契約容量 x 10%</td></tr>
-            <tr><td>儲能設置容量</td><td>義務裝置容量 x 最小供電時數 2 小時</td></tr>
-            <tr><td>履行期限</td><td>自通知當年 1/1 起 5 年內履行</td></tr>
-            <tr><td>認證</td><td>UL 9540 / UL 9540FE / IEC 62933-5-2 / CNS 62933-5-2</td></tr>
+  <!-- P2-4 -->
+  <section class="slide" id="p2-4">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 降容效益 · 04</div>
+        <h2>調降 1,000kW 經常契約，一年省下超過兩百萬</h2>
+      </div>
+      <div class="flags"><span class="flag green">台電現行費率 · 2025-10-01 起</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="metric green" style="text-align:center;padding:34px 20px">
+          <div class="t" style="margin-bottom:6px">特高壓用戶 · 年節省</div>
+          <div class="k">NT$ 2,210,700</div>
+        </div>
+        <div class="metric green" style="text-align:center;padding:34px 20px">
+          <div class="t" style="margin-bottom:6px">高壓用戶 · 年節省</div>
+          <div class="k">NT$ 2,286,300</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width:0">
+          <tr><th>供電別</th><th class="num">夏月基本費</th><th class="num">非夏月基本費</th><th class="num">調降 1,000kW 年節省</th></tr>
+          <tr><td>高壓</td><td class="num">223.60</td><td class="num">166.90</td><td class="num"><b>NT$2,286,300</b></td></tr>
+          <tr><td>特高壓</td><td class="num">217.30</td><td class="num">160.60</td><td class="num"><b>NT$2,210,700</b></td></tr>
+        </table>
+      </div>
+      <div class="formula">這筆錢的性質：<b>不是「可能賺到」的收益，而是「確定省下」的固定成本</b>——每月穩定、可預測、可入帳，是儲能專案回收投資的基石。</div>
+      <div class="card">
+        <b>疊加邏輯</b>
+        <p style="margin-top:8px;font-size:.94rem">降容節費（確定）＋ 防超約止血（保險）＋ 之後各層收益（加分）——同一套儲能設備，效益層層疊加。</p>
+      </div>
+    </div>
+    <footer class="slide-foot"><span><a class="source-link" href="https://www.taipower.com.tw/media/dhuhrppu/%E7%B0%A1%E8%A6%81%E9%9B%BB%E5%83%B9%E8%A1%A8.pdf?mediaDL=true" target="_blank" rel="noopener">台電 2025-10-01 起電價表</a>｜未含功率因數、超約及其他計費項目</span><span class="pageno">4 / 11</span></footer>
+  </section>
+
+  <!-- P2-5 -->
+  <section class="slide" id="p2-5">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 基本應用 ② · 05</div>
+        <h2>時間電價套利：批次生產的價差最大</h2>
+        <div class="sub">離峰充電、尖峰放電自用，賺取價差。</div>
+      </div>
+      <div class="flags"><span class="flag green">台電現行費率 · 2025-10-01 起</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 280" width="100%" role="img" aria-label="夏月尖離峰價差長條圖">
+          <text x="20" y="28" font-size="14" font-weight="800" fill="var(--ink)">夏月尖離峰價差（元／度）</text>
+          <line x1="60" y1="240" x2="860" y2="240" stroke="var(--line)" stroke-width="2"/>
+          <g text-anchor="middle">
+            <rect x="100" y="100" width="110" height="140" rx="6" fill="var(--grey-bar)"/>
+            <text x="155" y="88" font-size="16" font-weight="800" fill="var(--muted)">6.86</text>
+            <text x="155" y="262" font-size="12.5" fill="var(--muted)">三段式 · 高壓</text>
+            <rect x="300" y="112" width="110" height="128" rx="6" fill="var(--grey-bar)"/>
+            <text x="355" y="100" font-size="16" font-weight="800" fill="var(--muted)">6.29</text>
+            <text x="355" y="262" font-size="12.5" fill="var(--muted)">三段式 · 特高壓</text>
+            <rect x="500" y="50" width="110" height="190" rx="6" fill="var(--coral)"/>
+            <text x="555" y="38" font-size="19" font-weight="900" fill="var(--coral)">9.29</text>
+            <text x="555" y="262" font-size="12.5" font-weight="800" fill="var(--coral)">批次生產 · 高壓</text>
+            <rect x="700" y="67" width="110" height="173" rx="6" fill="var(--grey-bar)"/>
+            <text x="755" y="55" font-size="16" font-weight="800" fill="var(--muted)">8.45</text>
+            <text x="755" y="262" font-size="12.5" fill="var(--muted)">批次生產 · 特高壓</text>
+          </g>
+        </svg>
+        <div class="cap">非夏月價差：三段式 3.15／2.85，批次生產仍達 <b style="color:var(--coral)">8.91／8.13</b> —— 批次生產全年皆有大價差</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>三段式時間電價（夏月，元／度）</th><th class="num">尖峰</th><th class="num">半尖峰</th><th class="num">離峰</th></tr>
+          <tr><td>高壓</td><td class="num">9.39</td><td class="num">5.85</td><td class="num">2.53</td></tr>
+          <tr><td>特高壓</td><td class="num">8.69</td><td class="num">5.38</td><td class="num">2.40</td></tr>
+        </table>
+      </div>
+    </div>
+    <footer class="slide-foot"><span><a class="source-link" href="https://www.taipower.com.tw/media/dhuhrppu/%E7%B0%A1%E8%A6%81%E9%9B%BB%E5%83%B9%E8%A1%A8.pdf?mediaDL=true" target="_blank" rel="noopener">台電 2025-10-01 起電價表</a>｜圖中 9.29／8.45 為批次生產夏月尖離峰價差</span><span class="pageno">5 / 11</span></footer>
+  </section>
+
+  <!-- P2-6 -->
+  <section class="slide" id="p2-6">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 基本應用 ③ · 06</div>
+        <h2>需量反應：配合台電調度，換取電費扣減</h2>
+        <div class="sub">事先規劃或臨時調整用電；節電量 ＝ 實際抑低量(kW) × 抑低時數(小時)。</div>
+      </div>
+      <div class="flags"><span class="flag green">現行措施</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:18%">項目</th><th>日選時段型</th><th>保證反應型</th></tr>
+          <tr><td><b>時段</b></td><td>5–10 月，平日 18-20／16-20／16-22 時，抑低 2–6 小時</td><td>全年平日 13-22 時，系統需要時抑低 2／3／4 小時</td></tr>
+          <tr><td><b>電費扣減</b></td><td>每度 <b>1.69–2.47 元</b>流動電費扣減</td><td>基本電費每瓩最高扣 <b>93 元</b>；流動電費每度 <b>12 元</b></td></tr>
+        </table>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <b>另有「月選 8 日型」（計畫性減少用電）</b>
+          <p style="margin-top:8px;font-size:.94rem">每日抑低 7 小時，抑低量為經常契約 25%（不低於 50 瓩）。</p>
+        </div>
+        <div class="card" style="background:var(--teal-soft)">
+          <b>儲能的角色</b>
+          <p style="margin-top:8px;font-size:.94rem">台電調度時由儲能放電頂替市電，<b>產線不必真的停</b>——扣減照領、生產照跑。</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>方案細節依台電需量反應負載管理措施公告</span><span class="pageno">6 / 11</span></footer>
+  </section>
+
+  <!-- P2-7 -->
+  <section class="slide" id="p2-7">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 條件式應用 ④A · 07</div>
+        <h2>電力交易平台：1MW 門檻，聚合(VPP)是必經之路</h2>
+        <div class="sub">以「需量反應」態樣參與、賺取業外收入，並可納入年度節電量。</div>
+      </div>
+      <div class="flags"><span class="flag amber">門檻 ≥1MW</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="table-wrap">
+          <table style="min-width:0">
+            <tr><th>商品</th><th>反應時間</th><th>表後儲能參與</th></tr>
+            <tr><td>dReg</td><td>≤1 秒</td><td style="color:var(--muted)">主為表前</td></tr>
+            <tr class="hl-row"><td><b>sReg</b></td><td>≤10 秒</td><td><span class="chip coral">✓ 需量反應態樣</span></td></tr>
+            <tr><td>E-dReg</td><td>≤1 秒</td><td style="color:var(--muted)">主為表前</td></tr>
+            <tr class="hl-row"><td><b>即時備轉</b></td><td>≤10 分鐘</td><td><span class="chip coral">✓ 自用發電／需量反應</span></td></tr>
+            <tr class="hl-row"><td><b>補充備轉</b></td><td>≤30 分鐘</td><td><span class="chip coral">✓ 自用發電／需量反應</span></td></tr>
           </table>
-        </article>
+        </div>
+        <div class="fig">
+          <svg viewBox="0 0 420 260" width="100%" role="img" aria-label="VPP 聚合示意圖">
+            <g font-size="12" text-anchor="middle">
+              <rect x="20" y="20" width="110" height="46" rx="8" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+              <text x="75" y="40" font-weight="700">工廠 A</text><text x="75" y="56" fill="var(--muted)">400 kW</text>
+              <rect x="20" y="100" width="110" height="46" rx="8" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+              <text x="75" y="120" font-weight="700">工廠 B</text><text x="75" y="136" fill="var(--muted)">350 kW</text>
+              <rect x="20" y="180" width="110" height="46" rx="8" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+              <text x="75" y="200" font-weight="700">工廠 C</text><text x="75" y="216" fill="var(--muted)">300 kW</text>
+              <path d="M132 43 C 190 43 190 110 235 118 M132 123 L232 123 M132 203 C 190 203 190 136 235 128" stroke="var(--teal)" stroke-width="2.5" fill="none"/>
+              <rect x="238" y="95" width="100" height="56" rx="10" fill="var(--teal)"/>
+              <text x="288" y="118" fill="#fff" font-weight="800" font-size="13">聚合商</text>
+              <text x="288" y="136" fill="#fff" font-size="11.5">VPP ≥ 1MW</text>
+              <path d="M340 123 h38" stroke="var(--green)" stroke-width="3"/>
+              <path d="M382 123l-10-7v14z" fill="var(--green)"/>
+              <rect x="384" y="97" width="32" height="52" rx="6" fill="var(--green-soft)" stroke="var(--green)"/>
+              <text x="400" y="119" fill="var(--green)" font-size="10.5" font-weight="800">交易</text>
+              <text x="400" y="134" fill="var(--green)" font-size="10.5" font-weight="800">平台</text>
+            </g>
+          </svg>
+          <div class="cap">單一中小工廠難以達標 → 聚合跨過 1MW 門檻</div>
+        </div>
+      </div>
+      <div class="card">
+        <b>參與門檻</b>：交易容量 ≥1,000 瓩(1MW) · 表計 0.5 級 · 變比器誤差 ≤0.3% · 專業人員資格 1 張。<span class="note-src">sReg 無法計算節電量；計畫性減少用電用戶可同時參與輔助服務。</span>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>來源：台電電力交易平台商品規格</span><span class="pageno">7 / 11</span></footer>
+  </section>
 
-        <article class="panel">
-          <h3>下一步資料清單</h3>
-          <ul class="list">
-            <li>取得最近一年用電曲線與契約容量，試算降容與防超約效益。</li>
-            <li>以台電最新公告電價表核對費率，再進行正式報價。</li>
-            <li>判斷是否達 5,000kW 用電大戶門檻或 1MW 電力交易門檻。</li>
-            <li>確認場地、併網、消防、儲能設備認證與後續現勘條件。</li>
+  <!-- P2-8 -->
+  <section class="slide" id="p2-8">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 條件式應用 ④B · 08</div>
+        <h2>用電大戶義務：用儲能履行，還能賺電費扣減</h2>
+        <div class="sub">適用經常契約 ≥5,000 瓩用戶（呼應 Part 1 的法定義務）。</div>
+      </div>
+      <div class="flags"><span class="flag green">現行有效</span><span class="flag teal">連動 Part 1</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="formula">儲能設置容量 ＝ 前一年度平均契約容量 × <b>10%</b>（義務裝置容量）× 最小供電時數 <b>2 小時</b>｜自通知當年 1/1 起 <b>5 年內</b>履行</div>
+      <div class="two-col">
+        <div class="table-wrap">
+          <table style="min-width:0">
+            <tr><th>全年累積放電時數</th><th class="num">義務時數型</th><th class="num">累進回饋型</th></tr>
+            <tr><td>≤150 小時</td><td class="num">0.00</td><td class="num">1.00</td></tr>
+            <tr><td>151–400 小時</td><td class="num">0.00</td><td class="num">2.00</td></tr>
+            <tr class="hl-row"><td><b>≥401 小時</b></td><td class="num"><b style="color:var(--coral)">10.00</b></td><td class="num"><b>5.00</b></td></tr>
+          </table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="card">
+            <b>電費扣減（元／度）怎麼看？</b>
+            <p style="margin-top:8px;font-size:.93rem">放好放滿（≥401 小時）才有最高扣減——<b>義務儲能不該閒置，要當資產操作</b>。</p>
+          </div>
+          <div class="card" style="background:var(--green-soft)">
+            <b>儲能認證（擇一）</b>
+            <p style="margin-top:8px;font-size:.9rem">UL 9540 ｜ UL 9540FE ｜ IEC 62933-5-2 ｜ CNS 62933-5-2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span><a class="source-link" href="https://www.moea.gov.tw/MNS/Populace/news/News.aspx?kind=1&menu_id=40&news_id=104364" target="_blank" rel="noopener">經濟部公布之義務儲能需量反應方案</a>｜申請前須向台電確認現行資格與費率</span><span class="pageno">8 / 11</span></footer>
+  </section>
+
+  <!-- P2-9 -->
+  <section class="slide" id="p2-9">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 附加效益 ⑤⑥ · 09</div>
+        <h2>附加效益：停電不停產，容量還能賣錢</h2>
+      </div>
+      <div class="flags"><span class="flag amber">選擇性</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="card" style="border-top:5px solid var(--teal)">
+          <b style="font-size:1.05rem">⑤ 微電網／備援電力／能源優化</b>
+          <ul class="list" style="margin-top:12px">
+            <li>減少停電或電壓瞬降造成的<b>產線停產損失</b>（用電韌性）。</li>
+            <li>若系統具備離網與切換設計，可支援<b>關鍵負載備援</b>；不能只靠一般併網功能推定。</li>
+            <li>提高光電自用比例；憑證資格與計量邊界須依個案確認。</li>
           </ul>
-          <div class="callout">簡報結束後，請進入 Part 3 填寫初步配置問卷。</div>
-        </article>
-      </div>
-    </section>
-
-    <section id="part3" class="section">
-      <div class="section-title">
-        <div>
-          <p class="eyebrow">Part 3</p>
-          <h2>ESS 專案初步配置問卷</h2>
-          <p>Google 表單風格的靜態問卷，選擇題為主，必要資訊才開放填寫。</p>
         </div>
-        <div class="part-switch">
-          <a class="button" href="#part1">到 Part 1</a>
-          <a class="button" href="#part2">到 Part 2</a>
+        <div class="card" style="border-top:5px solid var(--green)">
+          <b style="font-size:1.05rem">⑥ 備用供電容量（淨尖峰能力）</b>
+          <p style="margin-top:10px;font-size:.93rem">販售淨尖峰能力予發電業／售電業。</p>
+          <div class="formula" style="margin-top:12px;font-size:.9rem">淨尖峰能力 ＝ 市場參與容量 × 因子<br>因子 ＝（執行時間 ÷ 4小時）× 前一年平均執行率</div>
+          <div class="metric green" style="margin-top:12px">
+            <div class="k">100MW → 25MW</div>
+            <div class="t">範例：即時備轉、執行率 120%（以 100% 計）→ 因子 25%</div>
+          </div>
         </div>
       </div>
-
-      <div class="form-wrap">
-        <aside class="form-panel form-sidebar">
-          <h3>填寫說明</h3>
-          <p class="hint">完成後點「完成填寫」，系統會整理答案並開啟郵件草稿寄給 David Yeh。若瀏覽器未開啟郵件軟體，可手動複製下方產生的內容。</p>
-          <div class="mini-diagram" aria-label="問卷流程圖">
-            <div>專案資訊</div>
-            <div>場地條件</div>
-            <div>技術需求</div>
-          </div>
-          <div class="form-progress">
-            <a href="#q-project">第 1 節：專案資訊</a>
-            <a href="#q-climate">第 2 節：場地與氣候</a>
-            <a href="#q-tech">第 3 節：技術需求</a>
-            <a href="#q-commercial">第 4 節：商業條件</a>
-          </div>
-        </aside>
-
-        <form id="essForm" class="form-panel">
-          <section id="q-project" class="form-section">
-            <h3>第 1 節：專案資訊</h3>
-            <p class="hint">用於判斷專案類型、規模、供貨範圍與初步應用情境。</p>
-
-            <div class="field">
-              <label for="customerName">客戶名稱</label>
-              <input id="customerName" name="客戶名稱" type="text" required>
-            </div>
-
-            <fieldset class="field">
-              <legend>客戶類型</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="客戶類型" value="投資方"> 投資方</label>
-                <label><input type="radio" name="客戶類型" value="EPC 工程承包商"> EPC 工程承包商</label>
-                <label><input type="radio" name="客戶類型" value="設計院"> 設計院</label>
-                <label><input type="radio" name="客戶類型" value="系統整合商"> 系統整合商</label>
-                <label><input type="radio" name="客戶類型" value="獨立發電業者"> 獨立發電業者</label>
-                <label><input type="radio" name="客戶類型" value="電網公司"> 電網公司</label>
-                <label><input type="radio" name="客戶類型" value="其他"> 其他</label>
-              </div>
-            </fieldset>
-
-            <div class="field">
-              <label for="contact">客戶聯絡人</label>
-              <textarea id="contact" name="客戶聯絡人" placeholder="姓名、職稱、電話、Email"></textarea>
-            </div>
-
-            <div class="field">
-              <label for="projectName">專案名稱</label>
-              <input id="projectName" name="專案名稱" type="text">
-            </div>
-
-            <div class="field">
-              <label for="location">專案地點</label>
-              <input id="location" name="專案地點" type="text" placeholder="縣市、園區或廠址">
-            </div>
-
-            <div class="field">
-              <label for="scale">規模數值</label>
-              <input id="scale" name="規模數值" type="text" placeholder="例如 1 MW / 2 MWh">
-            </div>
-
-            <fieldset class="field">
-              <legend>能量定義基準</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="能量定義基準" value="額定能量"> 額定能量</label>
-                <label><input type="radio" name="能量定義基準" value="DC 側可用能量"> DC 側可用能量</label>
-                <label><input type="radio" name="能量定義基準" value="POC@BOL 可用能量"> POC@BOL 可用能量</label>
-                <label><input type="radio" name="能量定義基準" value="POC@EOL 可用能量"> POC@EOL 可用能量</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>供貨範圍</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="供貨範圍" value="僅電池櫃"> 僅電池櫃</label>
-                <label><input type="radio" name="供貨範圍" value="電池櫃 + PCS"> 電池櫃 + PCS</label>
-                <label><input type="radio" name="供貨範圍" value="電池櫃 + PCS + 中壓站"> 電池櫃 + PCS + 中壓站</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>商業運轉情境</legend>
-              <div class="choice-grid">
-                <label><input type="checkbox" name="商業運轉情境" value="削峰填谷"> 削峰填谷</label>
-                <label><input type="checkbox" name="商業運轉情境" value="電能套利"> 電能套利</label>
-                <label><input type="checkbox" name="商業運轉情境" value="需量反應"> 需量反應</label>
-                <label><input type="checkbox" name="商業運轉情境" value="備轉服務"> 備轉服務</label>
-                <label><input type="checkbox" name="商業運轉情境" value="備用電力"> 備用電力</label>
-                <label><input type="checkbox" name="商業運轉情境" value="容量租賃"> 容量租賃</label>
-              </div>
-            </fieldset>
-          </section>
-
-          <section id="q-climate" class="form-section">
-            <h3>第 2 節：場地與氣候條件</h3>
-            <p class="hint">用於判斷降額、防腐、散熱、地震與場地可行性。</p>
-
-            <div class="field">
-              <label for="siteArea">可用場地面積</label>
-              <input id="siteArea" name="可用場地面積" type="text" placeholder="長 x 寬，單位公尺">
-            </div>
-
-            <div class="field">
-              <label for="altitude">海拔高度</label>
-              <input id="altitude" name="海拔高度" type="text" placeholder="公尺；超過 2000m 需評估降額">
-            </div>
-
-            <div class="field">
-              <label for="temperature">最高 / 最低溫度</label>
-              <input id="temperature" name="最高最低溫度" type="text" placeholder="例如 38°C / 8°C">
-            </div>
-
-            <fieldset class="field">
-              <legend>濕度</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="濕度" value="≤85%，無凝結"> ≤85%，無凝結</label>
-                <label><input type="radio" name="濕度" value="85%-95%"> 85%-95%</label>
-                <label><input type="radio" name="濕度" value=">95%"> >95%</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>鹽霧或潮濕環境</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="鹽霧或潮濕環境" value="距湖岸 ≤3 公里"> 距湖岸 ≤3 公里</label>
-                <label><input type="radio" name="鹽霧或潮濕環境" value="距海岸 ≤3 公里"> 距海岸 ≤3 公里</label>
-                <label><input type="radio" name="鹽霧或潮濕環境" value="距海岸 3-10 公里"> 距海岸 3-10 公里</label>
-                <label><input type="radio" name="鹽霧或潮濕環境" value="內陸或距海岸 >20 公里"> 內陸或距海岸 >20 公里</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>污染條件</legend>
-              <div class="choice-grid">
-                <label><input type="checkbox" name="污染條件" value="多塵"> 多塵</label>
-                <label><input type="checkbox" name="污染條件" value="沙塵暴"> 沙塵暴</label>
-                <label><input type="checkbox" name="污染條件" value="化學腐蝕"> 化學腐蝕</label>
-                <label><input type="checkbox" name="污染條件" value="無特殊污染"> 無特殊污染</label>
-              </div>
-            </fieldset>
-
-            <div class="field">
-              <label for="seismic">地震烈度或耐震需求</label>
-              <input id="seismic" name="地震烈度或耐震需求" type="text">
-            </div>
-          </section>
-
-          <section id="q-tech" class="form-section">
-            <h3>第 3 節：ESS 技術需求</h3>
-            <p class="hint">用於初步匹配電池、PCS、變壓器與併網條件。</p>
-
-            <fieldset class="field">
-              <legend>充放電倍率 C-rate</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="C-rate" value="0.25P（4 小時）"> 0.25P（4 小時）</label>
-                <label><input type="radio" name="C-rate" value="0.33P（3 小時）"> 0.33P（3 小時）</label>
-                <label><input type="radio" name="C-rate" value="0.5P（2 小時）"> 0.5P（2 小時）</label>
-                <label><input type="radio" name="C-rate" value="0.67P（1.5 小時）"> 0.67P（1.5 小時）</label>
-              </div>
-            </fieldset>
-
-            <div class="field">
-              <label for="cycles">使用頻率</label>
-              <input id="cycles" name="使用頻率" type="text" placeholder="每天循環次數或每年循環次數">
-            </div>
-
-            <div class="field">
-              <label for="lifetime">專案預期壽命</label>
-              <input id="lifetime" name="專案預期壽命" type="text" placeholder="年限或全生命週期循環次數">
-            </div>
-
-            <fieldset class="field">
-              <legend>電池櫃冷卻方式</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="冷卻方式" value="液冷"> 液冷</label>
-                <label><input type="radio" name="冷卻方式" value="風冷"> 風冷</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>最大直流電壓</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="最大直流電壓" value="1500V"> 1500V</label>
-                <label><input type="radio" name="最大直流電壓" value="1000V"> 1000V</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>併網 / 離網運轉模式</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="運轉模式" value="併網"> 併網</label>
-                <label><input type="radio" name="運轉模式" value="離網"> 離網</label>
-                <label><input type="radio" name="運轉模式" value="併網與離網並存"> 併網與離網並存</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>交流輸出電壓</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="交流輸出電壓" value="380V"> 380V</label>
-                <label><input type="radio" name="交流輸出電壓" value="400V"> 400V</label>
-                <label><input type="radio" name="交流輸出電壓" value="11kV"> 11kV</label>
-                <label><input type="radio" name="交流輸出電壓" value="22.8kV"> 22.8kV</label>
-                <label><input type="radio" name="交流輸出電壓" value="33kV"> 33kV</label>
-                <label><input type="radio" name="交流輸出電壓" value="69kV"> 69kV</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field">
-              <legend>電網頻率</legend>
-              <label class="inline-choice"><input type="radio" name="電網頻率" value="60Hz"> 60Hz</label>
-              <label class="inline-choice"><input type="radio" name="電網頻率" value="50Hz"> 50Hz</label>
-            </fieldset>
-          </section>
-
-          <section id="q-commercial" class="form-section">
-            <h3>第 4 節：商業條件與補充</h3>
-            <p class="hint">用於初步掌握交期、保固、供貨條件與特殊要求。</p>
-
-            <div class="field">
-              <label for="delivery">預計交貨時間</label>
-              <input id="delivery" name="預計交貨時間" type="date">
-            </div>
-
-            <fieldset class="field">
-              <legend>INCOTERMS (2020)</legend>
-              <div class="choice-grid">
-                <label><input type="radio" name="INCOTERMS" value="FOB"> FOB</label>
-                <label><input type="radio" name="INCOTERMS" value="CIF"> CIF</label>
-                <label><input type="radio" name="INCOTERMS" value="DAP"> DAP</label>
-                <label><input type="radio" name="INCOTERMS" value="其他"> 其他</label>
-              </div>
-            </fieldset>
-
-            <div class="field">
-              <label for="warranty">保固條款或客戶特殊需求</label>
-              <textarea id="warranty" name="保固條款或特殊需求"></textarea>
-            </div>
-
-            <div class="field">
-              <label for="files">可提供資料</label>
-              <textarea id="files" name="可提供資料" placeholder="例如最近一年 AMI 用電曲線、電費單、單線圖、場地平面圖、契約容量資料"></textarea>
-            </div>
-
-            <div class="submit-row">
-              <button class="button primary" type="submit">完成填寫</button>
-              <button class="button" type="button" id="copyButton">複製填寫內容</button>
-              <span id="formStatus" class="status" aria-live="polite"></span>
-            </div>
-          </section>
-        </form>
+      <div class="table-wrap">
+        <table style="min-width:0">
+          <tr><th>附加價值</th><th>必要前提</th><th>決策口徑</th></tr>
+          <tr><td>備援／微電網</td><td>離網能力、關鍵負載分盤、消防與切換設計</td><td>以避免停產損失評估</td></tr>
+          <tr><td>市場容量</td><td>聚合、通訊、合約與可用率符合資格</td><td>以保守可用容量與實績折減</td></tr>
+        </table>
       </div>
-    </section>
-  </main>
+    </div>
+    <footer class="slide-foot"><span>執行率逾 100% 以 100% 計</span><span class="pageno">9 / 11</span></footer>
+  </section>
 
-  <footer>
-    本頁為客戶簡報與初步資料收集工具。法規內容以主管機關最終公布為準，電價與收益試算需以最新資料核對。
-  </footer>
+  <!-- P2-10 -->
+  <section class="slide" id="p2-10">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 對號入座 · 10</div>
+        <h2>我適合哪一層？用契約容量對號入座</h2>
+      </div>
+      <div class="flags"><span class="flag green">判斷基準</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 250" width="100%" role="img" aria-label="契約容量分級對應適用重點">
+          <g font-size="13.5">
+            <rect x="20" y="20" width="215" height="210" rx="12" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="20" y="20" width="215" height="46" rx="12" fill="var(--grey-bar)"/>
+            <text x="127" y="49" text-anchor="middle" font-weight="800">&lt; 1,000 kW</text>
+            <text x="36" y="96" font-size="12.5">無法單獨參與交易平台</text>
+            <text x="36" y="122" font-size="12.5" font-weight="700" fill="var(--green)">→ 基本應用</text>
+            <text x="36" y="148" font-size="12.5" font-weight="700" fill="var(--teal)">→ 或加入聚合(VPP)</text>
+            <rect x="243" y="20" width="215" height="210" rx="12" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="243" y="20" width="215" height="46" rx="12" fill="var(--teal-soft)"/>
+            <text x="350" y="49" text-anchor="middle" font-weight="800" fill="var(--teal)">800–10,000 kW</text>
+            <text x="259" y="96" font-size="12.5">能源用戶節電義務</text>
+            <text x="259" y="122" font-size="12.5" font-weight="700" fill="var(--teal)">年度節電率目標 1%</text>
+            <text x="259" y="148" font-size="12.5" font-weight="700" fill="var(--green)">＋ 全部基本應用</text>
+            <rect x="466" y="20" width="215" height="210" rx="12" fill="#fff" stroke="var(--coral)" stroke-width="2.5"/>
+            <rect x="466" y="20" width="215" height="46" rx="12" fill="var(--coral)"/>
+            <text x="573" y="49" text-anchor="middle" font-weight="800" fill="#fff">≥ 5,000 kW</text>
+            <text x="482" y="96" font-size="12.5" font-weight="700" fill="var(--coral)">用電大戶再生能源義務</text>
+            <text x="482" y="120" font-size="12.5">（必須履行 · 見 Part 1）</text>
+            <text x="482" y="148" font-size="12.5" font-weight="700" fill="var(--green)">＋ 高套利空間</text>
+            <rect x="689" y="20" width="191" height="210" rx="12" fill="#fff" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="689" y="20" width="191" height="46" rx="12" fill="var(--amber-soft)"/>
+            <text x="784" y="49" text-anchor="middle" font-weight="800" fill="#b07708">&gt; 10,000 kW</text>
+            <text x="705" y="96" font-size="12.5">能源用戶節電義務</text>
+            <text x="705" y="122" font-size="12.5" font-weight="700" fill="#b07708">年度節電率目標 1.5%</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card" style="border-left:4px solid var(--amber)">
+        <b>勿混淆兩套制度</b>：用電大戶「再生能源義務（裝置 10%）」與能源用戶「節電率目標（1%／1.5%）」是<b>不同法源、不同義務</b>，可能同時適用。
+      </div>
+    </div>
+    <footer class="slide-foot"><span>依契約容量初判；實際適用性需個案確認</span><span class="pageno">10 / 11</span></footer>
+  </section>
 
-  <script>
-    const recipient = "davidyeh51@gmail.com";
-    const form = document.getElementById("essForm");
-    const statusEl = document.getElementById("formStatus");
-    const copyButton = document.getElementById("copyButton");
+  <!-- P2-11 -->
+  <section class="slide" id="p2-11">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 2 · 行動清單 · 11</div>
+        <h2>下一步：先拿用電曲線，試算降容效益</h2>
+      </div>
+      <div class="flags"><span class="flag green">可立即執行</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="table-wrap">
+        <table>
+          <tr><th style="width:12%">優先</th><th>事項</th></tr>
+          <tr class="hl-row"><td><span class="chip coral">P0</span></td><td>取得<b>最近一年用電曲線＋契約容量</b>，試算「降容＋防超約」年效益</td></tr>
+          <tr class="hl-row"><td><span class="chip coral">P0</span></td><td>以台電<b>最新公告電價表</b>核對本簡報所有費率</td></tr>
+          <tr><td><span class="chip amber">P1</span></td><td>判斷是否 ≥5,000kW（大戶義務）或 ≥1MW（交易平台可行性）</td></tr>
+          <tr><td><span class="chip teal">P2</span></td><td>評估是否需聚合(VPP)跨越 1MW 門檻</td></tr>
+          <tr><td><span class="chip teal">P2</span></td><td>確認儲能設備認證（UL 9540／62933）是否齊備</td></tr>
+        </table>
+      </div>
+      <div class="two-col">
+        <div class="card" style="background:var(--amber-soft)">
+          <b>政策順風</b>
+          <p style="margin-top:8px;font-size:.93rem">能源署持續釋出利多：針對工業用戶<b>預計推出國產電池補助計畫</b>；表後儲能可以需量反應參與輔助服務市場。</p>
+        </div>
+        <div class="big-callout">
+          <div class="label">全簡報總結</div>
+          <div class="answer">先以「降容防超約」賺最確定的錢，再逐層疊加收益，最上層以韌性與新收入加值。</div>
+          <div class="more"><a href="#home" style="color:#ffd98a;font-weight:800">回首頁 ↺</a>　<a href="#p1-1" style="color:#ffd98a;font-weight:800">重看 Part 1 →</a></div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>顧問判讀架構；費率與方案資格以台電最新公告及個別電號為準</span><span class="pageno">11 / 11</span></footer>
+  </section>
+</div>
 
-    function collectFormText() {
-      const data = new FormData(form);
-      const grouped = {};
-      for (const [key, value] of data.entries()) {
-        if (!String(value).trim()) continue;
-        if (!grouped[key]) grouped[key] = [];
-        grouped[key].push(value);
+<!-- ================= PART 3 : ATMOCE PRODUCT ================= -->
+<div class="view" id="view-p3">
+
+  <!-- P3-1 -->
+  <section class="slide" id="p3-1">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 3 · ATMOCE BattBank · 01</div>
+        <h1>AC 可堆疊工商儲能：容量與功率依需求逐階配置</h1>
+        <div class="sub">ATMOCE 官方定位為世界首款 AC 可堆疊 C&amp;I 電池；本頁以目前公開的 MS-16K-U 規格為準。</div>
+      </div>
+      <div class="flags"><span class="flag amber">公開規格 · 2026-08 查核</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="split-40">
+        <figure class="photo-figure contain">
+          <img src="assets/atmoce/battbank-hero.webp" alt="ATMOCE BattBank 可堆疊工商儲能系統">
+          <figcaption>ATMOCE BattBank 官方產品圖｜單模組 16.08kWh，最多 7 個電池模組</figcaption>
+        </figure>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="three-col" style="gap:12px">
+            <div class="metric green"><div class="k">15 年</div><div class="t">產品壽命</div></div>
+            <div class="metric green"><div class="k">10,000</div><div class="t">循環壽命（次）</div></div>
+            <div class="metric green"><div class="k">&gt;90%</div><div class="t">AC 往返效率</div></div>
+          </div>
+          <div class="three-col" style="gap:12px">
+            <div class="metric amber"><div class="k">IP66</div><div class="t">防護等級</div></div>
+            <div class="metric amber"><div class="k">8 kVA</div><div class="t">額定輸出／模組</div></div>
+            <div class="metric amber"><div class="k">7 顆</div><div class="t">單 stack 最大模組數</div></div>
+          </div>
+          <div class="card" style="font-size:.9rem"><b>運轉模式</b>：<span class="chip green">自發自用</span> <span class="chip teal">時間電價套利</span> <span class="chip amber">風暴防護 Storm Guard</span> <span class="chip coral">AI 模式</span></div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>來源：<a class="source-link" href="https://www.atmoce.com/en/battbank" target="_blank" rel="noopener">ATMOCE BattBank 官方頁面</a>｜MS-16K-U 公開規格</span><span class="pageno">1 / 8</span></footer>
+  </section>
+
+  <!-- P3-2 -->
+  <section class="slide" id="p3-2">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 3 · 安全與環境 · 02</div>
+        <h2>&lt;60V 超低壓架構，降低高壓直流電弧暴露</h2>
+        <div class="sub">低壓設計搭配電芯與系統級保護，讓安裝、維護與故障隔離更容易管理。</div>
+      </div>
+      <div class="flags"><span class="flag green">系統級＋電芯級</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="fig">
+          <svg viewBox="0 0 420 270" width="100%" role="img" aria-label="電芯三層防護示意圖">
+            <g font-size="12" text-anchor="middle">
+              <rect x="30" y="20" width="360" height="230" rx="18" fill="var(--teal-soft)"/>
+              <text x="210" y="46" font-weight="800" fill="var(--teal)">第三層｜主動 · 多感測器協同保護</text>
+              <text x="210" y="63" font-size="10.5" fill="var(--muted)">過/欠壓 · 過流短路熔斷 · 熱管理 · 絕緣故障偵測</text>
+              <rect x="70" y="76" width="280" height="160" rx="14" fill="var(--amber-soft)"/>
+              <text x="210" y="100" font-weight="800" fill="#b07708">第二層｜被動 · 防爆閥</text>
+              <text x="210" y="116" font-size="10.5" fill="var(--muted)">汽車級 · IP66</text>
+              <rect x="110" y="126" width="200" height="96" rx="10" fill="var(--coral-soft)"/>
+              <text x="210" y="148" font-weight="800" fill="var(--coral)">第一層｜被動 · 內建滅火</text>
+              <text x="210" y="164" font-size="10.5" fill="var(--muted)">≥170°C 自動觸發＋雙重冷卻＋惰性氣體</text>
+              <rect x="172" y="176" width="76" height="34" rx="6" fill="var(--green)"/>
+              <text x="210" y="198" fill="#fff" font-weight="800">電芯</text>
+            </g>
+          </svg>
+          <div class="cap">電芯級三層防護：兩層被動＋一層主動，層層包覆</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="big-callout">
+            <div class="label">系統級本質安全</div>
+            <div class="answer">&lt;60V 超低壓架構，避免採用高壓直流母線。</div>
+            <div class="more">有助簡化安裝與維護風險；實際作業資格仍須依場址電壓、併接與職安規定判定。</div>
+          </div>
+          <div class="three-col" style="gap:12px">
+            <div class="metric green"><div class="k">-30~55<span style="font-size:.55em">℃</span></div><div class="t">運作溫度：耐台灣高溫</div></div>
+            <div class="metric green"><div class="k">3,000<span style="font-size:.55em">m</span></div><div class="t">最高海拔</div></div>
+            <div class="metric green"><div class="k">IP66</div><div class="t">防塵防水：耐颱風多濕</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>來源：ATMOCE 公開頁面與專案型錄；消防、職安與併接仍須個案審查</span><span class="pageno">2 / 8</span></footer>
+  </section>
+
+  <!-- P3-3 -->
+  <section class="slide" id="p3-3">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 3 · 賣點一 · 03</div>
+        <h2>以 8kVA 為額定輸出增量，逐階貼合需求</h2>
+        <div class="sub">以模組為單位逐階疊加，讓配置精準對齊業主需求，而不是被規格綁架。</div>
+      </div>
+      <div class="flags"><span class="flag coral">產品重點</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 250" width="100%" role="img" aria-label="模組數與容量階梯圖">
+          <g font-size="12" text-anchor="middle">
+            <line x1="50" y1="210" x2="870" y2="210" stroke="var(--line)" stroke-width="2"/>
+            <rect x="70"  y="186" width="80" height="24"  rx="4" fill="var(--green)" opacity=".45"/><text x="110" y="178" font-weight="700" fill="var(--muted)">16</text><text x="110" y="228" fill="var(--muted)">1 顆</text>
+            <rect x="185" y="162" width="80" height="48"  rx="4" fill="var(--green)" opacity=".55"/><text x="225" y="154" font-weight="700" fill="var(--muted)">32</text><text x="225" y="228" fill="var(--muted)">2 顆</text>
+            <rect x="300" y="138" width="80" height="72"  rx="4" fill="var(--green)" opacity=".65"/><text x="340" y="130" font-weight="700" fill="var(--muted)">48</text><text x="340" y="228" fill="var(--muted)">3 顆</text>
+            <rect x="415" y="114" width="80" height="96"  rx="4" fill="var(--green)" opacity=".75"/><text x="455" y="106" font-weight="700" fill="var(--muted)">64</text><text x="455" y="228" fill="var(--muted)">4 顆</text>
+            <rect x="530" y="90"  width="80" height="120" rx="4" fill="var(--green)" opacity=".85"/><text x="570" y="82" font-weight="700" fill="var(--muted)">80</text><text x="570" y="228" fill="var(--muted)">5 顆</text>
+            <rect x="645" y="66"  width="80" height="144" rx="4" fill="var(--green)" opacity=".95"/><text x="685" y="58" font-weight="700" fill="var(--muted)">96</text><text x="685" y="228" fill="var(--muted)">6 顆</text>
+            <rect x="760" y="42"  width="80" height="168" rx="4" fill="var(--green)"/><text x="800" y="34" font-weight="800" fill="var(--green)">112.6 kWh</text><text x="800" y="228" fill="var(--muted)">7 顆</text>
+            <path d="M150 176 L185 168 M265 152 L300 144 M380 128 L415 120 M495 104 L530 96 M610 80 L645 72 M725 56 L760 48" stroke="var(--coral)" stroke-width="2.5"/>
+            <text x="455" y="248" fill="var(--coral)" font-weight="800" font-size="13">每加 1 顆：＋8 kVA ／ ＋16.08 kWh，缺多少、補多少</text>
+          </g>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="table-wrap">
+          <table style="min-width:0">
+            <tr><th>模組數</th><th class="num">kWh</th><th class="num">kVA（Wye）</th><th class="num">kVA（Delta）</th></tr>
+            <tr><td>1</td><td class="num">16.08</td><td class="num">8</td><td class="num">8</td></tr>
+            <tr><td>3</td><td class="num">48.24</td><td class="num">24</td><td class="num">24</td></tr>
+            <tr><td>5</td><td class="num">80.40</td><td class="num">40</td><td class="num">40※</td></tr>
+            <tr><td>7</td><td class="num">112.56</td><td class="num">56</td><td class="num">40※</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <b>※ Delta 機型注意</b>
+          <p style="margin-top:8px;font-size:.92rem">模組數 ≥4 時，因堆疊連接器最大載流量 105A，功率封頂 <b>40kVA</b>（實際隨電壓變動）——容量仍可續疊，放電時間拉長。</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>MS-16K-U 以官方公開規格為準；Delta 欄為專案型錄資料，正式報價前須取得原廠最新版確認</span><span class="pageno">3 / 8</span></footer>
+  </section>
+
+  <!-- P3-4 -->
+  <section class="slide" id="p3-4">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 3 · 賣點一（續） · 04</div>
+        <h2>超約缺口 40kW，就配 5 顆——不多買、也不少補</h2>
+        <div class="sub">整櫃型競品的最小單位動輒 125kW／261kWh，缺口小的業主被迫過度投資。</div>
+      </div>
+      <div class="flags"><span class="flag coral">產品重點</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 230" width="100%" role="img" aria-label="整櫃競品與模組化配置對比圖">
+          <g font-size="13">
+            <line x1="360" y1="20" x2="360" y2="190" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="8 6"/>
+            <text x="368" y="34" font-weight="800" fill="var(--ink)">業主實際缺口 40kW</text>
+            <text x="20" y="66" font-weight="700" fill="var(--muted)">整櫃型競品</text>
+            <rect x="20" y="76" width="850" height="30" rx="8" fill="var(--grey-bar)"/>
+            <rect x="360" y="76" width="510" height="30" rx="0" fill="var(--coral)" opacity=".8"/>
+            <text x="200" y="96" fill="#fff" font-weight="800" text-anchor="middle">125kW 整櫃起跳</text>
+            <text x="615" y="96" fill="#fff" font-weight="800" text-anchor="middle">多買 85kW ＝ 過度配置、資本閒置</text>
+            <text x="20" y="146" font-weight="700" fill="var(--green)">ATMOCE 模組化</text>
+            <g>
+              <rect x="20"  y="156" width="64" height="30" rx="6" fill="var(--green)"/>
+              <rect x="89"  y="156" width="64" height="30" rx="6" fill="var(--green)"/>
+              <rect x="158" y="156" width="64" height="30" rx="6" fill="var(--green)"/>
+              <rect x="227" y="156" width="64" height="30" rx="6" fill="var(--green)"/>
+              <rect x="296" y="156" width="64" height="30" rx="6" fill="var(--green)"/>
+              <text x="190" y="176" fill="#fff" font-weight="800" text-anchor="middle">8×5 ＝ 40kVA</text>
+            </g>
+            <text x="372" y="176" fill="var(--green)" font-weight="800">✓ 精準貼合，零浪費</text>
+            <text x="20" y="215" fill="var(--muted)" font-size="12">反向情境同理：缺口 130kW 時，整櫃型只能跳到 250kW；ATMOCE 配 17 顆＝136kVA 即可。</text>
+          </g>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="card" style="border-top:5px solid var(--green)">
+          <b>場景 ①｜用電大戶抑制契約容量</b>
+          <p style="margin-top:8px;font-size:.92rem">削平尖峰需量，避免觸及下一級距的契約容量門檻（接 Part 2 的降容邏輯）。</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--teal)">
+          <b>場景 ②｜契約容量調降的補充方案</b>
+          <p style="margin-top:8px;font-size:.92rem">與既有節電措施搭配，精算「還差多少 kW」再用模組數補齊，不需整批重新規劃。</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>競品規格以市售整櫃型工商儲能常見最小部署單位為例</span><span class="pageno">4 / 8</span></footer>
+  </section>
+
+  <!-- P3-5 -->
+  <section class="slide" id="p3-5">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 3 · 賣點二 · 05</div>
+        <h2>光電餘電先收進電池，降低降載與棄電機會</h2>
+        <div class="sub">自發自用情境下，光電高於即時負載時可先充電，晚間或尖峰再放電；憑證效益仍須依案場登記、計量與最新規則認定。</div>
+      </div>
+      <div class="flags"><span class="flag coral">產品重點</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 260" width="100%" role="img" aria-label="光電降載與儲能吸收機制圖">
+          <g font-size="12.5">
+            <line x1="50" y1="215" x2="870" y2="215" stroke="var(--line)" stroke-width="2"/>
+            <text x="60" y="238" fill="var(--muted)">06:00</text><text x="430" y="238" fill="var(--muted)" text-anchor="middle">12:00</text><text x="840" y="238" fill="var(--muted)" text-anchor="end">18:00</text>
+            <!-- load line -->
+            <path d="M50 150 C 160 145 260 140 430 138 C 600 140 740 145 870 150" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <text x="80" y="136" font-weight="800" fill="var(--ink)">廠區即時負載</text>
+            <!-- PV curve -->
+            <path d="M50 213 C 200 210 250 60 430 55 C 610 60 700 210 870 213" fill="none" stroke="var(--amber)" stroke-width="4"/>
+            <text x="430" y="42" font-weight="800" fill="#b07708" text-anchor="middle">☀ 太陽光電發電曲線</text>
+            <!-- surplus area (approx polygon between curves where PV>load) -->
+            <path d="M247 140 C 300 90 360 58 430 56 C 500 58 560 90 615 140 C 500 137 360 137 247 140 Z" fill="var(--green)" opacity=".3"/>
+            <text x="430" y="112" text-anchor="middle" font-weight="800" fill="var(--green)">超出負載的電 → 充入電池</text>
+            <!-- battery -->
+            <rect x="390" y="158" width="80" height="42" rx="8" fill="var(--green)"/>
+            <rect x="472" y="170" width="7" height="18" rx="2" fill="var(--green)"/>
+            <text x="430" y="184" text-anchor="middle" fill="#fff" font-weight="800">ATMOCE</text>
+            <path d="M430 128 v24" stroke="var(--green)" stroke-width="3"/><path d="M430 156l-7-10h14z" fill="var(--green)"/>
+            <!-- evening discharge -->
+            <path d="M474 179 C 620 175 700 160 780 152" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="7 5"/>
+            <path d="M784 151l-12-4 3 12z" fill="var(--coral)"/>
+            <text x="700" y="196" font-weight="800" fill="var(--coral)">尖峰時段放電抵用電費</text>
+          </g>
+        </svg>
+        <div class="cap">沒有儲能：餘電可能被降載｜有儲能：先充電、尖峰再放電；憑證依個案計量規則認定</div>
+      </div>
+      <div class="three-col">
+        <div class="metric green"><div class="k">發電 ↑</div><div class="t">光電維持滿載，不因負載不足降載</div></div>
+        <div class="metric amber"><div class="k">計量 ↑</div><div class="t">減少降載有助提高可計量發電；憑證須依個案認定</div></div>
+        <div class="metric coral"><div class="k">電費 ↓</div><div class="t">儲存的光電於尖峰放電，疊加時間電價套利</div></div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>適用：無躉售、或躉售電價低於零售電價之自發自用情境</span><span class="pageno">5 / 8</span></footer>
+  </section>
+
+  <!-- P3-6 -->
+  <section class="slide" id="p3-6">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 3 · 賣點三 · 06</div>
+        <h2>專案型錄另列 Delta 三相三線版本</h2>
+        <div class="sub">這項配置可對應部分台灣低壓三相三線場址；目前官方公開頁以 MS-16K-U 為主，Delta 版本須在正式報價前取得原廠最新版書面規格。</div>
+      </div>
+      <div class="flags"><span class="flag coral">產品重點</span><span class="flag amber">規格以官方為準</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="two-col">
+        <div class="fig">
+          <svg viewBox="0 0 420 250" width="100%" role="img" aria-label="Delta 三相三線與 Wye 三相四線接線示意">
+            <g font-size="12" text-anchor="middle">
+              <rect x="15" y="16" width="185" height="196" rx="12" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+              <text x="107" y="42" font-weight="800" fill="var(--green)">Delta 三相三線</text>
+              <path d="M107 66 L62 146 L152 146 Z" fill="none" stroke="var(--green)" stroke-width="3.5"/>
+              <circle cx="107" cy="66" r="5" fill="var(--green)"/><circle cx="62" cy="146" r="5" fill="var(--green)"/><circle cx="152" cy="146" r="5" fill="var(--green)"/>
+              <text x="107" y="176" fill="var(--ink)" font-weight="700">L1 · L2 · L3（3 條線）</text>
+              <text x="107" y="196" fill="var(--green)" font-weight="800">MS-16K-Delta 原生支援 ✓</text>
+              <rect x="220" y="16" width="185" height="196" rx="12" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+              <text x="312" y="42" font-weight="800" fill="var(--muted)">Wye 三相四線</text>
+              <path d="M312 130 L312 66 M312 130 L262 160 M312 130 L362 160" stroke="var(--grey-bar)" stroke-width="3.5" fill="none"/>
+              <circle cx="312" cy="66" r="5" fill="var(--grey-bar)"/><circle cx="262" cy="160" r="5" fill="var(--grey-bar)"/><circle cx="362" cy="160" r="5" fill="var(--grey-bar)"/>
+              <circle cx="312" cy="130" r="6" fill="var(--muted)"/>
+              <text x="312" y="184" fill="var(--muted)" font-weight="700">L1 · L2 · L3 ＋ N（中性線）</text>
+              <text x="312" y="202" fill="var(--muted)">常見工商配電型式之一</text>
+            </g>
+          </svg>
+          <div class="cap">Delta＝三角形接法、無中性線；Wye＝星形接法、有中性線</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="table-wrap">
+            <table style="min-width:0">
+              <tr><th colspan="2">MS-16K-Delta 技術規格</th></tr>
+              <tr><td><b>電網型式</b></td><td>Delta（三相三線），線電壓 &lt;300Vac</td></tr>
+              <tr><td><b>標稱電壓</b></td><td>3/PE~ 202V／210V／220V／230V</td></tr>
+              <tr><td><b>額定輸出電流</b></td><td>26.2A @220V</td></tr>
+              <tr><td><b>峰值輸出電流（離網）</b></td><td>34.3A（10 秒）</td></tr>
+            </table>
+          </div>
+          <div class="big-callout" style="background:var(--teal)">
+            <div class="label">為什麼重要</div>
+            <div class="answer">若場址是三相三線 220V，先確認可用機型與併接方式，可能省下不必要的配電改造。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>Delta 數據來自專案型錄；正式設計須由原廠、電機技師與併接審查共同確認</span><span class="pageno">6 / 8</span></footer>
+  </section>
+
+  <!-- P3-7 -->
+  <section class="slide" id="p3-7">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 3 · 賣點三（續） · 07</div>
+        <h2>先做低壓側可行性評估，再決定是否擴大配電改造</h2>
+        <div class="sub">場址空間、責任分界點、既有變壓器與配電型式會共同決定併接成本；先確認，不預設一定免升壓。</div>
+      </div>
+      <div class="flags"><span class="flag coral">台灣痛點對應</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 240" width="100%" role="img" aria-label="三相四線升壓需騰地與 ATMOCE 免升壓對比圖">
+          <g font-size="12.5">
+            <rect x="20" y="24" width="410" height="190" rx="12" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+            <text x="225" y="48" text-anchor="middle" font-weight="800" fill="var(--muted)">方案 A：既有配電擴充或改造</text>
+            <rect x="40" y="62" width="370" height="130" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+            <rect x="52" y="74" width="90" height="46" rx="5" fill="var(--grey-bar)"/><text x="97" y="101" text-anchor="middle" fill="#fff" font-weight="700">產線 A</text>
+            <rect x="152" y="74" width="90" height="46" rx="5" fill="var(--grey-bar)"/><text x="197" y="101" text-anchor="middle" fill="#fff" font-weight="700">產線 B</text>
+            <rect x="52" y="132" width="90" height="46" rx="5" fill="var(--grey-bar)"/><text x="97" y="159" text-anchor="middle" fill="#fff" font-weight="700">倉儲</text>
+            <rect x="152" y="132" width="90" height="46" rx="5" fill="var(--grey-bar)"/><text x="197" y="159" text-anchor="middle" fill="#fff" font-weight="700">辦公</text>
+            <rect x="258" y="80" width="136" height="96" rx="6" fill="var(--coral-soft)" stroke="var(--coral)" stroke-width="2.5" stroke-dasharray="8 5"/>
+            <text x="326" y="118" text-anchor="middle" font-weight="800" fill="var(--coral)">設備與維修空間</text>
+            <text x="326" y="138" text-anchor="middle" font-weight="700" fill="var(--coral)">依責任分界與台電審查</text>
+            <text x="326" y="162" text-anchor="middle" font-size="16" font-weight="900" fill="var(--coral)">成本與工期較高</text>
+            <rect x="470" y="24" width="410" height="190" rx="12" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2.5"/>
+            <text x="675" y="48" text-anchor="middle" font-weight="800" fill="var(--green)">方案 B：低壓側模組化配置評估</text>
+            <rect x="490" y="62" width="370" height="130" rx="8" fill="#fff" stroke="var(--line)"/>
+            <rect x="502" y="74" width="90" height="46" rx="5" fill="var(--grey-bar)"/><text x="547" y="101" text-anchor="middle" fill="#fff" font-weight="700">產線 A</text>
+            <rect x="602" y="74" width="90" height="46" rx="5" fill="var(--grey-bar)"/><text x="647" y="101" text-anchor="middle" fill="#fff" font-weight="700">產線 B</text>
+            <rect x="502" y="132" width="90" height="46" rx="5" fill="var(--grey-bar)"/><text x="547" y="159" text-anchor="middle" fill="#fff" font-weight="700">倉儲</text>
+            <rect x="602" y="132" width="90" height="46" rx="5" fill="var(--grey-bar)"/><text x="647" y="159" text-anchor="middle" fill="#fff" font-weight="700">辦公</text>
+            <rect x="712" y="86" width="34" height="84" rx="5" fill="var(--green)"/><rect x="750" y="86" width="34" height="84" rx="5" fill="var(--green)"/>
+            <text x="765" y="76" text-anchor="middle" font-weight="800" fill="var(--green)">儲能塔 ✓</text>
+            <text x="798" y="130" font-weight="800" fill="var(--green)" font-size="13">現地確認</text>
+            <text x="798" y="148" font-size="11.5" fill="var(--muted)">保留維修間距</text>
+          </g>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="table-wrap">
+          <table style="min-width:0">
+            <tr><th>檢核項目</th><th>低壓側配置</th><th>配電改造方案</th></tr>
+            <tr><td><b>先看什麼</b></td><td>電壓、線制、開關容量</td><td>變壓器、責任分界、保護協調</td></tr>
+            <tr><td><b>決策方式</b></td><td>確認可用機型與併接點</td><td>比較新增成本、工期與擴充價值</td></tr>
+          </table>
+        </div>
+        <div class="card" style="border-top:5px solid var(--green)">
+          <b>決策順序：先確認低壓側可行性，再比較改造方案</b>
+          <p style="margin-top:8px;font-size:.92rem">Delta 版本若經原廠與技師確認適用，可降低部分場址的改造需求；是否免升壓、免增設設備仍以個案負載與台電審查為準。</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>本頁為方案比較示意，非台電審查承諾；正式併接以電機技師設計與台電意見為準</span><span class="pageno">7 / 8</span></footer>
+  </section>
+
+  <!-- P3-8 -->
+  <section class="slide" id="p3-8">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 3 · 總結 · 08</div>
+        <h2>三個設計優勢，一個行動：提供帳單與 AMI 資料</h2>
+      </div>
+      <div class="flags"><span class="flag green">下一步</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="three-col">
+        <div class="card" style="border-top:5px solid var(--coral)">
+          <span class="chip coral">賣點一</span>
+          <h3 style="margin:10px 0 8px;font-size:1.05rem">8kVA 一階，缺多少補多少</h3>
+          <p style="font-size:.9rem;color:var(--muted)">告別整櫃起跳的過度投資，配置精準對齊契約容量缺口。</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--amber)">
+          <span class="chip amber">賣點二</span>
+          <h3 style="margin:10px 0 8px;font-size:1.05rem">降低光電降載與棄電</h3>
+          <p style="font-size:.9rem;color:var(--muted)">多餘光電先入電池、尖峰再放電；憑證效益依計量與個案規則認定。</p>
+        </div>
+        <div class="card" style="border-top:5px solid var(--green)">
+          <span class="chip green">賣點三</span>
+          <h3 style="margin:10px 0 8px;font-size:1.05rem">Delta 場址可另案評估</h3>
+          <p style="font-size:.9rem;color:var(--muted)">先確認原廠版本、電壓線制與併接點，再判斷是否可減少配電改造。</p>
+        </div>
+      </div>
+      <div class="big-callout">
+        <div class="label">行動呼籲</div>
+        <div class="answer">提供最近一年台電帳單與用電曲線，我們精算「該配幾顆」——或先看 Part 4 的實際案例。</div>
+        <div class="more"><a href="#p4-1" style="color:#ffd98a;font-weight:800">看 Part 4 · 匿名上市公司案例 →</a>　<a href="#appendix" style="color:#ffd98a;font-weight:800">填附錄問卷 →</a>　<a href="#home" style="color:#ffd98a;font-weight:800">回首頁 ↺</a></div>
+      </div>
+      <div class="fig" style="padding:8px;text-align:center">
+        <img src="assets/atmoce/battbank-hero.webp" alt="ATMOCE BattBank 模組化工商儲能" style="width:100%;height:140px;object-fit:contain;display:block">
+      </div>
+    </div>
+    <footer class="slide-foot"><span>產品規格如有更新，正式對外前以 ATMOCE 官方最新版 Data Sheet 為準</span><span class="pageno">8 / 8</span></footer>
+  </section>
+</div>
+
+<!-- ================= PART 4 : CASE STUDY ================= -->
+<div class="view" id="view-p4">
+
+  <!-- P4-1 -->
+  <section class="slide" id="p4-1">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 4 · 匿名評估案例 · 01</div>
+        <h1>某上市公司試算：契約容量 1,500 → 1,200 kW</h1>
+        <div class="sub">高壓三段式時間電價用戶。以 ATMOCE 滿配 stack 反推配置——2 stack 守住降約、3 stack 加強收益。（業主名稱依保密需求隱去）</div>
+      </div>
+      <div class="flags"><span class="flag teal">業主匿名 · 某上市公司</span><span class="flag coral">初步試算 · 未含建置成本</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="big-callout">
+        <div class="label">設計原則（一句話）</div>
+        <div class="answer">「先守住契約容量，再追求每日價差循環」——儲能以事件型超約管理為底線，套利為附加收益。</div>
+      </div>
+      <div class="split-40">
+        <div class="fig">
+          <svg viewBox="0 0 420 230" width="100%" role="img" aria-label="契約容量調降前後對比">
+            <g font-size="13" text-anchor="middle">
+              <line x1="40" y1="190" x2="390" y2="190" stroke="var(--line)" stroke-width="2"/>
+              <rect x="70" y="40" width="110" height="150" rx="8" fill="var(--grey-bar)"/>
+              <text x="125" y="30" font-weight="800" fill="var(--muted)">1,500 kW</text>
+              <text x="125" y="212" fill="var(--muted)">調降前</text>
+              <rect x="240" y="70" width="110" height="120" rx="8" fill="var(--green)"/>
+              <text x="295" y="60" font-weight="900" fill="var(--green)">1,200 kW</text>
+              <text x="295" y="212" fill="var(--muted)">調降後</text>
+              <path d="M186 60 C 210 50 220 55 236 66" stroke="var(--coral)" stroke-width="3" fill="none"/>
+              <path d="M240 69l-12-3 6-11z" fill="var(--coral)"/>
+              <text x="212" y="42" font-weight="800" fill="var(--coral)">−300 kW</text>
+            </g>
+          </svg>
+          <div class="cap">降 300kW 經常契約 → 基本電費結構性下降；能否執行須先以完整 AMI 驗證</div>
+        </div>
+        <div class="three-col" style="grid-template-columns:1fr; gap:12px">
+          <div class="metric green"><div class="k">68.6 萬<span style="font-size:.55em">/年</span></div><div class="t">基本電費節省（確定收益）</div></div>
+          <div class="metric amber"><div class="k">28.7~43.1 萬<span style="font-size:.55em">/年</span></div><div class="t">尖離峰價差套利（2~3 stack）</div></div>
+          <div class="metric coral"><div class="k">97~112 萬<span style="font-size:.55em">/年</span></div><div class="t">年度毛效益（未含稅費、維運、衰退與停機）</div></div>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>案例更新至 2026-08；採台電 2025-10-01 起高壓三段式時間電價</span><span class="pageno">1 / 7</span></footer>
+  </section>
+
+  <!-- P4-2 -->
+  <section class="slide" id="p4-2">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 4 · 負載判讀 · 02</div>
+        <h2>風險不是全天缺 300kW，而是短時突發尖峰</h2>
+        <div class="sub">現況負載接近 1,200 kW，但不是長時間高於 1,200 kW——正是 Part 2 說的「一次尖峰＝整月受罰」情境。</div>
+      </div>
+      <div class="flags"><span class="flag green">依 15 分鐘 AMI 需量判讀</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 260" width="100%" role="img" aria-label="日負載型態與事件型儲能放電示意">
+          <g font-size="12.5">
+            <line x1="50" y1="220" x2="870" y2="220" stroke="var(--line)" stroke-width="2"/>
+            <text x="55" y="242" fill="var(--muted)">00:00</text><text x="330" y="242" fill="var(--muted)">09:00</text><text x="580" y="242" fill="var(--muted)">16:00</text><text x="840" y="242" fill="var(--muted)" text-anchor="end">24:00</text>
+            <rect x="50" y="78" width="820" height="22" fill="var(--amber-soft)"/>
+            <text x="860" y="94" text-anchor="end" font-weight="700" fill="#b07708">預警帶 1,080~1,140 kW</text>
+            <line x1="50" y1="70" x2="870" y2="70" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="8 6"/>
+            <text x="860" y="62" text-anchor="end" font-weight="800" fill="var(--ink)">契約 1,200 kW</text>
+            <path d="M50 200 L140 195 L230 170 L300 120 L340 95 L385 88 L420 60 L455 90 L520 85 L575 92 L620 62 L655 92 L720 110 L790 170 L870 195"
+              fill="none" stroke="var(--grey-bar)" stroke-width="4" stroke-linejoin="round"/>
+            <polyline points="385,88 420,60 455,90" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linejoin="round"/>
+            <polyline points="588,92 620,62 652,92" fill="none" stroke="var(--coral)" stroke-width="5" stroke-linejoin="round"/>
+            <polyline points="385,88 405,76 435,76 455,90" fill="none" stroke="var(--green)" stroke-width="4" stroke-dasharray="7 5"/>
+            <polyline points="588,92 606,78 636,78 652,92" fill="none" stroke="var(--green)" stroke-width="4" stroke-dasharray="7 5"/>
+            <text x="420" y="46" text-anchor="middle" font-weight="800" fill="var(--coral)">超約事件</text>
+            <text x="620" y="48" text-anchor="middle" font-weight="800" fill="var(--green)">儲能事件放電 ↓</text>
+          </g>
+        </svg>
+        <div class="cap">EMS 只在「預測本 15 分鐘需量將超過 1,200 kW」時放電——非持續削峰、事件觸發</div>
+      </div>
+      <div class="three-col">
+        <div class="card"><b>判讀 ①</b><p style="margin-top:6px;font-size:.9rem">高負載集中日間生產時段，最高點接近 1,150~1,200 kW。</p></div>
+        <div class="card"><b>判讀 ②</b><p style="margin-top:6px;font-size:.9rem">降到 1,200 kW 的主要風險是<b>短時突發尖峰</b>，不是全天 300 kW 缺口。</p></div>
+        <div class="card"><b>判讀 ③</b><p style="margin-top:6px;font-size:.9rem">只做超約管理，能量需求很小；要做套利，容量才需要放大。</p></div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>正式設計前仍需取得至少 12 個月 15 分鐘 AMI 資料與當期電費單</span><span class="pageno">2 / 7</span></footer>
+  </section>
+
+  <!-- P4-3 -->
+  <section class="slide" id="p4-3">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 4 · 容量反推 · 03</div>
+        <h2>Part 3 的「缺多少補多少」，在這裡就是 2 個滿配 stack</h2>
+        <div class="sub">MS-16K-U 每顆 16.08 kWh／8 kVA，7 顆為一滿配 stack；以 1、2、3 stack 反推可防超約預度。</div>
+      </div>
+      <div class="flags"><span class="flag coral">容量配置示例</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 240" width="100%" role="img" aria-label="1至3個滿配stack的超約預度對比">
+          <g font-size="12.5" text-anchor="middle">
+            <line x1="40" y1="196" x2="870" y2="196" stroke="var(--line)" stroke-width="2"/>
+            <rect x="90" y="140" width="150" height="56" rx="8" fill="var(--grey-bar)"/>
+            <text x="165" y="130" font-weight="800" fill="var(--muted)">56 kW｜4.7%</text>
+            <text x="165" y="216" fill="var(--muted)">1 stack（7 顆）</text>
+            <text x="165" y="172" fill="#fff" font-weight="700">低於預度下緣</text>
+            <rect x="375" y="84" width="150" height="112" rx="8" fill="var(--green)"/>
+            <text x="450" y="74" font-weight="900" fill="var(--green)">112 kW｜9.3% ✓</text>
+            <text x="450" y="216" fill="var(--green)" font-weight="800">2 stacks（14 顆）＝基準</text>
+            <text x="450" y="136" fill="#fff" font-weight="800">落在 5~10%</text>
+            <text x="450" y="156" fill="#fff" font-weight="700">安全邊際內</text>
+            <rect x="660" y="28" width="150" height="168" rx="8" fill="var(--amber)"/>
+            <text x="735" y="18" font-weight="800" fill="#b07708">168 kW｜14.0%</text>
+            <text x="735" y="216" fill="#b07708" font-weight="700">3 stacks（21 顆）＝加強</text>
+            <text x="735" y="104" fill="#fff" font-weight="800">收益、降額</text>
+            <text x="735" y="124" fill="#fff" font-weight="700">與成長餘裕</text>
+            <line x1="40" y1="99" x2="870" y2="99" stroke="var(--coral)" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="46" y="91" text-anchor="start" fill="var(--coral)" font-weight="700">目標預度上緣 120 kW（契約的 10%）</text>
+            <line x1="40" y1="147" x2="870" y2="147" stroke="var(--coral)" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="46" y="163" text-anchor="start" fill="var(--coral)" font-weight="700">下緣 60 kW（5%）</text>
+          </g>
+        </svg>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>方案</th><th class="num">連續/最大功率</th><th class="num">名目容量</th><th>可承受 15 分鐘需量</th><th>判斷</th></tr>
+          <tr><td>1 stack（7 顆）</td><td class="num">56 / 70 kVA</td><td class="num">112.56 kWh</td><td>約 1,256 kW</td><td>僅適合輕度事件管理</td></tr>
+          <tr class="hl-row"><td><b>2 stacks（14 顆）</b></td><td class="num"><b>112 / 140 kVA</b></td><td class="num"><b>225.12 kWh</b></td><td><b>約 1,312 kW</b></td><td><span class="chip green">建議降約基準</span></td></tr>
+          <tr><td>3 stacks（21 顆）</td><td class="num">168 / 210 kVA</td><td class="num">337.68 kWh</td><td>約 1,368 kW</td><td><span class="chip amber">收益／餘裕加強</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>最終容量以 ATMOCE 正式型錄、報價書與現場單線圖覆核</span><span class="pageno">3 / 7</span></footer>
+  </section>
+
+  <!-- P4-4 -->
+  <section class="slide" id="p4-4">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 4 · EMS 控制 · 04</div>
+        <h2>用台電同口徑的 15 分鐘平均需量做滾動預測</h2>
+        <div class="sub">非持續削峰、事件觸發；套利排程與超約管理衝突時，EMS 自動削減套利放電，優先守住契約容量。</div>
+      </div>
+      <div class="flags"><span class="flag green">事件型控制</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 150" width="100%" role="img" aria-label="EMS 控制流程">
+          <g font-size="12.5" text-anchor="middle">
+            <rect x="30" y="40" width="140" height="60" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+            <text x="100" y="66" font-weight="800" fill="var(--teal)">AMI／總表</text><text x="100" y="86" fill="var(--muted)">即時 kW</text>
+            <path d="M172 70 h38" stroke="var(--muted)" stroke-width="2.5"/><path d="M214 70l-9-6v12z" fill="var(--muted)"/>
+            <rect x="218" y="40" width="140" height="60" rx="10" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+            <text x="288" y="66" font-weight="800">15 分鐘預測</text><text x="288" y="86" fill="var(--muted)">rolling demand</text>
+            <path d="M360 70 h38" stroke="var(--muted)" stroke-width="2.5"/><path d="M402 70l-9-6v12z" fill="var(--muted)"/>
+            <rect x="406" y="40" width="140" height="60" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+            <text x="476" y="66" font-weight="800" fill="#b07708">超約判斷</text><text x="476" y="86" fill="var(--muted)">將超過 1,200 kW？</text>
+            <path d="M548 70 h38" stroke="var(--muted)" stroke-width="2.5"/><path d="M590 70l-9-6v12z" fill="var(--muted)"/>
+            <rect x="594" y="40" width="140" height="60" rx="10" fill="var(--coral-soft)" stroke="var(--coral)" stroke-width="2"/>
+            <text x="664" y="66" font-weight="800" fill="var(--coral)">PCS 放電</text><text x="664" y="86" fill="var(--muted)">只在事件時</text>
+            <path d="M736 70 h38" stroke="var(--muted)" stroke-width="2.5"/><path d="M778 70l-9-6v12z" fill="var(--muted)"/>
+            <rect x="782" y="40" width="100" height="60" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+            <text x="832" y="66" font-weight="800" fill="var(--green)">SOC 回補</text><text x="832" y="86" fill="var(--muted)">離峰充電</text>
+          </g>
+        </svg>
+      </div>
+      <div class="two-col">
+        <ul class="list">
+          <li><b>預警帶</b>：1,080~1,140 kW，依現場負載變動速度微調。</li>
+          <li><b>放電觸發</b>:預測本 15 分鐘需量將超過 1,200 kW → 立即放電。</li>
+        </ul>
+        <ul class="list">
+          <li><b>最大事件放電</b>：2 stacks 以 112 kW 額定連續管理；3 stacks 可放寬至 120 kW 以上。</li>
+          <li><b>SOC 保留</b>：至少 20%，並保留 30~45 kWh 應對尖峰突發事件。</li>
+        </ul>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>與 Part 2 第 3 頁同一機制：在關鍵 15 分鐘把市電需量壓回契約容量以內</span><span class="pageno">4 / 7</span></footer>
+  </section>
+
+  <!-- P4-5 -->
+  <section class="slide" id="p4-5">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 4 · 收益結構 · 05</div>
+        <h2>案例沿用 Part 2 的順序：先固定節費，再疊套利</h2>
+        <div class="sub">降契約是主要「確定」收益（68.6 萬/年固定）；套利是可調度的第二收益（每 stack 約 +14.4 萬/年）。</div>
+      </div>
+      <div class="flags"><span class="flag coral">毛效益 · 未含成本</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="fig">
+        <svg viewBox="0 0 900 250" width="100%" role="img" aria-label="各方案年化毛效益堆疊圖">
+          <g font-size="12.5" text-anchor="middle">
+            <line x1="60" y1="210" x2="860" y2="210" stroke="var(--line)" stroke-width="2"/>
+            <!-- scale: 112萬 -> 170px -->
+            <rect x="120" y="106" width="150" height="104" rx="6" fill="var(--green)"/>
+            <rect x="120" y="84"  width="150" height="22"  rx="0" fill="var(--grey-bar)"/>
+            <text x="195" y="72" font-weight="800" fill="var(--muted)">83.0 萬/年</text>
+            <text x="195" y="164" fill="#fff" font-weight="800">基本電費 68.6</text>
+            <text x="195" y="232" fill="var(--muted)">1 stack</text>
+            <rect x="390" y="106" width="150" height="104" rx="6" fill="var(--green)"/>
+            <rect x="390" y="62"  width="150" height="44"  rx="0" fill="var(--coral)"/>
+            <text x="465" y="50" font-weight="900" fill="var(--coral)">97.3 萬/年 ✓</text>
+            <text x="465" y="164" fill="#fff" font-weight="800">基本電費 68.6</text>
+            <text x="465" y="90" fill="#fff" font-weight="800">套利 28.7</text>
+            <text x="465" y="232" fill="var(--green)" font-weight="800">2 stacks（基準）</text>
+            <rect x="660" y="106" width="150" height="104" rx="6" fill="var(--green)"/>
+            <rect x="660" y="40"  width="150" height="66"  rx="0" fill="var(--coral)"/>
+            <text x="735" y="28" font-weight="800" fill="var(--muted)">111.7 萬/年</text>
+            <text x="735" y="164" fill="#fff" font-weight="800">基本電費 68.6</text>
+            <text x="735" y="78" fill="#fff" font-weight="800">套利 43.1</text>
+            <text x="735" y="232" fill="var(--muted)">3 stacks（加強）</text>
+          </g>
+        </svg>
+        <div class="cap">綠色＝確定收益（降約 300kW 的基本電費）｜珊瑚＝套利毛收益（夏月 1 充 1 放、非夏月 2 充 2 放）</div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <b>套利口徑</b>
+          <p style="margin-top:8px;font-size:.9rem">夏月離峰 2.53 → 尖峰 9.39 元/度（同 Part 2 第 5 頁費率）；非夏月離峰 2.32 → 半尖峰 5.47。AC-AC 效率 90%、可用放電容量取名目 80%，週末未計。</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--coral)">
+          <b style="color:var(--coral)">前提與折減</b>
+          <p style="margin-top:8px;font-size:.9rem">收益成立前提：1,200 kW 能被 EMS 穩定守住；若現場頻繁逼近上限，套利需按被 EMS 限制的比例折減。未含衰退、待機耗電、維運與可用率。</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>基本電費節省 685,890 元/年；套利 143,747／287,493／431,240 元/年（1／2／3 stack）</span><span class="pageno">5 / 7</span></footer>
+  </section>
+
+  <!-- P4-6 -->
+  <section class="slide" id="p4-6">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 4 · 決策與審查 · 06</div>
+        <h2>決策口徑：2 stack 守降約，3 stack 買餘裕</h2>
+        <div class="sub">導入前把電費、併接與法規邊界先釐清——三張清單一次看。</div>
+      </div>
+      <div class="flags"><span class="flag amber">導入前審查</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="three-col">
+        <div class="card" style="border-top:5px solid var(--green)">
+          <b>電費與契約</b>
+          <ul class="list" style="margin-top:10px;font-size:.88rem">
+            <li>確認 1,500 kW 屬經常／半尖峰／合計契約。</li>
+            <li>取得 12 個月 15 分鐘需量與電費單。</li>
+            <li>確認降約後的申請時程、恢復限制與超約附加費風險。</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:5px solid var(--teal)">
+          <b>技術併接</b>
+          <ul class="list" style="margin-top:10px;font-size:.88rem">
+            <li>建議零逆送控制（除非另申請售電／輔助服務）。</li>
+            <li>檢查高壓盤、變壓器容量、CT/PT、保護協調與諧波。</li>
+            <li>EMS/SCADA 與主表、PCS、消防、告警整合。</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:5px solid var(--amber)">
+          <b>法規與商務</b>
+          <ul class="list" style="margin-top:10px;font-size:.88rem">
+            <li>本案 1,500 kW <b>未達 Part 1 的 5,000 kW 大戶門檻</b>，但同法人多電號合併認定需確認。</li>
+            <li>納入需量反應／輔助服務需另做併網與合約審查。</li>
+            <li>採購文件明確定義容量、效率、可用率、保固、衰退與驗收。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width:0">
+          <tr><th>方案</th><th>配置目的</th><th>通過條件</th></tr>
+          <tr><td><b>2 stacks</b></td><td>守住 1,200kW 目標並保留基本緩衝</td><td>AMI 回放確認事件功率與持續時間</td></tr>
+          <tr><td><b>3 stacks</b></td><td>提高事件餘裕與可調度容量</td><td>增量收益足以覆蓋增量投資</td></tr>
+        </table>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>法規結論以最新法規、台電審查意見與業主電號資料為準</span><span class="pageno">6 / 7</span></footer>
+  </section>
+
+  <!-- P4-7 -->
+  <section class="slide" id="p4-7">
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow">PART 4 · 導入時程 · 07</div>
+        <h2>兩階段驗證：先確定守得住，再做收益最佳化</h2>
+        <div class="sub">前期作業約 6~10 週。</div>
+      </div>
+      <div class="flags"><span class="flag green">可立即啟動</span></div>
+    </header>
+    <div class="slide-body">
+      <div class="table-wrap">
+        <table style="min-width:0">
+          <tr><th>週次</th><th>工作</th><th>通過條件</th></tr>
+          <tr><td>1</td><td>帳單、AMI、單線圖與生產排程盤點</td><td>資料完整</td></tr>
+          <tr><td>2–3</td><td>15 分鐘回放與 2／3 stack 比較</td><td>守住目標需量</td></tr>
+          <tr><td>3–4</td><td>方案報價、保固與商務審查</td><td>投資門檻通過</td></tr>
+          <tr><td>4–8</td><td>細部設計、併接、消防、通訊</td><td>審查與施工完成</td></tr>
+          <tr><td>8–10</td><td>EMS 驗收、運轉觀察、降約申請</td><td>尖峰事件測試通過</td></tr>
+        </table>
+      </div>
+      <div class="big-callout">
+        <div class="label">您的廠也想這樣做？</div>
+        <div class="answer">第一步跟本案一樣：把最近一年的台電帳單與用電曲線交給我們——或現在就填附錄問卷。</div>
+        <div class="more"><a href="#appendix" style="color:#ffd98a;font-weight:800">前往附錄 · ESS 技術問卷 →</a>　<a href="#home" style="color:#ffd98a;font-weight:800">回首頁 ↺</a></div>
+      </div>
+    </div>
+    <footer class="slide-foot"><span>本案例數字為初步試算，投資決策需以正式報價計算 IRR 與回收年限</span><span class="pageno">7 / 7</span></footer>
+  </section>
+</div>
+
+<!-- ================= APPENDIX : QUESTIONNAIRE ================= -->
+<div class="view" id="view-appendix">
+  <div class="formpage">
+    <div id="essFormArea">
+      <div class="form-hero">
+        <div class="eyebrow" style="color:#9fd8c8">附錄 · 業主需求問卷 · 線上填寫</div>
+        <h1>儲能導入需求問卷（業主用戶版）</h1>
+        <p>請<b>業主／廠務窗口</b>依現況勾選，約 5 分鐘。我們將依您的契約容量與現地條件，提出 <b>ATMOCE 初步配置與降容試算</b>（做法同 Part 4 案例）。不確定的題目可留白或選「不確定」，由顧問到場確認。</p>
+        <div class="req-hint">＊ 為必填｜台灣場域適用版｜不確定的題目可先選「不確定」，由顧問現勘確認。</div>
+      </div>
+
+      <!-- ===== 第1節 ===== -->
+      <div class="fsec"><h2>第 1 節：基本資料與用電契約</h2><p>誰在用電、跟台電簽了多少、想降到多少。</p></div>
+
+      <div class="q" data-no="1.1" data-label="公司／廠區名稱" data-req="1">
+        <div class="q-title">1.1 公司／廠區名稱 <span class="req">＊</span></div>
+        <div class="inrow"><input type="text" class="tin wide" placeholder="例：○○實業 新竹廠"></div>
+      </div>
+
+      <div class="q" data-no="1.2" data-label="場域類型">
+        <div class="q-title">1.2 您的場域類型是？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1_2" value="製造業工廠（金屬／機械／塑橡膠等）"><span>製造業工廠（金屬、機械、塑橡膠等）</span></label>
+          <label class="opt"><input type="radio" name="q1_2" value="電子／半導體／光電廠"><span>電子、半導體、光電廠</span></label>
+          <label class="opt"><input type="radio" name="q1_2" value="食品／冷鏈／倉儲物流"><span>食品、冷鏈、倉儲物流</span></label>
+          <label class="opt"><input type="radio" name="q1_2" value="商辦／飯店／零售賣場"><span>商辦、飯店、零售賣場</span></label>
+          <label class="opt"><input type="radio" name="q1_2" value="醫療／教育／公共機構"><span>醫療、教育、公共機構</span></label>
+          <label class="opt"><input type="radio" name="q1_2" value="其他"><span>其他：</span><input type="text" class="tin inline" data-k="其他說明" placeholder="請說明"></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="1.3" data-label="聯絡窗口" data-req="1">
+        <div class="q-title">1.3 聯絡窗口 <span class="req">＊</span></div>
+        <div class="inrow">
+          <span class="lab">姓名</span><input type="text" class="tin inline" data-k="姓名">
+          <span class="lab">職稱</span><input type="text" class="tin inline" data-k="職稱">
+          <span class="lab">電話</span><input type="text" class="tin inline" data-k="電話">
+          <span class="lab">Email</span><input type="text" class="tin inline" data-k="Email" style="width:220px">
+        </div>
+      </div>
+
+      <div class="q" data-no="1.4" data-label="廠區地點">
+        <div class="q-title">1.4 廠區地點</div>
+        <div class="inrow"><input type="text" class="tin wide" placeholder="縣市／工業區或園區名稱"></div>
+      </div>
+
+      <div class="q" data-no="1.5" data-label="契約容量規劃" data-req="1">
+        <div class="q-title">1.5 契約容量：現在多少、想降到多少？ <span class="req">＊</span></div>
+        <div class="q-note">這是試算降容效益的核心數字（見電費單「經常契約」欄位）。目標值不確定可留白，由顧問依用電曲線反推。</div>
+        <div class="fig">
+          <svg viewBox="0 0 780 190" width="100%" role="img" aria-label="契約容量調降與緩衝安全係數示意圖">
+            <g font-size="12.5" text-anchor="middle">
+              <line x1="60" y1="160" x2="720" y2="160" stroke="var(--line)" stroke-width="2"/>
+              <rect x="120" y="40" width="150" height="120" rx="8" fill="var(--grey-bar)"/>
+              <text x="195" y="30" font-weight="800" fill="var(--muted)">現況契約容量</text>
+              <text x="195" y="182" fill="var(--muted)">例：1,500 kW</text>
+              <rect x="420" y="70" width="150" height="90" rx="8" fill="var(--green)"/>
+              <text x="495" y="60" font-weight="900" fill="var(--green)">希望調降至</text>
+              <text x="495" y="182" fill="var(--muted)">例：1,200 kW</text>
+              <rect x="420" y="70" width="150" height="16" fill="var(--amber)" opacity=".85"/>
+              <text x="668" y="82" font-weight="700" fill="#b07708" text-anchor="start">← 緩衝安全係數</text>
+              <text x="668" y="99" font-size="11" fill="var(--muted)" text-anchor="start">預留 5~10% 給突發尖峰</text>
+              <path d="M280 80 C 330 62 370 62 412 76" stroke="var(--coral)" stroke-width="3" fill="none"/>
+              <path d="M416 78l-12-2 5-11z" fill="var(--coral)"/>
+              <text x="345" y="52" font-weight="800" fill="var(--coral)">降容＝基本電費永久下降</text>
+            </g>
+          </svg>
+          <div class="cap">Part 4 案例即為 1,500 → 1,200 kW、預留 5~10%（60~120 kW）緩衝</div>
+        </div>
+        <div class="inrow">
+          <span class="lab">現況契約容量</span><input type="number" class="tin inline" data-k="現況契約容量(kW)" step="any" min="0"><span class="lab">kW</span>
+          <span class="lab">希望調降至</span><input type="number" class="tin inline" data-k="希望調降至(kW)" step="any" min="0"><span class="lab">kW（可留白）</span>
+        </div>
+        <div class="opts" style="margin-top:8px">
+          <label class="opt"><input type="radio" name="q1_5c" value="緩衝 5%（積極降容）"><span>緩衝安全係數 5%（積極降容，效益最大）</span></label>
+          <label class="opt"><input type="radio" name="q1_5c" value="緩衝 10%（保守穩健）"><span>緩衝安全係數 10%（保守穩健，突發餘裕大）</span></label>
+          <label class="opt"><input type="radio" name="q1_5c" value="不確定，由顧問試算建議"><span>不確定，由顧問試算建議</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="1.6" data-label="目前電價方案">
+        <div class="q-title">1.6 目前的電價方案是？</div>
+        <div class="q-note">看電費單左上角。批次生產電價的尖離峰價差最大（Part 2 第 5 頁），套利效益最好。</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1_6" value="高壓三段式時間電價"><span>高壓三段式時間電價</span></label>
+          <label class="opt"><input type="radio" name="q1_6" value="低壓三段式時間電價"><span>低壓三段式時間電價</span></label>
+          <label class="opt"><input type="radio" name="q1_6" value="批次生產時間電價"><span>批次生產時間電價</span></label>
+          <label class="opt"><input type="radio" name="q1_6" value="其他／不確定"><span>其他／不確定：</span><input type="text" class="tin inline" data-k="電價方案說明" placeholder="可留白"></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="1.7" data-label="合作商業模式">
+        <div class="q-title">1.7 您偏好的合作模式是？</div>
+        <div class="fig">
+          <svg viewBox="0 0 780 168" width="100%" role="img" aria-label="買設備與統包工程兩種商業模式範圍示意">
+            <g font-size="12.5" text-anchor="middle">
+              <rect x="30" y="20" width="165" height="56" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+              <text x="112" y="44" font-weight="800" fill="var(--green)">ATMOCE 設備</text>
+              <text x="112" y="62" font-size="11" fill="var(--muted)">電池模組＋EMS</text>
+              <rect x="215" y="20" width="165" height="56" rx="10" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+              <text x="297" y="44" font-weight="700">系統設計</text>
+              <text x="297" y="62" font-size="11" fill="var(--muted)">容量試算・單線圖</text>
+              <rect x="400" y="20" width="165" height="56" rx="10" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+              <text x="482" y="44" font-weight="700">安裝併接</text>
+              <text x="482" y="62" font-size="11" fill="var(--muted)">施工・台電申請</text>
+              <rect x="585" y="20" width="165" height="56" rx="10" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+              <text x="667" y="44" font-weight="700">維運保固</text>
+              <text x="667" y="62" font-size="11" fill="var(--muted)">監控・保養</text>
+              <path d="M30 104 h165" stroke="var(--green)" stroke-width="3.5"/>
+              <text x="112" y="126" fill="var(--green)" font-weight="800">模式 A｜只買設備</text>
+              <text x="112" y="143" font-size="11" fill="var(--muted)">安裝由貴司或既有電機廠商執行</text>
+              <path d="M30 152 h720" stroke="var(--teal)" stroke-width="3.5"/>
+              <text x="390" y="168" fill="var(--teal)" font-weight="800" font-size="12">模式 B｜統包工程：設備＋設計＋安裝併接＋維運一條龍</text>
+            </g>
+          </svg>
+        </div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1_7" value="模式A：只買設備"><span>模式 A｜只買設備（自行或委由既有電機廠商安裝）</span></label>
+          <label class="opt"><input type="radio" name="q1_7" value="模式B：統包工程"><span>模式 B｜統包工程（設計、安裝、併接、維運一條龍）</span></label>
+          <label class="opt"><input type="radio" name="q1_7" value="未定，先比較方案"><span>未定，想先看兩種方案的報價比較</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="1.8" data-label="用電資料提供">
+        <div class="q-title">1.8 能否提供用電資料？（試算的第一步）</div>
+        <div class="q-note">Part 4 案例的導入流程第一步就是「資料盤點」：最近 12 個月電費單＋15 分鐘 AMI 需量資料。</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1_8" value="可提供電費單＋15分鐘AMI資料"><span>可提供 12 個月電費單＋15 分鐘 AMI 需量資料</span></label>
+          <label class="opt"><input type="radio" name="q1_8" value="有電費單，AMI需協助申請"><span>有電費單，AMI 資料需要協助向台電申請</span></label>
+          <label class="opt"><input type="radio" name="q1_8" value="暫時無法提供"><span>暫時無法提供，先做粗估</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="1.9" data-label="期望用途（可複選）">
+        <div class="q-title">1.9 期望儲能幫您做什麼？(可複選)</div>
+        <div class="q-note">對應 Part 2 的三層效益：先止血 → 再套利 → 疊加收益。</div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q1_9" value="防超約／調降契約容量（省基本電費）"><span>防超約、調降契約容量（省基本電費）</span></label>
+          <label class="opt"><input type="checkbox" name="q1_9" value="時間電價套利（離峰充、尖峰放）"><span>時間電價套利（離峰充電、尖峰放電）</span></label>
+          <label class="opt"><input type="checkbox" name="q1_9" value="需量反應／電力交易收益"><span>需量反應、參與電力交易平台賺收益</span></label>
+          <label class="opt"><input type="checkbox" name="q1_9" value="停電備援（產線不中斷）"><span>停電備援（關鍵產線不中斷）</span></label>
+          <label class="opt"><input type="checkbox" name="q1_9" value="太陽光電自用最大化（降低降載）"><span>太陽光電自用最大化（降低降載與棄電）</span></label>
+          <label class="opt"><input type="checkbox" name="q1_9" value="用電大戶義務履行（≥5,000kW）"><span>用電大戶義務履行（契約 ≥5,000kW，見 Part 1）</span></label>
+          <label class="opt"><input type="checkbox" name="q1_9" value="其他"><span>其他：</span><input type="text" class="tin inline" data-k="其他用途" placeholder="請說明"></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="1.10" data-label="預計導入時間">
+        <div class="q-title">1.10 預計導入時間</div>
+        <div class="inrow"><input type="month" class="tin" data-k="預計導入" style="max-width:220px"></div>
+      </div>
+
+      <div class="q" data-no="1.11" data-label="可設置場地">
+        <div class="q-title">1.11 預計設置場地</div>
+        <div class="q-note">ATMOCE 為 IP66 戶外機，牆邊、屋簷下皆可；單塔佔地僅 0.88 m²。</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1_11" value="戶外地面（牆邊／空地）"><span>戶外地面（牆邊、空地）</span></label>
+          <label class="opt"><input type="radio" name="q1_11" value="屋頂"><span>屋頂</span></label>
+          <label class="opt"><input type="radio" name="q1_11" value="室內機房"><span>室內機房</span></label>
+          <label class="opt"><input type="radio" name="q1_11" value="尚未決定"><span>尚未決定</span></label>
+        </div>
+        <div class="inrow">
+          <span class="lab">可用空間約　長</span><input type="number" class="tin inline" style="width:90px" data-k="長(公尺)" step="any" min="0"><span class="lab">公尺 × 寬</span>
+          <input type="number" class="tin inline" style="width:90px" data-k="寬(公尺)" step="any" min="0"><span class="lab">公尺（可留白）</span>
+        </div>
+      </div>
+
+      <!-- ===== 第2節 ===== -->
+      <div class="fsec"><h2>第 2 節：場址環境（台灣場域版）</h2><p>僅保留影響防腐與基座設計的必要題目。</p></div>
+
+      <div class="q" data-no="2.1" data-label="距海岸距離（防腐等級）">
+        <div class="q-title">2.1 廠址離海多遠？</div>
+        <div class="q-note">決定機櫃防腐等級——離海越近、鹽霧腐蝕越強，請對照下圖選擇。</div>
+        <div class="fig">
+          <svg viewBox="0 0 780 130" width="100%" role="img" aria-label="海岸距離與腐蝕等級示意圖">
+            <g font-size="12">
+              <path d="M20 40 q20 -12 40 0 t40 0" stroke="var(--teal)" stroke-width="3" fill="none"/>
+              <path d="M20 56 q20 -12 40 0 t40 0" stroke="var(--teal)" stroke-width="3" fill="none" opacity=".55"/>
+              <text x="60" y="90" text-anchor="middle" font-weight="800" fill="var(--teal)">海</text>
+              <rect x="120" y="30" width="160" height="34" rx="8" fill="var(--coral)"/><text x="200" y="52" text-anchor="middle" fill="#fff" font-weight="800">0–3 km｜腐蝕最強</text>
+              <rect x="290" y="30" width="160" height="34" rx="8" fill="var(--amber)"/><text x="370" y="52" text-anchor="middle" fill="#fff" font-weight="800">3–10 km｜中</text>
+              <rect x="460" y="30" width="150" height="34" rx="8" fill="var(--amber-soft)"/><text x="535" y="52" text-anchor="middle" fill="#b07708" font-weight="800">10–20 km｜低</text>
+              <rect x="620" y="30" width="140" height="34" rx="8" fill="var(--green-soft)"/><text x="690" y="52" text-anchor="middle" fill="var(--green)" font-weight="800">&gt;20 km｜內陸</text>
+              <line x1="120" y1="80" x2="760" y2="80" stroke="var(--line)" stroke-width="2"/>
+              <text x="120" y="100" fill="var(--muted)">0</text><text x="280" y="100" fill="var(--muted)">3 km</text><text x="450" y="100" fill="var(--muted)">10 km</text><text x="612" y="100" fill="var(--muted)">20 km</text>
+            </g>
+          </svg>
+        </div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2_1" value="距海岸 ≤3公里"><span>距海岸 ≤ 3 公里</span></label>
+          <label class="opt"><input type="radio" name="q2_1" value="距海岸 3～10公里"><span>距海岸 3 ～ 10 公里</span></label>
+          <label class="opt"><input type="radio" name="q2_1" value="距海岸 10～20公里"><span>距海岸 10 ～ 20 公里</span></label>
+          <label class="opt"><input type="radio" name="q2_1" value="內陸，或距海岸 >20公里"><span>內陸，或距海岸 ＞ 20 公里</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="2.2" data-label="特殊污染源（可複選）">
+        <div class="q-title">2.2 廠區周邊有特殊污染源嗎？(可複選)</div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q2_2" value="無特殊污染"><span>無特殊污染</span></label>
+          <label class="opt"><input type="checkbox" name="q2_2" value="多塵（砂石、木工、水泥等）"><span>多塵（砂石、木工、水泥等）</span></label>
+          <label class="opt"><input type="checkbox" name="q2_2" value="化學腐蝕氣體"><span>化學腐蝕氣體（電鍍、酸洗、化工等）：</span><input type="text" class="tin inline" data-k="腐蝕氣體說明" placeholder="請說明"></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="2.3" data-label="場址淹水紀錄">
+        <div class="q-title">2.3 場址曾有淹水或積水紀錄嗎？</div>
+        <div class="q-note">影響基座墊高與設置位置設計。</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2_3" value="無"><span>無</span></label>
+          <label class="opt"><input type="radio" name="q2_3" value="曾積水或位於低窪區"><span>曾積水，或位於低窪、易淹水區域</span></label>
+          <label class="opt"><input type="radio" name="q2_3" value="不確定"><span>不確定</span></label>
+        </div>
+      </div>
+
+      <!-- ===== 第3節 ===== -->
+      <div class="fsec"><h2>第 3 節：現地電力與 ATMOCE 適配</h2><p>確認既有電壓線制、併接點、通訊、負載與光電條件。</p></div>
+
+      <div class="q" data-no="3.1" data-label="廠內電源型式">
+        <div class="q-title">3.1 廠內的電源型式是？</div>
+        <div class="q-note">若為三相三線場址，顧問將確認 Delta 專案版本、電壓線制與併接條件；是否需要配電改造仍以原廠、技師與台電審查為準。</div>
+        <div class="fig">
+          <svg viewBox="0 0 780 190" width="100%" role="img" aria-label="三相三線與三相四線示意圖">
+            <g font-size="12" text-anchor="middle">
+              <rect x="40" y="14" width="320" height="160" rx="12" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+              <text x="200" y="40" font-weight="800" fill="var(--green)">三相三線 220V（Delta）</text>
+              <path d="M200 58 L160 122 L240 122 Z" fill="none" stroke="var(--green)" stroke-width="3"/>
+              <circle cx="200" cy="58" r="4.5" fill="var(--green)"/><circle cx="160" cy="122" r="4.5" fill="var(--green)"/><circle cx="240" cy="122" r="4.5" fill="var(--green)"/>
+              <text x="200" y="146" font-weight="700">3 條線｜常見於中小型工廠</text>
+              <text x="200" y="166" fill="var(--green)" font-weight="800">MS-16K-Delta 原生支援 ✓</text>
+              <rect x="420" y="14" width="320" height="160" rx="12" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+              <text x="580" y="40" font-weight="800" fill="var(--muted)">三相四線 380V（Wye）</text>
+              <path d="M580 108 L580 58 M580 108 L544 132 M580 108 L616 132" stroke="var(--grey-bar)" stroke-width="3" fill="none"/>
+              <circle cx="580" cy="58" r="4.5" fill="var(--grey-bar)"/><circle cx="544" cy="132" r="4.5" fill="var(--grey-bar)"/><circle cx="616" cy="132" r="4.5" fill="var(--grey-bar)"/>
+              <circle cx="580" cy="108" r="5" fill="var(--muted)"/>
+              <text x="580" y="152" font-weight="700" fill="var(--muted)">4 條線（含中性線）</text>
+              <text x="580" y="168" fill="var(--muted)">MS-16K-U 對應</text>
+            </g>
+          </svg>
+        </div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3_1" value="三相三線 220V"><span>三相三線 220V（老廠常見；電費單或配電盤可判斷）</span></label>
+          <label class="opt"><input type="radio" name="q3_1" value="三相四線 380V"><span>三相四線 380V</span></label>
+          <label class="opt"><input type="radio" name="q3_1" value="高壓用戶（自備變壓器）"><span>高壓用戶（有自備變壓器，低壓側個案確認）</span></label>
+          <label class="opt"><input type="radio" name="q3_1" value="不確定，請顧問到場確認"><span>不確定，請顧問到場量測確認</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="3.2" data-label="超約與罰款經驗">
+        <div class="q-title">3.2 曾經超約被罰嗎？</div>
+        <div class="q-note">超出契約 10% 以內罰 2 倍、超過 10% 罰 3 倍基本電費（Part 2 第 3 頁）——這是儲能最先幫您止血的地方。</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3_2" value="幾乎每月超約"><span>幾乎每月超約</span></label>
+          <label class="opt"><input type="radio" name="q3_2" value="偶爾超約（旺季／夏月）"><span>偶爾超約（旺季、夏月）</span></label>
+          <label class="opt"><input type="radio" name="q3_2" value="未超約但需量常逼近上限"><span>沒被罰過，但需量常逼近契約上限</span></label>
+          <label class="opt"><input type="radio" name="q3_2" value="沒有超約問題"><span>沒有超約問題</span></label>
+          <label class="opt"><input type="radio" name="q3_2" value="不確定"><span>不確定（顧問可從電費單判讀）</span></label>
+        </div>
+        <div class="inrow"><span class="lab">若知道，近一年超約罰款約</span><input type="number" class="tin inline" data-k="年罰款約(元)" step="any" min="0"><span class="lab">元（可留白）</span></div>
+      </div>
+
+      <div class="q" data-no="3.3" data-label="太陽光電現況">
+        <div class="q-title">3.3 廠區有太陽光電嗎？</div>
+        <div class="q-note">自發自用光電搭配儲能可降低降載與棄電；憑證效益須依案場登記、計量與最新規則認定。</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3_3" value="已建置"><span>已建置：容量約</span><input type="number" class="tin inline" style="width:90px" data-k="光電容量(kW)" step="any" min="0"><span class="lab">kW，運轉方式</span><input type="text" class="tin inline" style="width:170px" data-k="運轉方式" placeholder="躉售／自用／混合"></label>
+          <label class="opt"><input type="radio" name="q3_3" value="規劃中"><span>規劃中</span></label>
+          <label class="opt"><input type="radio" name="q3_3" value="無"><span>無</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="3.4" data-label="停電備援需求">
+        <div class="q-title">3.4 停電時需要儲能撐住關鍵設備嗎？</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3_4" value="需要"><span>需要：關鍵負載約</span><input type="number" class="tin inline" style="width:90px" data-k="關鍵負載(kW)" step="any" min="0"><span class="lab">kW，需支撐</span><input type="number" class="tin inline" style="width:80px" data-k="支撐時數(小時)" step="any" min="0"><span class="lab">小時</span></label>
+          <label class="opt"><input type="radio" name="q3_4" value="不需要"><span>不需要</span></label>
+          <label class="opt"><input type="radio" name="q3_4" value="不確定"><span>不確定</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="3.5" data-label="預期運轉強度">
+        <div class="q-title">3.5 預期的運轉強度？</div>
+        <div class="q-note">影響容量配置與壽命試算（ATMOCE 循環壽命 10,000 次，日循環 15 年用不完）。</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3_5" value="每日 1 次循環（標準套利）"><span>每日 1 次循環（標準套利，同 Part 4 夏月排程）</span></label>
+          <label class="opt"><input type="radio" name="q3_5" value="每日 2 次循環（積極套利）"><span>每日 2 次循環（積極套利，同 Part 4 非夏月排程）</span></label>
+          <label class="opt"><input type="radio" name="q3_5" value="僅事件型防超約（低循環）"><span>僅事件型防超約（低循環，以守約為主）</span></label>
+          <label class="opt"><input type="radio" name="q3_5" value="不確定"><span>不確定，由顧問建議</span></label>
+        </div>
+      </div>
+
+      <div class="q" data-no="3.6" data-label="是否為用電大戶（≥5,000kW）">
+        <div class="q-title">3.6 貴公司是否屬於用電大戶（契約 ≥5,000kW）？</div>
+        <div class="q-note">是的話，儲能可列入現行義務履行選項；容量、操作與電費回饋邊界須依管理辦法及個案審查確認。</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3_6" value="是（≥5,000kW）"><span>是（單一電號或合併 ≥5,000kW）</span></label>
+          <label class="opt"><input type="radio" name="q3_6" value="否"><span>否</span></label>
+          <label class="opt"><input type="radio" name="q3_6" value="不確定（同法人多電號需確認）"><span>不確定（同一法人有多個電號，需合併確認）</span></label>
+        </div>
+      </div>
+
+      <!-- ===== 第4節 ===== -->
+      <div class="fsec"><h2>第 4 節：特殊需求與補充</h2><p>官方公開產品壽命為 15 年；保固範圍與年限以正式報價及合約為準。</p></div>
+
+      <div class="q" data-no="4.1" data-label="特殊需求">
+        <div class="q-title">4.1 特殊需求（開放填寫）</div>
+        <div class="inrow"><textarea class="tin" placeholder="例：消防法規、噪音限制、預算範圍、融資或租賃需求、決策時程…"></textarea></div>
+      </div>
+
+      <div class="q" data-no="4.2" data-label="其他補充">
+        <div class="q-title">4.2 其他想讓顧問知道的事</div>
+        <div class="inrow"><textarea class="tin" placeholder="任何補充資訊"></textarea></div>
+      </div>
+
+      <div class="q" data-no="4.3" data-label="資料使用同意" data-req="1">
+        <div class="q-title">4.3 資料使用同意 <span class="req">＊</span></div>
+        <div class="q-note">送出後，填寫內容將寄至進金生能源服務顧問信箱，僅用於本案聯繫、初步配置與效益試算。</div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q4_3" value="同意進金生能源服務就本案聯繫與使用填寫資料"><span>我同意進金生能源服務就本案聯繫並使用上述資料進行初步評估。</span></label>
+        </div>
+      </div>
+
+      <div class="fallback" id="fbPanel">
+        <b>線上寄送未成功</b>
+        <p style="font-size:.9rem;margin-top:6px">網路或郵件服務暫時無法使用。您的填寫內容<b>不會遺失</b>，請改用以下任一方式送出：</p>
+        <div class="fbtns">
+          <button class="btn primary" id="btnMailto" type="button">改用 Email App 寄出</button>
+          <button class="btn ghost" id="btnCopy" type="button">複製全部內容</button>
+          <button class="btn ghost" id="btnDl" type="button">下載 .txt 備份</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-done" id="formDone">
+      <div class="big">完成</div>
+      <h2>已送出，感謝您的填寫！</h2>
+      <p>問卷內容已寄出給顧問窗口，我們將依此提出初步系統配置建議，並主動與您聯繫。<br>若有場地平面圖或用電曲線，歡迎另以 Email 提供。</p>
+      <div class="fbtns">
+        <button class="btn ghost" id="btnDlCopy" type="button">下載填寫副本 (.txt)</button>
+        <a class="btn primary" href="#home" style="text-decoration:none">回簡報首頁</a>
+      </div>
+    </div>
+
+    <div class="formbar">
+      <span class="fcount" id="fCount">已填 0 題</span>
+      <div class="fbtns">
+        <button class="btn ghost" id="btnDraft" type="button">下載備份</button>
+        <button class="btn primary" id="btnSubmit" type="button">完成填寫並寄出</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DECK CONTROLS ================= -->
+<div class="deckbar" id="deckbar">
+  <div class="progress"><div class="fill" id="progressFill"></div></div>
+  <div class="hint">← → 切頁 · Home 回首頁 · F 全螢幕</div>
+  <div class="ctrl">
+    <span class="counter" id="counter">1 / 6</span>
+    <button id="btnPrev" aria-label="上一頁">‹</button>
+    <button id="btnNext" aria-label="下一頁">›</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var parts = {
+    p1: Array.prototype.slice.call(document.querySelectorAll('#view-p1 .slide')),
+    p2: Array.prototype.slice.call(document.querySelectorAll('#view-p2 .slide')),
+    p3: Array.prototype.slice.call(document.querySelectorAll('#view-p3 .slide')),
+    p4: Array.prototype.slice.call(document.querySelectorAll('#view-p4 .slide'))
+  };
+  var state = { view:'home', idx:0 };
+  var last = { p1:0, p2:0, p3:0, p4:0 };
+
+  var views = { home:document.getElementById('view-home'),
+                p1:document.getElementById('view-p1'),
+                p2:document.getElementById('view-p2'),
+                p3:document.getElementById('view-p3'),
+                p4:document.getElementById('view-p4'),
+                appendix:document.getElementById('view-appendix') };
+  var deckbar = document.getElementById('deckbar');
+  var fill = document.getElementById('progressFill');
+  var counter = document.getElementById('counter');
+
+  function render(){
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle('active', k===state.view); });
+    var navs = document.querySelectorAll('[data-nav]');
+    for(var i=0;i<navs.length;i++){
+      navs[i].classList.toggle('active', navs[i].getAttribute('data-nav')===state.view);
+    }
+    if(state.view==='home'||state.view==='appendix'){
+      deckbar.style.display='none';
+    } else {
+      deckbar.style.display='block';
+      var slides = parts[state.view];
+      slides.forEach(function(s,i){ s.classList.toggle('active', i===state.idx); });
+      counter.textContent = (state.idx+1)+' / '+slides.length;
+      fill.style.width = ((state.idx+1)/slides.length*100)+'%';
+      last[state.view]=state.idx;
+    }
+    window.scrollTo(0,0);
+  }
+
+  function goHash(hash){
+    hash = (hash||'#home').replace('#','');
+    if(hash==='home'||hash===''){ state.view='home'; render(); return; }
+    if(hash==='appendix'||hash==='survey'){ state.view='appendix'; render(); return; }
+    var m = hash.match(/^(p1|p2|p3|p4)-(\d+)$/);
+    if(m){
+      var v=m[1], i=parseInt(m[2],10)-1;
+      if(parts[v][i]){ state.view=v; state.idx=i; render(); return; }
+    }
+    if(hash==='p1'||hash==='p2'||hash==='p3'||hash==='p4'){ state.view=hash; state.idx=last[hash]; render(); return; }
+    state.view='home'; render();
+  }
+
+  function setHash(){
+    var h = state.view==='home' ? '#home' : (state.view==='appendix' ? '#appendix' : '#'+state.view+'-'+(state.idx+1));
+    if(location.hash!==h) history.replaceState(null,'',h);
+  }
+
+  function move(d){
+    if(state.view==='appendix') return;
+    if(state.view==='home'){ if(d>0){ state.view='p1'; state.idx=0; render(); setHash(); } return; }
+    var slides = parts[state.view];
+    var n = state.idx + d;
+    if(n<0){
+      if(state.view==='p2'){ state.view='p1'; state.idx=parts.p1.length-1; }
+      else if(state.view==='p3'){ state.view='p2'; state.idx=parts.p2.length-1; }
+      else if(state.view==='p4'){ state.view='p3'; state.idx=parts.p3.length-1; }
+      else { state.view='home'; }
+    } else if(n>=slides.length){
+      if(state.view==='p1'){ state.view='p2'; state.idx=0; }
+      else if(state.view==='p2'){ state.view='p3'; state.idx=0; }
+      else if(state.view==='p3'){ state.view='p4'; state.idx=0; }
+      else { state.view='home'; }
+    } else { state.idx=n; }
+    render(); setHash();
+  }
+
+  document.getElementById('btnPrev').addEventListener('click',function(){move(-1)});
+  document.getElementById('btnNext').addEventListener('click',function(){move(1)});
+
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT')) return;
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){ e.preventDefault(); move(1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); move(-1); }
+    else if(e.key==='Home'){ e.preventDefault(); state.view='home'; render(); setHash(); }
+    else if(e.key==='End'&&state.view!=='home'){ e.preventDefault(); state.idx=parts[state.view].length-1; render(); setHash(); }
+    else if(e.key==='f'||e.key==='F'){
+      if(document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    }
+  });
+
+  var tx=null;
+  document.addEventListener('touchstart',function(e){ tx=e.changedTouches[0].clientX; },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(tx===null) return;
+    var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>60) move(dx<0?1:-1);
+    tx=null;
+  },{passive:true});
+
+  /* ================= PART 3 : questionnaire logic ================= */
+  var MAIL_TO = 'davidyeh@acmepointes.com';
+  var formArea = document.getElementById('essFormArea');
+  var lastText = '';
+
+  function collectQ(q){
+    var parts = [];
+    var checked = q.querySelectorAll('input[type=radio]:checked,input[type=checkbox]:checked');
+    for(var i=0;i<checked.length;i++) parts.push(checked[i].value);
+    var inputs = q.querySelectorAll('input[type=text],input[type=number],input[type=month],textarea,select');
+    for(var j=0;j<inputs.length;j++){
+      var inp = inputs[j], val = (inp.value||'').trim();
+      if(!val) continue;
+      if(inp.tagName==='SELECT'){ parts.push(val); continue; }
+      var k = inp.getAttribute('data-k');
+      parts.push(k ? k+'：'+val : val);
+    }
+    return parts;
+  }
+
+  function updateCount(){
+    if(!formArea) return;
+    var qs = formArea.querySelectorAll('.q'), n = 0;
+    for(var i=0;i<qs.length;i++){ if(collectQ(qs[i]).length) n++; }
+    document.getElementById('fCount').textContent = '已填 '+n+' / '+qs.length+' 題';
+    return n;
+  }
+
+  function composeText(){
+    var lines = ['儲能導入需求問卷（業主用戶版）— 填寫結果',
+                 '填寫時間：'+new Date().toLocaleString('zh-TW'),
+                 '來源：'+location.href.split('#')[0], ''];
+    var nodes = formArea.querySelectorAll('.fsec, .q');
+    for(var i=0;i<nodes.length;i++){
+      var el = nodes[i];
+      if(el.classList.contains('fsec')){
+        lines.push(''); lines.push('■ '+el.querySelector('h2').textContent);
+        lines.push('----------------------------------------');
+      } else {
+        var vals = collectQ(el);
+        lines.push(el.getAttribute('data-no')+' '+el.getAttribute('data-label')+'：'+(vals.length?vals.join('；'):'（未填）'));
       }
-      const lines = [
-        "ESS 專案初步配置問卷",
-        "送出時間：" + new Date().toLocaleString("zh-TW"),
-        ""
-      ];
-      Object.entries(grouped).forEach(([key, values]) => {
-        lines.push(key + "： " + values.join("、"));
+    }
+    return lines.join('\n');
+  }
+
+  function projectName(){
+    var q = formArea.querySelector('.q[data-no="1.4"] input');
+    return (q&&q.value.trim())||'地點未填';
+  }
+  function clientName(){
+    var q = formArea.querySelector('.q[data-no="1.1"] input');
+    return (q&&q.value.trim())||'未填公司';
+  }
+
+  function validate(){
+    var ok = true, first = null;
+    var reqs = formArea.querySelectorAll('.q[data-req]');
+    for(var i=0;i<reqs.length;i++){
+      var empty = collectQ(reqs[i]).length===0;
+      reqs[i].classList.toggle('error', empty);
+      if(empty){ ok=false; if(!first) first=reqs[i]; }
+    }
+    if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+    return ok;
+  }
+
+  function download(text){
+    var blob = new Blob(['﻿'+text], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ESS需求問卷_'+clientName()+'_'+new Date().toISOString().slice(0,10)+'.txt';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  if(formArea){
+    formArea.addEventListener('input', updateCount);
+    formArea.addEventListener('change', updateCount);
+    updateCount();
+
+    document.getElementById('btnDraft').addEventListener('click', function(){ download(composeText()); });
+    document.getElementById('btnDlCopy').addEventListener('click', function(){ download(lastText||composeText()); });
+
+    document.getElementById('btnSubmit').addEventListener('click', function(){
+      if(!validate()) return;
+      var btn = this;
+      lastText = composeText();
+      btn.disabled = true; btn.textContent = '寄出中…';
+      var subj = '【ESS需求問卷】'+clientName()+' - '+projectName();
+      fetch('https://formsubmit.co/ajax/'+MAIL_TO, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({ _subject: subj, 問卷內容: lastText })
+      }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+        .then(function(res){
+          if(res.ok && String(res.j.success)==='true'){
+            document.getElementById('view-appendix').classList.add('done');
+            window.scrollTo(0,0);
+          } else { throw new Error('formsubmit'); }
+        })
+        .catch(function(){
+          document.getElementById('fbPanel').classList.add('show');
+          document.getElementById('fbPanel').scrollIntoView({behavior:'smooth',block:'center'});
+        })
+        .finally(function(){ btn.disabled=false; btn.textContent='完成填寫並寄出'; });
+    });
+
+    document.getElementById('btnMailto').addEventListener('click', function(){
+      lastText = lastText||composeText();
+      var subj = '【ESS需求問卷】'+clientName()+' - '+projectName();
+      location.href = 'mailto:'+MAIL_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lastText).slice(0,1800)+encodeURIComponent('\n\n（內容過長時請改用「複製全部內容」貼入信件）');
+    });
+    document.getElementById('btnCopy').addEventListener('click', function(){
+      lastText = lastText||composeText();
+      var self=this;
+      (navigator.clipboard ? navigator.clipboard.writeText(lastText) : Promise.reject()).then(function(){
+        self.textContent='✓ 已複製'; setTimeout(function(){self.textContent='複製全部內容';},2000);
+      }).catch(function(){
+        var ta=document.createElement('textarea'); ta.value=lastText; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+        self.textContent='✓ 已複製'; setTimeout(function(){self.textContent='複製全部內容';},2000);
       });
-      return lines.join("\n");
-    }
-
-    function openMailDraft() {
-      const customer = document.getElementById("customerName").value.trim() || "未命名客戶";
-      const subject = "ESS 專案初步配置問卷 - " + customer;
-      const body = collectFormText();
-      const href = "mailto:" + encodeURIComponent(recipient)
-        + "?subject=" + encodeURIComponent(subject)
-        + "&body=" + encodeURIComponent(body);
-      window.location.href = href;
-      statusEl.textContent = "已建立郵件草稿；請在郵件軟體中確認並寄出。";
-    }
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      openMailDraft();
     });
+    document.getElementById('btnDl').addEventListener('click', function(){ download(lastText||composeText()); });
+  }
 
-    copyButton.addEventListener("click", async () => {
-      const text = collectFormText();
-      try {
-        await navigator.clipboard.writeText(text);
-        statusEl.textContent = "已複製填寫內容。";
-      } catch (error) {
-        statusEl.textContent = "無法自動複製，請改用完成填寫建立郵件草稿。";
-      }
-    });
-  </script>
+  window.addEventListener('hashchange',function(){ goHash(location.hash); });
+  goHash(location.hash);
+})();
+</script>
 </body>
 </html>
