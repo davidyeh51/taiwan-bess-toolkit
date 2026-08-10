@@ -216,7 +216,11 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
 @media(max-width:720px){
   .topbar{padding:0 10px}.topbar .brand span{display:none}.topbar .brand img{width:92px;height:28px}
   .home{padding-left:16px;padding-right:16px}.home-hero{padding:54px 20px 40px;min-height:58vh}
-  .part-cards{grid-template-columns:1fr}.slide-header{padding-right:0}.flags{justify-content:flex-start}
+  .part-cards{grid-template-columns:1fr}
+  .slide-header{padding-right:0;flex-direction:column;width:100%}
+  .slide-header>div:first-child{width:100%;min-width:0}
+  .slide-header h1,.slide-header h2{max-width:none}
+  .flags{justify-content:flex-start;width:100%}
   .split-40>.photo-figure{height:360px}
 }
 @media(min-width:981px) and (max-height:900px){
@@ -274,8 +278,8 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
         <svg class="pc-icon" width="52" height="52" viewBox="0 0 52 52"><rect x="10" y="6" width="32" height="40" rx="4" fill="var(--teal-soft)"/><rect x="16" y="14" width="20" height="3" rx="1.5" fill="var(--teal)"/><rect x="16" y="22" width="20" height="3" rx="1.5" fill="var(--grey-bar)"/><rect x="16" y="30" width="14" height="3" rx="1.5" fill="var(--grey-bar)"/><circle cx="38" cy="38" r="9" fill="var(--amber)"/><path d="M34 38l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="pc-eyebrow">PART 1 · 法規說明</div>
         <h2>用電大戶法規：<br>現行義務 vs. 修法動向</h2>
-        <p>契約容量 5,000kW 以上：現在的「四選一」義務，草案可能變成「發電＋儲能」都要建。</p>
-        <div class="pc-flags"><span class="flag green">現行有效</span><span class="flag amber">修法審議中</span></div>
+        <p>現行 5MW 義務不變；《能源管理法》初審版已改為新設／增設達門檻者，發電或儲能二擇一。</p>
+        <div class="pc-flags"><span class="flag green">現行有效</span><span class="flag amber">初審通過 · 尚未三讀</span></div>
         <div class="pc-go">進入 Part 1（6 頁）→</div>
       </a>
       <a class="part-card" href="#p2-1">
@@ -315,11 +319,11 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
     <div class="toc">
       <div class="card">
         <h3>PART 1 目錄</h3>
-        <a href="#p1-1"><span class="no">1</span>一句話結論：從「四選一」到「沒得選」</a>
-        <a href="#p1-2"><span class="no">2</span>現行義務：四條路任選，多數人避開儲能</a>
-        <a href="#p1-3"><span class="no">3</span>修法草案：「或」變「及」，替代路線消失</a>
-        <a href="#p1-4"><span class="no">4</span>一張表看懂：彈性履行 vs 強制建置</a>
-        <a href="#p1-5"><span class="no">5</span>三種情境，三種優先順序</a>
+        <a href="#p1-1"><span class="no">1</span>一句話結論：現行不變，草案轉為二擇一</a>
+        <a href="#p1-2"><span class="no">2</span>現行義務：5MW、四條路、可混合履行</a>
+        <a href="#p1-3"><span class="no">3</span>初審新結論：「及」改「或」、限新設增設</a>
+        <a href="#p1-4"><span class="no">4</span>一張表分清楚兩套制度</a>
+        <a href="#p1-5"><span class="no">5</span>三種用戶情境與優先順序</a>
         <a href="#p1-6"><span class="no">6</span>建議下一步</a>
       </div>
       <div class="card">
@@ -367,7 +371,7 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
     </div>
 
     <div class="home-foot">
-      ① 現行用電大戶義務已生效；《能源管理法》行政院版草案仍在立法院審查，門檻、期限與容量尚待後續法規決定。
+      ① 現行用電大戶義務已生效；《能源管理法》於 2026-08-05 完成委員會初審，但尚未三讀，初審版門檻、期限與容量仍待後續法規決定。
       ② 電價採台電 2025-10-01 起實施之現行表；實際效益仍須以業主電號、價別與 15 分鐘 AMI 資料重算。
     </div>
   </div>
@@ -380,45 +384,41 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
   <section class="slide" id="p1-1">
     <header class="slide-header">
       <div>
-        <div class="eyebrow">PART 1 · 用電大戶法規 · 01</div>
-        <h1>現在必須做一件事，未來很可能要做兩件事</h1>
-        <div class="sub">契約容量 5,000kW 以上的用電大戶，目前已有法定綠能義務；立法院審議中的草案，可能讓義務從「彈性履行」變「強制建置」。</div>
+        <div class="eyebrow">PART 1 · 法規結論 · 01</div>
+        <h1>現行義務不變；新草案已從「及」改為「或」</h1>
+        <div class="sub">兩套制度必須分開判讀：現行 5MW 用電大戶義務已生效；《能源管理法》初審版則聚焦新設或增設用電設備。</div>
       </div>
-      <div class="flags"><span class="flag green">現行有效</span><span class="flag amber">修法審議中</span></div>
+      <div class="flags"><span class="flag green">現行有效</span><span class="flag amber">初審通過 · 尚未三讀</span></div>
     </header>
     <div class="slide-body">
       <div class="big-callout">
         <div class="label">一句話結論</div>
-        <div class="answer">現行義務是可擇一或混合履行；行政院版草案若通過，達門檻用戶還可能新增「自用發電設備及儲能設備」義務。</div>
+        <div class="answer">既有 5MW 大戶先完成現行「四路徑」義務；新設／增設達未來門檻者，初審方向是「自用發電或儲能」二擇一。</div>
       </div>
       <div class="fig">
-        <svg viewBox="0 0 900 240" width="100%" role="img" aria-label="現行四選一與草案強制建置的對比圖">
-          <rect x="20" y="20" width="380" height="200" rx="14" fill="var(--green-soft)"/>
-          <text x="210" y="52" text-anchor="middle" font-size="17" font-weight="800" fill="var(--green)">現行《再生能源發展條例》</text>
-          <g font-size="13" fill="var(--ink)" text-anchor="middle">
-            <rect x="45" y="72" width="150" height="38" rx="8" fill="#fff" stroke="var(--line)"/><text x="120" y="96">① 自建再生能源</text>
-            <rect x="225" y="72" width="150" height="38" rx="8" fill="#fff" stroke="var(--line)"/><text x="300" y="96">② 設置儲能</text>
-            <rect x="45" y="150" width="150" height="38" rx="8" fill="#fff" stroke="var(--line)"/><text x="120" y="174">③ 購買綠電憑證</text>
-            <rect x="225" y="150" width="150" height="38" rx="8" fill="#fff" stroke="var(--line)"/><text x="300" y="174">④ 繳納代金</text>
+        <svg viewBox="0 0 900 240" width="100%" role="img" aria-label="現行用電大戶義務與能源管理法初審版對照圖">
+          <rect x="20" y="20" width="390" height="200" rx="10" fill="var(--green-soft)"/>
+          <text x="215" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="var(--green)">現行制度｜契約容量 ≥5MW</text>
+          <g font-size="12.5" fill="var(--ink)" text-anchor="middle">
+            <rect x="45" y="70" width="155" height="38" rx="6" fill="#fff" stroke="var(--line)"/><text x="122" y="94">自設再生能源</text>
+            <rect x="230" y="70" width="155" height="38" rx="6" fill="#fff" stroke="var(--line)"/><text x="307" y="94">設置儲能</text>
+            <rect x="45" y="150" width="155" height="38" rx="6" fill="#fff" stroke="var(--line)"/><text x="122" y="174">購買綠電及憑證</text>
+            <rect x="230" y="150" width="155" height="38" rx="6" fill="#fff" stroke="var(--line)"/><text x="307" y="174">繳納代金</text>
           </g>
-          <circle cx="210" cy="130" r="21" fill="var(--green)"/>
-          <text x="210" y="137" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">或</text>
-          <path d="M415 120h55" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 5"/>
-          <path d="M470 120l-12-8v16z" fill="var(--muted)"/>
-          <text x="442" y="104" text-anchor="middle" font-size="12" fill="var(--muted)">草案若通過</text>
-          <rect x="490" y="20" width="390" height="200" rx="14" fill="var(--coral-soft)"/>
-          <text x="685" y="52" text-anchor="middle" font-size="17" font-weight="800" fill="var(--coral)">《能源管理法》修正草案</text>
+          <circle cx="215" cy="129" r="21" fill="var(--green)"/><text x="215" y="136" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">或</text>
+          <rect x="490" y="20" width="390" height="200" rx="10" fill="var(--amber-soft)"/>
+          <text x="685" y="50" text-anchor="middle" font-size="17" font-weight="800" fill="#a67608">初審版｜新設／增設達門檻</text>
           <g font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">
-            <rect x="515" y="95" width="150" height="60" rx="8" fill="#fff" stroke="var(--coral)" stroke-width="2"/><text x="590" y="130">自用發電設備</text>
-            <rect x="705" y="95" width="150" height="60" rx="8" fill="#fff" stroke="var(--coral)" stroke-width="2"/><text x="780" y="130">儲能設備</text>
+            <rect x="515" y="88" width="150" height="58" rx="6" fill="#fff" stroke="var(--amber)" stroke-width="2"/><text x="590" y="122">自用發電設備</text>
+            <rect x="705" y="88" width="150" height="58" rx="6" fill="#fff" stroke="var(--amber)" stroke-width="2"/><text x="780" y="122">儲能設備</text>
           </g>
-          <circle cx="685" cy="125" r="21" fill="var(--coral)"/>
-          <text x="685" y="132" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">及</text>
-          <text x="685" y="196" text-anchor="middle" font-size="13" fill="var(--coral)" font-weight="700">兩者都要建置，草案未見替代路線</text>
+          <circle cx="685" cy="117" r="21" fill="var(--amber)"/><text x="685" y="124" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">或</text>
+          <text x="685" y="181" text-anchor="middle" font-size="13" fill="#8b6509" font-weight="700">門檻、容量、期限仍待後續明定</text>
+          <text x="685" y="202" text-anchor="middle" font-size="12" fill="var(--muted)">委員會初審版本，尚未三讀生效</text>
         </svg>
       </div>
     </div>
-    <footer class="slide-foot"><span>依據：<a class="source-link" href="https://law.moea.gov.tw/LawContent.aspx?id=GL001116&media=print" target="_blank" rel="noopener">現行管理辦法</a>｜<a class="source-link" href="https://ppg.ly.gov.tw/ppg/bills/201110215640000/details" target="_blank" rel="noopener">行政院版修法進度</a></span><span class="pageno">1 / 6</span></footer>
+    <footer class="slide-foot"><span><a class="source-link" href="https://law.moea.gov.tw/LawContent.aspx?id=GL001116&media=print" target="_blank" rel="noopener">現行管理辦法</a>｜<a class="source-link" href="https://ppg.ly.gov.tw/ppg/sittings/meetingLink?id=2026073126%3B115%2F08%2F05%3B%E7%B6%93%E6%BF%9F%E5%A7%94%E5%93%A1%E6%9C%83" target="_blank" rel="noopener">2026-08-05 經濟委員會會議</a></span><span class="pageno">1 / 6</span></footer>
   </section>
 
   <!-- P1-2 -->
@@ -426,16 +426,16 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
     <header class="slide-header">
       <div>
         <div class="eyebrow">PART 1 · 現行制度 · 02</div>
-        <h2>現行義務可擇一，也可混合履行</h2>
-        <div class="sub">門檻為與台電簽訂之契約容量 5,000kW 以上；企業可依場地、成本與採購策略配置履行組合。</div>
+        <h2>現行 5MW 義務照常有效：可擇一，也可混合履行</h2>
+        <div class="sub">本次《能源管理法》初審不會自動取代《再生能源發展條例》第 12 條及其管理辦法。</div>
       </div>
-      <div class="flags"><span class="flag green">現行有效</span></div>
+      <div class="flags"><span class="flag green">現在就要遵守</span></div>
     </header>
     <div class="slide-body">
       <div class="three-col">
-        <div class="metric green"><div class="k">5,000<span style="font-size:.55em"> kW</span></div><div class="t">適用門檻：與台電簽訂之契約容量</div></div>
+        <div class="metric green"><div class="k">5,000<span style="font-size:.55em"> kW</span></div><div class="t">現行適用門檻：契約容量</div></div>
         <div class="metric green"><div class="k">10%</div><div class="t">義務量：前一年平均契約容量的一成</div></div>
-        <div class="metric amber"><div class="k">5 年<span style="font-size:.55em">｜減免至多40%</span></div><div class="t">緩衝期：早完成享義務量減免</div></div>
+        <div class="metric amber"><div class="k">2<span style="font-size:.55em"> 小時</span></div><div class="t">以儲能履行時的最小供電時數</div></div>
       </div>
       <div class="two-col">
         <div class="table-wrap">
@@ -448,11 +448,11 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
           </table>
         </div>
         <div class="card">
-          <b>公開統計顯示什麼？</b>
+          <b>市場採用現況</b>
           <ul class="list" style="margin-top:12px">
-            <li>經濟部 2025 年資料：購電及憑證約 495MW、自建再生能源約 196.3MW。</li>
-            <li>儲能履行量約 5.2MW，現階段占比相對低。</li>
-            <li>決策不應只看義務量；應把降容、防超約與時間電價效益一併試算。</li>
+            <li>經濟部公開資料：購電及憑證約 495MW。</li>
+            <li>自設再生能源約 196.3MW；儲能履行約 5.2MW。</li>
+            <li>選儲能不能只靠法規，還要把降容、防超約與套利一起算。</li>
           </ul>
         </div>
       </div>
@@ -464,61 +464,54 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
   <section class="slide" id="p1-3">
     <header class="slide-header">
       <div>
-        <div class="eyebrow">PART 1 · 修法動向 · 03</div>
-        <h2>草案把「或」改成「及」——替代路線消失</h2>
-        <div class="sub">《能源管理法》部分條文修正草案（行政院提案第 11021564 號，2026-05-14 送立法院；截至 2026-08-05 仍在經濟委員會審查，尚未三讀）。</div>
+        <div class="eyebrow">PART 1 · 初審新結論 · 03</div>
+        <h2>兩項關鍵修正：「及」改「或」，適用範圍限縮</h2>
+        <div class="sub">立法院經濟委員會於 2026-08-05 完成初審；這是委員會版本，不是已生效法律。</div>
       </div>
-      <div class="flags"><span class="flag amber">修法審議中</span></div>
+      <div class="flags"><span class="flag amber">初審通過</span><span class="flag coral">尚未三讀</span></div>
     </header>
     <div class="slide-body">
-      <div class="big-callout" style="background:#b74333">
-        <div class="label">草案新增條文核心邏輯</div>
-        <div class="answer">「契約容量達一定容量者，應於一定期限內設置一定裝置容量以上之<u>自用發電設備及儲能設備</u>。」</div>
-        <div class="more">草案條文本身未列購買憑證或繳代金替代路線；但適用門檻、期限、容量與設備方式仍待主管機關另定。</div>
+      <div class="big-callout">
+        <div class="label">初審版核心方向</div>
+        <div class="answer">能源用戶「新設或增設用電設備」達規定容量時，於期限內設置一定容量以上的「自用發電設備或儲能設備」。</div>
+        <div class="more">因此，既有廠區若未觸發新設／增設條件，不宜直接說成全面新增強制建置義務。</div>
       </div>
-      <div class="two-col">
-        <div class="card">
-          <b>新增稽查機制</b>
-          <p style="margin-top:8px;font-size:.94rem">主管機關可派員或<b>委託專業機構</b>對用戶實施稽查，用戶不得規避、妨礙或拒絕。</p>
-        </div>
-        <div class="card" style="border-color:#f2c4b8">
-          <b style="color:var(--coral)">罰則明確化</b>
-          <p style="margin-top:8px;font-size:.94rem">未依規定設置、經限期改善仍未完成：<b>罰鍰 15 萬～75 萬元，並得按次處罰</b>。</p>
-        </div>
+      <div class="three-col">
+        <div class="card" style="border-top:5px solid var(--green)"><b>適用對象限縮</b><p style="margin-top:8px;font-size:.92rem">聚焦新設或增設用電設備，並須達未來規定容量。</p></div>
+        <div class="card" style="border-top:5px solid var(--teal)"><b>設備改為二擇一</b><p style="margin-top:8px;font-size:.92rem">自用發電設備<b>或</b>儲能設備，不再要求兩者同時建置。</p></div>
+        <div class="card" style="border-top:5px solid var(--coral)"><b>罰則仍保留</b><p style="margin-top:8px;font-size:.92rem">限期改善未完成，可處 15–75 萬元並按次處罰。</p></div>
       </div>
       <div class="table-wrap">
-        <table style="min-width:0">
-          <tr><th>草案狀態</th><th>企業現在可做</th><th>仍待法規確認</th></tr>
-          <tr><td>經濟委員會審查中</td><td>盤點場地、負載與既有設備</td><td>門檻、期限、容量與設備方式</td></tr>
-        </table>
+        <table style="min-width:0"><tr><th>已知</th><th>仍未知</th></tr><tr><td>新設／增設、發電或儲能、委員會初審通過</td><td>納管門檻、設備容量、履行期限、施行日期與最終條文</td></tr></table>
       </div>
     </div>
-    <footer class="slide-foot"><span><a class="source-link" href="https://ppg.ly.gov.tw/ppg/download/agenda1/02/pdf/11/05/11/LCEWA01_110511_00173.pdf" target="_blank" rel="noopener">行政院版草案原文</a>｜草案可能修正或不通過，僅供情境規劃</span><span class="pageno">3 / 6</span></footer>
+    <footer class="slide-foot"><span><a class="source-link" href="https://ppg.ly.gov.tw/ppg/bills/201110215640000/details" target="_blank" rel="noopener">立法院議案進度</a>｜8 月 5 日公報仍在產製，最終以審查報告及三讀條文為準</span><span class="pageno">3 / 6</span></footer>
   </section>
 
   <!-- P1-4 -->
   <section class="slide" id="p1-4">
     <header class="slide-header">
       <div>
-        <div class="eyebrow">PART 1 · 差異總覽 · 04</div>
-        <h2>一張表看懂：彈性履行 vs. 強制建置</h2>
+        <div class="eyebrow">PART 1 · 雙軌判讀 · 04</div>
+        <h2>一張表分清楚：現行義務與初審草案不是同一件事</h2>
       </div>
-      <div class="flags"><span class="flag green">現行有效</span><span class="flag amber">修法審議中</span></div>
+      <div class="flags"><span class="flag green">現行法</span><span class="flag amber">初審草案</span></div>
     </header>
     <div class="slide-body">
       <div class="table-wrap">
         <table>
-          <tr><th style="width:22%">比較項目</th><th>現行《再生能源發展條例》§12</th><th>《能源管理法》修法草案</th></tr>
-          <tr><td><b>法律狀態</b></td><td><span class="chip green">現行有效</span></td><td><span class="chip amber">截至 2026-08-05 審議中</span></td></tr>
-          <tr><td><b>履行邏輯</b></td><td>四選一（彈性）</td><td><b style="color:var(--coral)">發電＋儲能同時具備（強制）</b></td></tr>
-          <tr><td><b>憑證／代金替代</b></td><td>可以</td><td>草案未見替代路線</td></tr>
-          <tr><td><b>稽查機制</b></td><td>既有查核</td><td>新增可委託第三方稽查</td></tr>
-          <tr><td><b>罰則</b></td><td>未達義務量繳代金</td><td>限期改善＋罰鍰 15–75 萬、按次處罰</td></tr>
+          <tr><th style="width:21%">比較項目</th><th>現行《再生能源發展條例》§12</th><th>《能源管理法》委員會初審版</th></tr>
+          <tr><td><b>法律狀態</b></td><td><span class="chip green">已生效</span></td><td><span class="chip amber">初審通過，尚未三讀</span></td></tr>
+          <tr><td><b>觸發條件</b></td><td>契約容量 5,000kW 以上</td><td>新設或增設用電設備達規定容量</td></tr>
+          <tr><td><b>履行選擇</b></td><td>四路徑，可擇一或混合</td><td><b style="color:var(--teal)">自用發電或儲能二擇一</b></td></tr>
+          <tr><td><b>既有廠區</b></td><td>符合門檻即受現行義務規範</td><td>未新設／增設者，初審版未列為觸發對象</td></tr>
+          <tr><td><b>仍待明定</b></td><td>既有子法已規範</td><td>門檻、容量、期限、施行日</td></tr>
+          <tr><td><b>未履行後果</b></td><td>依現行辦法處理</td><td>限期改善＋15–75 萬元、按次處罰</td></tr>
         </table>
       </div>
-      <div class="formula">判讀重點：現行義務必須先完成；草案則作為新增資本支出的風險情境。<b>現在先保留場地、併接與預算彈性</b>，不等於假設草案必然通過。</div>
+      <div class="formula">正確話術：<b>現行 5MW 義務現在就要處理；初審草案只作擴廠／新增用電的未來情境規劃</b>，不能把兩者合併成「所有大戶都要發電加儲能」。</div>
     </div>
-    <footer class="slide-foot"><span>資料整理自經濟部現行法規與行政院版草案；門檻與容量尚未定案</span><span class="pageno">4 / 6</span></footer>
+    <footer class="slide-foot"><span>資料更新至 2026-08-10；初審內容仍可能於二讀、協商或三讀變動</span><span class="pageno">4 / 6</span></footer>
   </section>
 
   <!-- P1-5 -->
@@ -526,41 +519,38 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
     <header class="slide-header">
       <div>
         <div class="eyebrow">PART 1 · 對您的意義 · 05</div>
-        <h2>三種情境，三種優先順序——您是哪一種？</h2>
+        <h2>先問是否擴廠，再問要選發電還是儲能</h2>
       </div>
-      <div class="flags"><span class="flag amber">依草案方向推演</span></div>
+      <div class="flags"><span class="flag amber">依初審版推演</span></div>
     </header>
     <div class="slide-body">
       <div class="three-col">
+        <div class="card" style="border-top:5px solid var(--green)">
+          <span class="chip green">現行義務優先</span>
+          <h3 style="margin:10px 0 8px;font-size:1.08rem">既有 5MW 大戶、近期不擴廠</h3>
+          <p style="font-size:.92rem;color:var(--muted)">先完成現行四路徑義務；初審草案暫不構成新增的「發電＋儲能」要求。</p>
+        </div>
         <div class="card" style="border-top:5px solid var(--coral)">
-          <span class="chip coral">優先規劃對象</span>
-          <h3 style="margin:10px 0 8px;font-size:1.08rem">目前用「憑證／代金」履行</h3>
-          <p style="font-size:.92rem;color:var(--muted)">草案若通過，這條路將走不通。建議<b style="color:var(--ink)">提早評估自建發電＋儲能</b>的場地與預算。</p>
+          <span class="chip coral">最高優先</span>
+          <h3 style="margin:10px 0 8px;font-size:1.08rem">新廠／擴廠可能達未來門檻</h3>
+          <p style="font-size:.92rem;color:var(--muted)">立即保留空間與併接條件，並比較自用發電與儲能的全生命週期成本。</p>
         </div>
         <div class="card" style="border-top:5px solid var(--amber)">
-          <span class="chip amber">需求將提前浮現</span>
-          <h3 style="margin:10px 0 8px;font-size:1.08rem">已自建發電、尚未設儲能</h3>
-          <p style="font-size:.92rem;color:var(--muted)">草案方向與現況有落差，<b style="color:var(--ink)">儲能建置需求會提前</b>，宜先卡位評估。</p>
-        </div>
-        <div class="card" style="border-top:5px solid var(--green)">
-          <span class="chip green">相對從容</span>
-          <h3 style="margin:10px 0 8px;font-size:1.08rem">發電與儲能兩者皆備</h3>
-          <p style="font-size:.92rem;color:var(--muted)">留意子法公告的<b style="color:var(--ink)">容量門檻與期限</b>，確認既有設備符合未來認定標準。</p>
+          <span class="chip amber">經濟性決勝</span>
+          <h3 style="margin:10px 0 8px;font-size:1.08rem">符合條件、可二擇一</h3>
+          <p style="font-size:.92rem;color:var(--muted)">儲能不再是法規必選；必須以降容、防超約、套利與韌性證明投資價值。</p>
         </div>
       </div>
       <div class="fig">
-        <svg viewBox="0 0 900 140" width="100%" role="img" aria-label="三種情境的急迫度排序">
-          <text x="20" y="30" font-size="13" fill="var(--muted)">急迫度</text>
-          <rect x="20" y="44" width="600" height="26" rx="13" fill="var(--coral)"/>
-          <text x="34" y="62" font-size="13" fill="#fff" font-weight="700">憑證／代金族：立即啟動評估</text>
-          <rect x="20" y="78" width="420" height="26" rx="13" fill="var(--amber)"/>
-          <text x="34" y="96" font-size="13" fill="#fff" font-weight="700">有發電無儲能：一年內規劃</text>
-          <rect x="20" y="112" width="260" height="18" rx="9" fill="var(--grey-bar)"/>
-          <text x="292" y="126" font-size="12" fill="var(--muted)">兩者皆備：持續追蹤子法</text>
+        <svg viewBox="0 0 900 140" width="100%" role="img" aria-label="三種用戶情境的行動優先順序">
+          <text x="20" y="28" font-size="13" fill="var(--muted)">行動優先度</text>
+          <rect x="20" y="42" width="620" height="28" rx="6" fill="var(--coral)"/><text x="35" y="61" font-size="13" fill="#fff" font-weight="700">新廠／擴廠可能達門檻：立即做發電 vs 儲能方案比較</text>
+          <rect x="20" y="80" width="470" height="28" rx="6" fill="var(--green)"/><text x="35" y="99" font-size="13" fill="#fff" font-weight="700">既有 5MW 大戶：先確認現行義務是否完成</text>
+          <rect x="20" y="118" width="290" height="16" rx="5" fill="var(--grey-bar)"/><text x="322" y="131" font-size="12" fill="var(--muted)">無擴充計畫：追蹤二讀、三讀與子法</text>
         </svg>
       </div>
     </div>
-    <footer class="slide-foot"><span>實際義務內容以最終公布之法規及子法為準</span><span class="pageno">5 / 6</span></footer>
+    <footer class="slide-foot"><span>門檻尚未定案，外界比照 5MW 的推估不能當成最終法規</span><span class="pageno">5 / 6</span></footer>
   </section>
 
   <!-- P1-6 -->
@@ -568,26 +558,26 @@ select.tin{border:1px solid var(--line); border-radius:10px; padding:9px 10px; w
     <header class="slide-header">
       <div>
         <div class="eyebrow">PART 1 · 行動建議 · 06</div>
-        <h2>下一步：確認現況、追蹤草案、提前規劃</h2>
+        <h2>下一步：先辨識觸發條件，再用效益決定設備</h2>
       </div>
       <div class="flags"><span class="flag green">可立即執行</span></div>
     </header>
     <div class="slide-body">
       <div class="table-wrap">
         <table style="min-width:0">
-          <tr><th>階段</th><th>必要輸入</th><th>決策輸出</th></tr>
-          <tr><td><b>1｜義務體檢</b></td><td>契約容量、履行方式、義務量</td><td>現行合規缺口</td></tr>
-          <tr><td><b>2｜政策追蹤</b></td><td>草案進度、主管機關子法</td><td>門檻與時程情境</td></tr>
-          <tr><td><b>3｜提前規劃</b></td><td>場地、單線圖、帳單與 AMI</td><td>容量與財務初算</td></tr>
+          <tr><th>步驟</th><th>必要輸入</th><th>決策輸出</th></tr>
+          <tr><td><b>1｜現行義務體檢</b></td><td>契約容量、義務量、履行方式</td><td>現行合規缺口</td></tr>
+          <tr><td><b>2｜擴充觸發盤點</b></td><td>新廠／擴廠計畫、增設設備容量、時程</td><td>草案影響情境</td></tr>
+          <tr><td><b>3｜二擇一比較</b></td><td>土地、單線圖、帳單、AMI、負載與光電</td><td>發電 vs 儲能的成本效益</td></tr>
         </table>
       </div>
       <div class="big-callout">
         <div class="label">銜接 PART 2</div>
-        <div class="answer">合規只是底線——選對做法，儲能同時是「會賺錢的資產」。</div>
-        <div class="more">下一部分：表後儲能如何先止血、再逐層疊加收益。<a href="#p2-1" style="color:#ffd98a;font-weight:800"> 前往 Part 2 →</a></div>
+        <div class="answer">初審版不再強迫選儲能——所以儲能必須靠「降容、防超約、套利與韌性」勝出。</div>
+        <div class="more">下一部分用電費與負載數據回答：為什麼企業仍可能主動選儲能。<a href="#p2-1" style="color:#ffd98a;font-weight:800"> 前往 Part 2 →</a></div>
       </div>
     </div>
-    <footer class="slide-foot"><span>本頁建議不構成法律意見；義務認定以主管機關公告為準</span><span class="pageno">6 / 6</span></footer>
+    <footer class="slide-foot"><span>本頁不構成法律意見；最終義務以三讀條文、施行日期與主管機關子法為準</span><span class="pageno">6 / 6</span></footer>
   </section>
 </div>
 
