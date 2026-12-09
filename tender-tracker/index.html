@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="robots" content="noindex"><meta name="description" content="整理標案決策、釋疑與行動進度的工作台"><title>標案決策暨行動方案追蹤</title><link rel="stylesheet" href="style.css"><script defer src="project.js"></script><script defer src="app.js"></script></head>
+<body>
+<header class="top"><div class="wrap top-row"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">▤</span> 標案工作台</a><div id="session"></div></div></header>
+<main class="wrap" id="main">
+<noscript><p>請啟用 JavaScript 以使用搜尋與追蹤功能。</p></noscript><input id="restore-file" type="file" accept=".json,application/json" hidden>
+<output id="notice" role="status" aria-live="polite"></output>
+<section id="workspace" hidden>
+<div class="overview-hero" id="overview-hero"></div>
+<div class="workspace-bar"><nav id="tabs" aria-label="工作區"></nav><form id="search-form" role="search"><label class="sr-only" for="query">搜尋標案內容</label><input id="query" type="search" placeholder="搜尋條款、任務、備援…" autocomplete="off"><button>搜尋</button></form></div>
+<section id="panel" aria-labelledby="section-title"></section>
+</section></main>
+<footer class="wrap footer">標案決策暨行動方案追蹤</footer>
+<dialog id="editor"><form id="edit-form"><h2 id="edit-title">更新行動</h2><label for="state">狀態</label><select id="state"><option>待處理</option><option>進行中</option><option>待回覆</option><option>受阻</option><option>已完成</option></select><label for="owner">負責人</label><input id="owner" maxlength="80" required><label for="due">期限</label><input id="due" type="date" required><label for="notes">最新進度與證據</label><textarea id="notes" rows="5" maxlength="1600"></textarea><p id="edit-error" role="alert"></p><div class="controls"><button type="button" id="cancel">取消</button><button class="primary" type="submit">儲存</button></div></form></dialog>
+</body></html>
