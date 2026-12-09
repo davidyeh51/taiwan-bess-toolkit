@@ -10,6 +10,7 @@ const h = escapeHTML;
 const panel = byId("panel");
 let view = "overview";
 let filter = "";
+let priorityOnly = false;
 let slideIndex = 0;
 let editingId = null;
 let actions = {};
@@ -62,11 +63,43 @@ function action([id, category, title, owner, due, description, ref]) {
   return { id, category, title, description, ref, owner, due, status: "待處理", notes: "", ...actions[id] };
 }
 
+const isPriority = (id) => project.priorityQuestions.includes(id);
+
+function questionLinks(ids = []) {
+  return ids.length ? '<div class="reference-links">' + ids.map((id) =>
+    '<a class="reference-link' + (isPriority(id) ? ' priority-link' : '') + '" href="#question-' + h(id) + '" data-question="' + h(id) +
+    '">釋疑 ' + h(id) + '</a>').join("") + '</div>' : "";
+}
+
+function priorityPanel() {
+  const rows = project.clarifications.filter(([id]) => isPriority(id));
+  return '<aside class="priority-panel"><h3>優先向院方釋疑</h3><ol>' +
+    rows.map(([id, title]) => '<li><a href="#question-' + h(id) + '" data-question="' + h(id) + '">' + h(title) + '</a></li>').join("") +
+    '</ol></aside>';
+}
+
+function riskCard([id, level, title, problem, action, ref, locator, questions]) {
+  return '<article class="card risk-card" id="risk-' + h(id) + '"><div class="tags"><span class="eyebrow">' + h(id) + '</span><span class="pill" data-risk="' +
+    h(level) + '">' + h(level) + '風險</span>' + (questions.some(isPriority) ? '<span class="pill priority">優先釋疑</span>' : "") +
+    '</div><h3>' + h(title) + '</h3><p>' + h(problem) + '</p><p><strong>投標前作業</strong>　' + h(action) +
+    '</p><p class="muted small">' + h(locator) + '</p>' + source(ref) + questionLinks(questions) + '</article>';
+}
+
+function formalView() {
+  return '<div class="section-head"><h2>正式公告重點</h2></div><div class="grid">' +
+    project.formalNotes.map(([label, body, ref]) => '<article class="card"><h3>' + h(label) + '</h3><p>' + h(body) + '</p>' + source(ref) +
+      '</article>').join("") + '</div>';
+}
+
 function taskCard(row) {
   const t = action(row);
-  return '<article class="card task"><div><span class="eyebrow">' + h(t.id) + '</span><br><span class="pill" data-status="' + h(t.status) + '">' + h(t.status) +
-    '</span></div><div><h3>' + h(t.title) + '</h3><div class="meta muted small"><span>' + h(t.category) + '</span><span>' + h(t.owner) + '</span><time>' + h(t.due) +
+  const questions = project.actionQuestions[t.id] || [];
+  const primary = questions.some(isPriority);
+  const risks = project.risks.filter((risk) => risk[8].includes(t.id)).map((risk) => risk[0]);
+  return '<article class="card task' + (primary ? ' priority-task' : '') + '"><div><span class="eyebrow">' + h(t.id) + '</span><br><span class="pill" data-status="' + h(t.status) + '">' + h(t.status) +
+    '</span></div><div>' + (primary ? '<span class="pill priority">優先釋疑</span>' : "") + '<h3>' + h(t.title) + '</h3><div class="meta muted small"><span>' + h(t.category) + '</span><span>' + h(t.owner) + '</span><time>' + h(t.due) +
     '</time></div><p>' + h(t.description) + '</p>' + (t.notes ? '<p class="history">' + h(t.notes) + '</p>' : "") + source(t.ref) +
+    (risks.length ? '<p class="muted small">對應風險　' + h(risks.join("、")) + '</p>' : "") + questionLinks(questions) +
     '</div><button data-edit="' + h(t.id) + '" aria-label="更新 ' + h(t.title) + '">更新</button></article>';
 }
 
@@ -76,7 +109,11 @@ function insightCard([id, category, title, body, ref, checkpoint]) {
 }
 
 function questionCard([id, title, refs, problem]) {
-  return '<article class="card"><span class="eyebrow">釋疑 ' + h(id) + '</span><h3>' + h(title) + '</h3><p>' + h(problem) + '</p><p class="muted small">' + h(refs) + '</p></article>';
+  const priority = isPriority(id);
+  return '<article class="card question-card' + (priority ? ' priority-question' : '') + '" id="question-' + h(id) +
+    '" tabindex="-1"><div class="tags"><span class="eyebrow">釋疑 ' + h(id) + '</span>' +
+    (priority ? '<span class="pill priority">優先向院方釋疑</span>' : "") + '</div><h3>' + h(title) + '</h3><p>' + h(problem) +
+    '</p><p class="muted small">' + h(refs) + '</p></article>';
 }
 
 const figures = { decision: "決策證據", backup: "備援容量", finance: "收益情境", journey: "履約時序" };
@@ -92,16 +129,19 @@ function overview() {
   const done = project.tasks.filter((row) => action(row).status === "已完成").length;
   return section("投標決策摘要", project.summary, '<button class="primary" data-tab="tasks">行動進度 ' + done + ' / ' + project.tasks.length + '</button>') +
     '<div class="metrics">' + project.metrics.map(([value, unit, label]) => '<article class="card metric"><strong>' + h(value) + '</strong><span>' + h(unit) + '</span><p class="muted small">' + h(label) + '</p></article>').join("") + '</div>' +
+    priorityPanel() +
     '<div class="section-head"><h2>備標里程碑</h2></div><div class="dates">' + project.dates.map(([date, title, type]) => '<article class="card date"><span class="eyebrow">' + h(type) + '</span><h3>' + h(date) + '</h3><p>' + h(title) + '</p></article>').join("") + '</div>' +
     '<div class="section-head"><h2>決策圖解</h2></div><div class="figures">' + Object.entries(figures).filter(([key]) => key !== "decision").map(([key, label]) => '<a href="svg/' + key + '.svg" download><img src="svg/' + key + '.svg" alt=""><strong>' + h(label) + '</strong> <span class="small">下載 SVG</span></a>').join("") + '</div>';
 }
 
 function taskView() {
-  const rows = project.tasks.filter((row) => !filter || action(row).status === filter);
+  const rows = project.tasks.filter((row) =>
+    (!filter || action(row).status === filter) && (!priorityOnly || (project.actionQuestions[row[0]] || []).some(isPriority)));
   return section("行動追蹤", "日期為建議內部期限。此瀏覽器保存更新，可匯出備份。") +
     '<div class="toolbar"><label for="status-filter">狀態</label><select id="status-filter"><option value="">全部狀態</option>' +
     statusOptions.map((status) => '<option' + (filter === status ? ' selected' : '') + '>' + h(status) + '</option>').join("") +
-    '</select><button data-export>匯出備份</button><button data-restore>匯入備份</button></div><div class="tasks">' +
+    '</select><label class="check-label"><input type="checkbox" id="priority-filter"' + (priorityOnly ? ' checked' : '') +
+    '>只看優先釋疑行動</label><button data-export>匯出備份</button><button data-restore>匯入備份</button></div><div class="tasks">' +
     (rows.length ? rows.map(taskCard).join("") : '<p class="notice-inline">目前沒有符合此狀態的行動。</p>') + '</div>';
 }
 
@@ -110,6 +150,7 @@ function deckView() {
   const slide = project.slides[slideIndex];
   const total = project.slides.reduce((sum, item) => sum + item[1], 0);
   return '<div class="screen-only">' + section("投標決策簡報", count + " 頁 · " + (total / 60) + " 分鐘 · 含講稿", '<button data-print>列印全部／另存 PDF</button>') +
+    '<p class="deck-priority"><strong>優先向院方釋疑</strong><button data-slide="3">01 收益估算</button><button data-slide="5">02 備援迴路</button><button data-slide="6">03 驗收方式</button></p>' +
     '<div class="controls"><button data-move="-1"' + (slideIndex === 0 ? ' disabled' : '') + '>上一頁</button><span class="slide-index">' +
     (slideIndex + 1) + ' / ' + count + '</span><button data-move="1"' + (slideIndex === count - 1 ? ' disabled' : '') +
     '>下一頁</button><label for="slide-picker">跳至</label><select id="slide-picker" style="width:auto">' + project.slides.map(([title], i) =>
@@ -144,7 +185,8 @@ function search() {
   const committeeRows = project.committee.filter((r) => matches(r));
   const items = [
     ...project.insights.filter((r) => matches(r)).map(insightCard),
-    ...project.clarifications.filter((r) => matches(r)).map(questionCard),
+    ...project.risks.filter((r) => matches(r, r[7].some(isPriority) ? "優先釋疑" : "")).map(riskCard),
+    ...project.clarifications.filter((r) => matches(r, isPriority(r[0]) ? "優先釋疑" : "")).map(questionCard),
     ...project.tasks.filter((r) => matches(Object.values(action(r)))).map(taskCard),
     ...project.slides.flatMap((r, i) => matches(r) ? ['<article class="card"><span class="eyebrow">簡報第 ' + (i + 1) +
       ' 頁</span><h3>' + h(r[0]) + '</h3><p>' + h(r[3].join("　")) + '</p><button data-slide="' + i + '">開啟簡報</button></article>'] : []),
@@ -157,8 +199,14 @@ function search() {
 }
 
 const views = {
-  overview, insights: () => section("盡職調查", "資格、財務、技術及履約風險，每項附投審前應取得的證據。") + '<div class="grid">' + project.insights.map(insightCard).join("") + '</div>',
-  questions: () => section("投標釋疑", "第 01–03 項優先。每項均標示招標文件條款。") + '<div class="grid">' + project.clarifications.map(questionCard).join("") + '</div>',
+  overview,
+  insights: () => section("正式公告版盡職調查", "以正式公告、契約及需求說明書為準。") + priorityPanel() + formalView() +
+    '<div class="section-head"><h2>九項履約與報價風險</h2></div><div class="grid">' + project.risks.map(riskCard).join("") + '</div>' +
+    '<div class="section-head"><h2>投審分析</h2></div><div class="grid">' + project.insights.map(insightCard).join("") + '</div>',
+  questions: () => section("投標釋疑", "先請院方釋明 01–03。每項均附招標文件條款。") +
+    '<div class="question-priority">' + project.clarifications.filter(([id]) => isPriority(id)).map(questionCard).join("") +
+    '</div><div class="section-head"><h2>其餘待確認事項</h2></div><div class="grid">' +
+    project.clarifications.filter(([id]) => !isPriority(id)).map(questionCard).join("") + '</div>',
   committee: () => section("評選委員", "依據本案委員名單整理，共九位。公開專長、職掌及具名經歷附來源。", '<a class="button" href="committee.csv" download>下載委員清單 CSV</a>') + committeeTable(project.committee),
   tasks: taskView, deck: deckView, sources: sourcesView, search
 };
@@ -167,6 +215,7 @@ function render(focus = false) {
   const active = byId("tabs").querySelector('[aria-current]');
   if (active) active.removeAttribute("aria-current");
   byId("tabs").querySelector('[data-tab="' + (view === "search" ? "overview" : view) + '"]').setAttribute("aria-current", "true");
+  byId("workspace").dataset.view = view;
   panel.innerHTML = views[view]();
   if (focus) byId("section-title")?.focus({ preventScroll: true });
 }
@@ -255,6 +304,11 @@ byId("query").addEventListener("input", () => {
   if (!byId("query").value.trim() && view === "search") selectView("overview", false);
 });
 panel.addEventListener("change", (e) => {
+  if (e.target.id === "priority-filter") {
+    priorityOnly = e.target.checked;
+    render();
+    byId("priority-filter").focus();
+  }
   if (e.target.id === "status-filter") {
     filter = e.target.value;
     render();
@@ -267,13 +321,18 @@ panel.addEventListener("change", (e) => {
   }
 });
 document.addEventListener("click", (e) => {
-  const trigger = e.target.closest("button,a[data-source]");
+  const trigger = e.target.closest("button,a[data-source],a[data-question]");
   if (!trigger) return;
   if (trigger.dataset.tab) selectView(trigger.dataset.tab);
   if (trigger.dataset.source) {
     e.preventDefault();
     selectView("sources");
     byId("source-" + trigger.dataset.source)?.scrollIntoView({ block:"center" });
+  }
+  if (trigger.dataset.question) {
+    e.preventDefault();
+    history.pushState(null, "", "#question-" + trigger.dataset.question);
+    showRoute();
   }
   if (trigger.dataset.edit) edit(trigger.dataset.edit);
   if (trigger.dataset.slide) {
@@ -292,7 +351,20 @@ document.addEventListener("keydown", (e) => {
     moveSlide(e.key === "ArrowLeft" ? -1 : 1);
   }
 });
-window.addEventListener("hashchange", () => selectView(location.hash.slice(1), false));
+function showRoute() {
+  const hash = location.hash.slice(1);
+  if (/^question-\d{2}$/.test(hash) && project.clarifications.some(([id]) => hash === "question-" + id)) {
+    view = "questions";
+    render();
+    const card = byId(hash);
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: "center" });
+  } else {
+    selectView(Object.hasOwn(tabs, hash) ? hash : "overview", false);
+  }
+}
+
+window.addEventListener("hashchange", showRoute);
 window.addEventListener("storage", (e) => {
   if (e.key !== storageKey) return;
   try {
@@ -303,10 +375,10 @@ window.addEventListener("storage", (e) => {
   }
 });
 byId("session").textContent = project.reference;
-byId("overview-hero").innerHTML = '<div><p class="eyebrow">高雄榮民總醫院　' + h(project.reference) + '</p><h1>' + h(project.name) +
-  '</h1><span class="pill">' + h(project.verdict) + '</span><p>' + h(project.thesis) +
-  '</p><span class="small">招標基準　' + h(project.asOf) + '</span></div><img src="svg/decision.svg" alt="投標決策所需的資格、工程與商務證據">';
+byId("overview-hero").innerHTML = '<div class="hero-heading"><div><p class="eyebrow">高雄榮民總醫院　' + h(project.reference) + '</p><h1>' + h(project.name) +
+  '</h1><p class="muted">正式公告版盡調、報價風險與 15 分鐘決策簡報</p></div><div class="tags"><span class="pill">' + h(project.verdict) +
+  '</span><span class="pill date-chip">招標基準　' + h(project.asOf) + '</span></div></div><div class="hero-body"><p class="callout">' + h(project.thesis) +
+  '</p><div class="hero-figure"><img src="svg/decision.svg" alt="投標決策所需的資格、工程與商務證據"></div></div>';
 byId("tabs").innerHTML = Object.entries(tabs).map(([key, label]) => '<button data-tab="' + key + '">' + h(label) + '</button>').join("");
 byId("workspace").hidden = false;
-selectView(location.hash.slice(1) || "overview", false);
-if (!panel.textContent) selectView("overview", false);
+showRoute();
